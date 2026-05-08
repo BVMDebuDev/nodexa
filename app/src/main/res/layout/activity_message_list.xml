@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/main_window_background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/glass_primary"
+        android:elevation="0dp"
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.zoffcc.applications.trifa.CustomSpinner
+                android:id="@+id/spinner_filter_msgs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp" />
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/search_view_messages"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:iconifiedByDefault="true" />
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:id="@+id/ml_container_001"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_below="@id/toolbar"
+        android:background="@color/glass_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <RelativeLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp">
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ml_icon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/circle_blue" />
+            <ImageView
+                android:id="@+id/ml_status_icon"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentEnd="true"
+                android:src="@drawable/circle_green" />
+            <ImageView
+                android:id="@+id/ml_mode_icon"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:src="@drawable/circle_blue" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/ml_maintext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Chat Name"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/ml_friend_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Offline"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/ml_friend_typing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="typing..."
+                android:textColor="?attr/colorPrimary"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/ml_phone_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:onClick="start_audio_call_to_friend"
+            android:src="@android:drawable/ic_menu_call"
+            android:scaleType="centerInside"
+            app:tint="?attr/colorPrimary" />
+
+        <ImageButton
+            android:id="@+id/ml_video_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:onClick="start_call_to_friend"
+            android:src="@android:drawable/ic_menu_camera"
+            android:scaleType="centerInside"
+            app:tint="?attr/colorPrimary" />
+    </LinearLayout>
+
+    <fragment
+        android:id="@+id/ml_fragment"
+        android:name="com.zoffcc.applications.trifa.MessageListFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/input_container"
+        android:layout_below="@id/ml_container_001"
+        tools:layout="@layout/message_list_layout" />
+
+    <LinearLayout
+        android:id="@+id/input_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/emoji_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/glass_surface"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <ImageButton
+                android:id="@+id/insert_emoji"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/emoji_google_category_smileysandpeople"
+                android:scaleType="centerInside"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/glass_surface"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/glass_outline"
+                app:strokeWidth="1dp">
+
+                <com.vanniktech.emoji.EmojiEditText
+                    android:id="@+id/ml_new_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="Message"
+                    android:maxLines="5"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <ImageButton
+                android:id="@+id/ml_button_01"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/circle_blue"
+                android:onClick="send_message_onclick"
+                android:src="@android:drawable/ic_menu_send"
+                android:scaleType="centerInside"
+                app:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/ml_button_recaudio"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/baseline_keyboard_voice_24"
+                android:scaleType="centerInside"
+                app:tint="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Compatibility/Logic overlays -->
+    <LinearLayout
+        android:id="@+id/audio_rec_popup_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone">
+        <ImageButton android:id="@+id/audio_rec_popup_button" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/audio_rec_popup_time" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+</RelativeLayout>

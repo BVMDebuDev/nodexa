@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#6750A4</color>
+    <color name="onPrimary">#000000</color>
+    <color name="primaryContainer">#EADDFF</color>
+    <color name="onPrimaryContainer">#21005D</color>
+    <color name="secondary">#625B71</color>
+    <color name="onSecondary">#000000</color>
+    <color name="surface">#FDF7FF</color>
+    <color name="onSurface">#1C1B1F</color> <!-- Near black for Material3 feel -->
+    <color name="surfaceVariant">#E7E0EB</color>
+    <color name="onSurfaceVariant">#49454F</color>
+
+    <color name="surface_end">#E8F0FF</color>
+    <color name="surface_accent">#F3E8FF</color>
+
+    <color name="glass_surface">#CCFFFFFF</color> <!-- Glossy white -->
+    <color name="glass_primary">#996750A4</color>
+    <color name="glass_outline">#33000000</color>
+
+    <!-- Legacy compatibility -->
+    <color name="colorPrimary">#6750A4</color>
+    <color name="colorPrimaryDark">#4F378B</color>
+    <color name="colorAccent">#6750A4</color>
+    <color name="md_white_1000">#FFFFFF</color>
+    <color name="md_black_1000">#000000</color>
+    <color name="md_always_black_1000">#000000</color>
+    <color name="md_grey_300_seperator">#E0E0E0</color>
+    <color name="gray">#606060</color>
+    <color name="friend_list_text_color">#000000</color>
+    <color name="fast_scroller_color">#6750A4</color>
+    <color name="message_text_date_string_color">#000000</color>
+    <color name="scroll_date_header_color">#000000</color>
+    <color name="message_list_scroll_to_bottom_fab_bg_normal">#9E9E9E</color>
+    <color name="message_list_scroll_to_bottom_fab_bg_new_message">#6750A4</color>
+    <color name="icon_colors">#6750A4</color>
+    <color name="date_bg_color">#EE6750A4</color>
+    <color name="textblock_link_color_for_orange">#6750A4</color>
+    <color name="textblock_link_color_for_red">#B00020</color>
+    <color name="textblock_link_color_for_blue">#0047AB</color>
+</resources>

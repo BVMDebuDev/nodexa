@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TRIfA</string>
+    <string name="add_friend_activity_name">Add Friend</string>
+    <string name="message_list_activity_name">Chat</string>
+    <string name="conference_message_list_activity_name">Conference</string>
+    <string name="conference_audio_activity_name">Conference Audio</string>
+    <string name="set_password_message_empty">Password is empty</string>
+    <string name="set_password_message_password_invalid">Password too short</string>
+    <string name="set_password_message_password_dont_match">Passwords don\'t match</string>
+    <string name="title_activity_calling">Call</string>
+    <string name="title_activity_profile">Profile</string>
+    <string name="title_activity_settings">Settings</string>
+    <string name="title_activity_crash">Crash</string>
+    <string name="title_activity_friendinfo">Friend Info</string>
+    <string name="title_activity_conferencepeerinfo">Peer Info</string>
+    <string name="title_activity_aboutpage">About</string>
+    <string name="title_activity_set_password">Set Password</string>
+    <string name="title_activity_check_password">Enter Password</string>
+    <string name="title_activity_share">Open with TRIfA</string>
+    <string name="title_activity_maintenance">Maintenance</string>
+    <string name="title_activity_export">Export</string>
+    <string-array name="spinner_own_status_array">
+        <item>Online</item>
+        <item>Away</item>
+        <item>Busy</item>
+    </string-array>
+    <string name="settings_toolbar_title">Settings</string>
+    <string name="pref_header_general">General</string>
+    <string name="pref_title_auto_accept_image">Auto accept images</string>
+    <string name="pref_description_auto_accept_image">Automatically accept images and photos up to 12 MByte</string>
+    <string name="pref_title_auto_accept_video">Auto accept videos</string>
+    <string name="pref_description_auto_accept_video">Automatically accept videos up to 40 MByte</string>
+    <string name="pref_title_video_uv_reversed">Reverse UV in video</string>
+    <string name="pref_description_video_uv_reversed">Reverse order of UV planes in camera video</string>
+    <string name="pref_title_software_echo_cancel">Echo cancellation</string>
+    <string name="pref_description_software_echo_cancel">Use software echo cancellation</string>
+    <string name="pref_title_higher_video_quality">Video quality</string>
+    <string name="pref_description_higher_video_quality">Use higher video quality. \nNeeds restart!</string>
+    <string-array name="pref_higher_video_quality_titles">
+        <item>Low bandwidth \n(250 kb/s)</item>
+        <item>Normal bandwidth \n(2500 kb/s)</item>
+        <item>High bandwidth \n(3500 kb/s)</item>
+    </string-array>
+    <string-array name="pref_higher_video_quality_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_title_camera_get_preview_format">Camera preview format</string>
+    <string name="pref_description_camera_get_preview_format">Camera preview format seems wrong on some phones</string>
+    <string-array name="pref_camera_get_preview_format_titles">
+        <item>Default: YV12</item>
+        <item>Some phones: NV21</item>
+    </string-array>
+    <string-array name="pref_camera_get_preview_format_values">
+        <item>YV12</item>
+        <item>NV21</item>
+    </string-array>
+    <string name="pref_title_higher_audio_quality">Audio quality</string>
+    <string name="pref_description_higher_audio_quality">Use higher audio quality. \nNeeds restart!</string>
+    <string-array name="pref_higher_audio_quality_titles">
+        <item>Low \n(6 kb/s)</item>
+        <item>Normal \n(32 kb/s)</item>
+        <item>High \n(64 kb/s)</item>
+    </string-array>
+    <string-array name="pref_higher_audio_quality_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_title_udp_enabled">Enable UDP</string>
+    <string name="pref_description_udp_enabled">UDP causes more traffic on some mobiles. \nNeeds restart! \nDefault is OFF</string>
+    <string name="pref_title_orbot_enabled">Enable Tor Proxy</string>
+    <string name="pref_description_orbot_enabled">Needs Orbot installed. \nNeeds restart!</string>
+    <string name="pref_title_fps_half">Lower FPS</string>
+    <string name="pref_description_fps_half">Video framerate 1/2: 12fps instead of 25fps</string>
+    <string name="pref_title_set_fps">Set FPS</string>
+    <string name="pref_description_set_fps">Try to set 15fps, might crash on some phones</string>
+    <string name="pref_title_conference_show_system_messages">System messages</string>
+    <string name="pref_description_conference_show_system_messages">Show system messages in conferences</string>
+    <string name="pref_title_local_discovery_enabled">LAN discovery</string>
+    <string name="pref_description_local_discovery_enabled">Use nodes on local LAN to boot</string>
+    <string name="pref_title_U_keep_nospam">Keep NoSpam</string>
+    <string name="pref_description_U_keep_nospam">Keep NoSpam value. Not secure, use with caution!</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Turn off screen</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Turn off if you have problems with screen turning off during audio call</string>
+    <string name="pref_title_X_zoom_incoming_video">Zoom video call window</string>
+    <string name="pref_description_X_zoom_incoming_video">Enable zooming of video call window. Experimental!</string>
+    <string name="pref_title_X_use_native_audio_play">Native audio system</string>
+    <string name="pref_description_X_use_native_audio_play">!! Experimental !! \nUse native audio to play sound</string>
+    <string name="pref_title_X_battery_saving_mode">Battery saving mode</string>
+    <string name="pref_description_X_battery_saving_mode">!! Experimental !! \nSaves battery but delays messages. \nMay have other side effects!</string>
+    <string name="pref_title_X_misc_button_enabled">Misc button</string>
+    <string name="pref_description_X_misc_button_enabled">!! Experimental !! \nAdd button on call screen to send fixed message</string>
+    <string name="pref_title_X_eac_delay_ms">AEC delay</string>
+    <string name="pref_description_X_eac_delay_ms">!! Experimental !! \nAEC delay in ms</string>
+    <string name="pref_title_add_friends_to_messages">Add friends to messages</string>
+    <string name="pref_header_data_sync">Data &amp; Sync</string>
+    <string name="pref_title_sync_frequency">Sync frequency</string>
+    <string-array name="pref_sync_frequency_titles">
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+        <item>3 hours</item>
+        <item>6 hours</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="pref_sync_frequency_values">
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>180</item>
+        <item>360</item>
+        <item>-1</item>
+    </string-array>
+    <string name="pref_title_min_audio_samplingrate_out">Audio sampling rate</string>
+    <string name="pref_description_min_audio_samplingrate_out">Default is 48000 Hz</string>
+    <string-array name="pref_min_audio_samplingrate_out_titles">
+        <item>Auto</item>
+        <item>8000 Hz</item>
+        <item>16000 Hz</item>
+        <item>48000 Hz</item>
+    </string-array>
+    <string-array name="pref_min_audio_samplingrate_out_values">
+        <item>Auto</item>
+        <item>8000</item>
+        <item>16000</item>
+        <item>48000</item>
+    </string-array>
+    <string name="pref_title_X_audio_recording_frame_size">Audio recording frame size</string>
+    <string name="pref_description_X_audio_recording_frame_size">Default is 40 ms</string>
+    <string-array name="X_audio_recording_frame_size_titles">
+        <item>120</item>
+        <item>60</item>
+        <item>40</item>
+        <item>20</item>
+    </string-array>
+    <string-array name="X_audio_recording_frame_size_values">
+        <item>120</item>
+        <item>60</item>
+        <item>40</item>
+        <item>20</item>
+    </string-array>
+    <string name="pref_title_X_battery_saving_timeout">Battery saving offline time</string>
+    <string name="pref_description_X_battery_saving_timeout">Default is 15 minutes</string>
+    <string-array name="X_battery_saving_timeout_titles">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>40</item>
+        <item>60</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="X_battery_saving_timeout_values">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>40</item>
+        <item>60</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="list_preference_entries">
+        <item>Entry 1</item>
+        <item>Entry 2</item>
+        <item>Entry 3</item>
+    </string-array>
+    <string-array name="list_preference_entry_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="multi_select_list_preference_default_value"/>
+    <string name="pref_title_system_sync_settings">System sync settings</string>
+    <string name="pref_header_notifications">Notifications</string>
+    <string name="pref_title_new_message_notifications">New message notifications</string>
+    <string name="pref_title_ringtone">Ringtone</string>
+    <string name="pref_ringtone_silent">Silent</string>
+    <string name="pref_title_vibrate">Vibrate</string>
+    <string name="pref_title_sound">Sound</string>
+    <string name="add_friend_activity_help">Paste a friend\'s Tox ID in the box above or tap QR code button to scan with camera.</string>
+    <string name="add_friend_activity_add">Add Friend</string>
+    <string name="cancel">Cancel</string>
+    <string name="MainActivity_profile">Profile</string>
+    <string name="MainActivity_settings">Settings</string>
+    <string name="MainActivity_logout_login">Logout/Login</string>
+    <string name="MainActivity_maint">Maintenance</string>
+    <string name="MainActivity_about">About</string>
+    <string name="MainActivity_exit">Exit</string>
+    <string name="MainActivity_available">Available</string>
+    <string name="MainActivity_away">Away</string>
+    <string name="MainActivity_busy">Busy</string>
+    <string name="MainActivity_no_button">No</string>
+    <string name="MainActivity_ok_take_me_there_button">OK, take me there</string>
+    <string name="MainActivity_info_dialog_title">INFO</string>
+    <string name="MainActivity_add_to_batt_opt">Please add TRIfA to the battery optimization exception list!</string>
+    <string name="MainActivity_friend_is_typing">Friend is typing...</string>
+    <string name="MainActivity_notification_new_message">New message</string>
+    <string name="MainActivity_notification_new_message2">New message</string>
+    <string name="MainActivity_button_ok">OK</string>
+    <string name="MainActivity_error_starting_email_app">Error starting email app</string>
+    <string name="MainActivity_no_email_app_found">No email app found</string>
+    <string name="MainActivity_toast_msg_deleted">Messages deleted</string>
+    <string name="MainActivity_toast_msg_exported">Messages exported</string>
+    <string name="MainActivity_toast_msgs_deleted">Messages deleted</string>
+    <string name="MainActivity_notification_new_message3">New message</string>
+    <string name="MainActivity_notification_new_message4">New message</string>
+    <string name="MainActivity_notification_new_message5">New message</string>
+    <string name="Aboutpage_0">TRIfA Crashlog</string>
+    <string name="Aboutpage_2">Send crash report via Email</string>
+    <string name="Aboutpage_4">Reading crash info...</string>
+    <string name="Aboutpage_5a">TRIfA a Tox Client for Android</string>
+    <string name="Aboutpage_5b">Version:</string>
+    <string name="Aboutpage_6">What is Tox?</string>
+    <string name="Aboutpage_8">Used libraries:</string>
+    <string name="AddFriendActivity_3">Incorrect ToxID</string>
+    <string name="AddFriendActivity_4">No ToxID</string>
+    <string name="CallingActivity_0">Video delay:</string>
+    <string name="CallingActivity_23">Video delay:</string>
+    <string name="ConferenceAudioActivity_10">User list</string>
+    <string name="ConferenceAudioActivity_17">Push to Talk</string>
+    <string name="ConferenceAudioActivity_18">Talking...</string>
+    <string name="GroupActivityActive">Active:</string>
+    <string name="GroupActivityOffline">Offline:</string>
+    <string name="layout___toxid">ToxID</string>
+    <string name="layout___scan_qr_code">Scan QR Code</string>
+    <string name="layout___enter_pass_longtext">Enter Password \nThere is NO recovery option!</string>
+    <string name="layout___unlock">Unlock</string>
+    <string name="layout___name">Name</string>
+    <string name="layout___push_to_talk">Push to Talk</string>
+    <string name="layout___nick">Nick:</string>
+    <string name="layout___pubkey">Public Key:</string>
+    <string name="layout___status">Status:</string>
+    <string name="layout___alias">Alias</string>
+    <string name="layout___remove_friends_relay">Remove Friends Relay</string>
+    <string name="layout___friends_relay_pubkey">Friends Relay Public Key:</string>
+    <string name="layout___waiting_for_orbot">Waiting for Orbot...</string>
+    <string name="layout___clear_glide_cache">Clear Glide Cache</string>
+    <string name="layout___set_app_language">Set App Language</string>
+    <string name="layout___run_vacuum_on_sql_database">Run VACUUM on SQL Database</string>
+    <string name="layout___run_analyze_on_sql_database">Run ANALYZE on SQL Database</string>
+    <string name="layout___reset_favorite_emoji_list">Reset favorite Emoji list</string>
+    <string name="layout___delete_all_avatar_icons">Delete all Avatar icons</string>
+    <string name="layout___update_bootstrapnodes_from_internet">Update Bootstrapnodes from Internet</string>
+    <string name="layout___reset_bootstrapnodes_to_default">Reset Bootstrapnodes to default</string>
+    <string name="layout___test_notification_sound">Test Notification sound</string>
+    <string name="layout___test_ringtone_sound">Test Ringtone sound</string>
+    <string name="layout___export_tox_savedata_unsecure">Export Tox savedata *UNSECURE*</string>
+    <string name="layout___im_port_tox_savadata_unsecure">Import Tox savedata *UNSECURE*</string>
+    <string name="layout___click_image_to_change_your_avatar">Click image to change your Avatar</string>
+    <string name="layout___remove_own_relay">Remove own Relay</string>
+    <string name="layout___relay_pubkey">Relay Pubkey:</string>
+    <string name="layout___new_random_nospam">New random NOSPAM</string>
+    <string name="layout___own_pubkey">Own Pubkey:</string>
+    <string name="layout___copy_toxid">Copy ToxID</string>
+    <string name="layout___your_toxidenticon">Your ToxIdenticon</string>
+    <string name="layout___active_network_connections">Active network connections:</string>
+    <string name="layout___error_getting_active_network_connections">* Error getting active network connections *</string>
+    <string name="layout___set_password_or_skip">Set a password to continue. \n \nThere is NO recovery option!</string>
+    <string name="layout___set_password_required">Set a password to continue. \n \nThere is NO recovery option!</string>
+    <string name="layout___password">Password</string>
+    <string name="layout___password_again">Password again</string>
+    <string name="layout___set_password">Set Password</string>
+    <string name="layout___skip">Skip</string>
+    <string name="layout___leave">Leave</string>
+    <string name="layout___leave_group">Leave Group</string>
+    <string name="layout___leave_conference">Leave Conference</string>
+    <string name="layout___delete">Delete</string>
+    <string name="layout___info">Info</string>
+    <string name="layout___pin_chat">Pin Chat</string>
+    <string name="layout___add_to_favorites">Add to Favorites</string>
+    <string name="layout___mute_notifications">Mute Notifications</string>
+    <string name="layout___clear_chat">Clear Chat</string>
+    <string name="layout___block_friend">Block Friend</string>
+    <string name="layout___create_text_group">Create Text Group</string>
+    <string name="layout___create_audio_group">Create Audio Group</string>
+    <string name="layout___add_as_toxproxy">Add as ToxProxy</string>
+    <string name="layout___peer_name">Peer Name</string>
+    <string name="layout___online">Online</string>
+    <string name="layout___copy">Copy</string>
+    <string name="layout___export">Export</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Do NOT sync AV</string>
+    <string name="pref_title_force_udp_only">Force UDP mode</string>
+    <string name="pref_title_global_font_size">Font Size</string>
+    <string name="pref_title_video_cam_resolution">Camera Resolution</string>
+    <string name="conference_audio_activity_player_name">Audio Conference Player</string>
+    <string name="pref_description_X_audio_play_buffer_custom">!! Experimental !! \nAudio buffer in Bytes; set to 0 to disable custom setting</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Audio Buffer</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">!! Experimental !! \nDo not sync video and audio. Use as last resort for video call problems.</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">H.264 encoder should use Intra-Refresh frames</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H.264 Intra-Refresh</string>
+    <string name="pref_description_force_udp_only">Forces UDP only mode, some contacts might be unreachable. \nNeeds restart!</string>
+    <string name="pref_description_mic_gain_factor">Set higher gain if microphone records with low volume</string>
+    <string name="pref_title_mic_gain_factor">Microphone Boost</string>
+    <string name="pref_description_global_font_size">Select text size</string>
+    <string name="pref_description_video_cam_resolution">Resolution for video calls</string>
+    <string name="layout___migdb_do_not_close">Do NOT close this screen</string>
+    <string name="layout___migdb_text">Migrating database files</string>
+    <string name="wrong_credentials_error">Wrong credentials</string>
+    <string name="title_activity_wrong_credentials">Wrong credentials</string>
+    <string name="layout___iobrowser_start">Browse encrypted storage</string>
+    <string name="messages_search_default_text">Search...</string>
+    <string name="MainActivity_new_noti_token_dialog_text">New notification token received. Use this token?</string>
+    <string name="MainActivity_new_noti_token_dialog_title">Token</string>
+    <string name="MainActivity_yes_button">Yes</string>
+    <string name="pref_description_auto_accept_all_upto">Automatically accept all files up to 200 MByte</string>
+    <string name="pref_title_auto_accept_all_upto">Auto accept all files</string>
+    <string name="pref_description_compact_chatlist">Display chat messages more compactly</string>
+    <string name="pref_title_compact_chatlist">Compact Chatlist</string>
+    <string name="pref_description_compact_friendlist">Make friendlist more compact</string>
+    <string name="pref_title_compact_friendlist">Compact Friendlist</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Allow other apps to share files to TRIfA.</string>
+    <string name="layout___remove_friends_pushurl">Remove friends pushurl</string>
+    <string name="layout___export_tox_encrypted_chats_unsecure">Export encrypted chats *UNSECURE*</string>
+    <string name="layout___export_tox_encrypted_files_unsecure">Export encrypted files *UNSECURE*</string>
+    <string name="layout___remove_own_pushurl">Remove Push URL</string>
+    <string name="layout___friends_pushurl">Friends Push URL:</string>
+    <string name="pref_title_use_push_service">Use Push Service</string>
+    <string name="layout___own_pushurl">Push URL:</string>
+    <string name="pref_title_toxirc_muted_peers_01">ToxIRC Bridge Muted Users</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Share Files</string>
+    <string name="pref_title_window_security">Prevent Screenshots</string>
+    <string name="layout___conf_title">Title:</string>
+    <string name="layout___conf_id">Conference ID:</string>
+    <string name="pref_description_toxirc_muted_peers_02">Muted User 2 (leave empty if not used)</string>
+    <string name="pref_description_toxirc_muted_peers_03">Muted User 3 (leave empty if not used)</string>
+    <string name="pref_description_toxirc_muted_peers_01">Muted User 1 (leave empty if not used)</string>
+    <string name="pref_title_download_push_msg_app">Download Push Message App</string>
+    <string name="pref_description_use_push_service">WARNING: Uses Google FCM or Unified Push to save battery. \n HTTPS connections will be made to PUSH servers directly. \nNeeds Tox Push Message App installed.</string>
+    <string name="pref_description_window_security">Adds FLAG_SECURE to activities. \nPrevents screenshots and screen recording.</string>
+    <string name="title_activity_conferenceinfo">Group Info</string>
+    <string name="layout___capabilities">Capabilities:</string>
+    <string name="pref_description_speakerphone_tweak">If app doesn\'t switch to speaker during call, try this fix.</string>
+    <string name="pref_description_use_incognito_keyboard2">Tell keyboard not to learn from typed words</string>
+    <string name="pref_title_use_incognito_keyboard2">Incognito Keyboard</string>
+    <string name="pref_title_use_camera_x">Remove Background</string>
+    <string name="pref_description_use_camera_x">!! Experimental !! \nUse CameraX and remove background in video calls. \nMay not work fully!</string>
+    <string name="pref_title_speakerphone_tweak">Speakerphone fix for calls</string>
+    <string name="ProfileActivity_delete_avatar_dialog_title">Remove Profile Picture</string>
+    <string name="ProfileActivity_delete_avatar_dialog_text">Do you want to remove your profile picture?</string>
+    <string name="MainActivity_setup_push_tip_title">Set up Push Notification</string>
+    <string name="MainActivity_setup_push_tip_text">Push notification app not installed. TRIfA works without it but needs to stay online. Push saves battery. \n \nWant to see how to set it up now?</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Set number of messages per page. 0 means no paging.</string>
+    <string name="join_group_activity_join">Join Group</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Message Paging</string>
+    <string name="pref_title_allow_push_server_ntfy">Allow ntfy.sh Server</string>
+    <string name="pref_title_allow_push_server_sunup">Allow Sunup Server</string>
+    <string name="pref_description_allow_push_server_sunup">Allow push notifications via Sunup server.</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Open files from encrypted storage</string>
+    <string name="pref_title_allow_enable_ngc_features">NGC - New Group Chats</string>
+    <string name="pref_description_enable_ngc_features">!! Experimental !! \nNOT fully functional!!</string>
+    <string name="join_public_activity_name">Join Public Group</string>
+    <string name="group_message_list_activity_name">Group Chat</string>
+    <string name="title_activity_groupinfo">Group Info</string>
+    <string name="pref_title_custom_bootstrap_nodes">Use Custom Bootstrap Nodes</string>
+    <string name="add_group_activity_name">Create Private Group</string>
+    <string name="add_public_group_activity_name">Create Public Group</string>
+    <string name="title_activity_grouppeerinfo">Group Peer Info</string>
+    <string name="add_group_activity_add">Create Group</string>
+    <string name="add_private_group_success">You created a private group</string>
+    <string name="MessageListHolder_file_incoming_cancel_ft_message">Do you want to cancel this file transfer?</string>
+    <string name="pref_description_allow_push_server_ntfy">WARNING: ntfy.sh has NO authentication. You have been warned.</string>
+    <string name="add_public_group_activity_help">Create new public group with given name.</string>
+    <string name="join_public_group_activity_warning">Warning: \nJoining via Group ID not reliable yet!!</string>
+    <string name="join_public_group_failed">Failed to join public group</string>
+    <string name="add_public_group_success">You created a public group</string>
+    <string name="invite_friend_success">Friend request received</string>
+    <string name="FriendListHolder_toggle_notification_silent_message">Toggle notification silence for this friend?</string>
+    <string name="invite_join_group_success">You were invited to a group</string>
+    <string name="invite_join_conference_success">You were invited to a conference group</string>
+    <string name="MessageListHolder_file_outgoing_cancel_ft_message">Do you want to cancel this file transfer?</string>
+    <string name="join_public_group_joined">You joined the public group</string>
+    <string name="add_friend_failed">Adding friend failed</string>
+    <string name="add_friend_success">You added a new friend</string>
+    <string name="add_public_group_failed">Creating public group failed</string>
+    <string name="MessageListHolder_file_outgoing_cancel_ft_title">Cancel File Transfer</string>
+    <string name="add_private_group_failed">Creating private group failed</string>
+    <string name="MessageListHolder_file_incoming_cancel_ft_title">Cancel File Transfer</string>
+    <string name="add_group_activity_help">Create new private (invite-only) group.</string>
+    <string name="join_public_group_activity_help">Join public group with given Group ID.</string>
+    <string name="FriendListHolder_toggle_notification_silent_title">Toggle Notification</string>
+    <string name="layout___group_name">Group Name</string>
+    <string name="layout___load_network_connections">Load Network Connections</string>
+    <string name="pref_description_mic_gain_factor_toggle">If mic is too sensitive, enable this to lower volume.</string>
+    <string name="layout___create_new_private_group">Create New Private Group</string>
+    <string name="layout___create_new_public_group">Create New Public Group</string>
+    <string name="layout___add_friend">Add Friend</string>
+    <string name="layout___join_public_group">Join Public Group</string>
+    <string name="layout___group_name2">Group Name:</string>
+    <string name="pref_title_mic_gain_factor_toggle">Lower Mic Volume</string>
+    <string name="layout___group_id">Group ID</string>
+    <string name="layout___audio_roundtrip_test_start">Audio Latency Test</string>
+    <string name="layout___group_id2">Group ID:</string>
+    <string name="layout___group_mypubjkey2">My Pubkey:</string>
+    <string name="layout___group_myname2">My Group Name:</string>
+    <string name="layout___group_members">Group Members:</string>
+    <string name="layout___group_members_loading">Loading members...</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Open files from encrypted storage via intent. Potentially dangerous!</string>
+    <string name="incoming_filetransfer_size_too_large">Incoming file too large (max 2 GB).</string>
+    <string name="MainActivity_join_trifa_groupchat">Join Info Group</string>
+    <string name="layout___peer_first_join_date">First Join Date:</string>
+    <string name="layout___conf_message_stats">Conference Messages:</string>
+    <string name="layout___friend_message_stats">Messages:</string>
+    <string name="layout___delete_group_system_msgs">Delete system messages</string>
+    <string name="layout___group_message_stats">Group Messages:</string>
+    <string name="layout___group_peerlimit2">Peer Limit:</string>
+    <string name="layout___group_peerlimit">Peer Limit</string>
+    <string name="pref_title_notification_show_content">Show Notification Content</string>
+    <string name="MessageListActivity_longpress_to_record_audiomsg">Long press to record audio message</string>
+    <string name="pref_description_notification_show_content">Show message text and sender in notifications</string>
+    <string name="layout___ipaddress">IP:</string>
+    <string name="MainActivity_manually_logged_out_true">Log In</string>
+    <string name="MainActivity_manually_logged_out_false">Log Out</string>
+    <string name="MainActivity_blocklist">Blocklist</string>
+
+    <string-array name="pref_dark_mode_titles">
+        <item>System default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="pref_dark_mode_values">
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+    </string-array>
+    <string name="me_unknown">Me / Unknown</string>
+    <string name="scan_tox_id_prompt">Scan Tox ID QR Code</string>
+
+    <string-array name="pref_example_list_titles">
+        <item>Always</item>
+        <item>When possible</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="pref_example_list_values">
+        <item>1</item>
+        <item>0</item>
+        <item>-1</item>
+    </string-array>
+
+    <string-array name="pref_video_cam_resolution_titles">
+        <item>640x480</item>
+        <item>1280x720</item>
+        <item>1920x1080</item>
+    </string-array>
+    <string-array name="pref_video_cam_resolution_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string name="pref_title_display_name">Display Name</string>
+    <string name="pref_default_display_name">Me</string>
+    <string name="pref_title_gainprocessing_active">Microphone Gain Processing</string>
+    <string name="pref_description_gainprocessing_active">Enable software gain processing for the microphone.</string>
+    <string name="pref_title_rnnoise_active">RNNoise Suppression</string>
+    <string name="pref_description_rnnoise_active">Enable RNNoise background noise suppression.</string>
+    <string name="layout___report_issue">Report an issue</string>
+    <string name="layout___reveal_passwords">Reveal and export passwords</string>
+
+    <string-array name="pref_global_font_size_titles">
+        <item>Small</item>
+        <item>Normal</item>
+        <item>Large</item>
+    </string-array>
+    <string-array name="pref_global_font_size_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+
+</resources>

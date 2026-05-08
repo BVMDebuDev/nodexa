@@ -1,0 +1,30 @@
+# Built artifacts
+bin/
+gen/
+out/
+build/
+.gradle/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.kotlin/
+.artifacts/
+
+# Local configuration
+local.properties
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# JNI artifacts
+jnilib/build/
+native-audio-jni/build/
+loggingstdout/build/
+app/build/
+
+# Captures and logs
+captures/
+*.log
