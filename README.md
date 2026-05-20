@@ -1,6 +1,6 @@
-# TRIfA (Tox Reference Implementation for Android)
+# Nodexa (Tox Reference Implementation for Android)
 
-TRIfA is a Tox client for Android, focusing on being a reference implementation of the Tox protocol.
+Nodexa is a Tox client for Android, focusing on being a reference implementation of the Tox protocol.
 
 ## Features
 - Instant messaging
@@ -26,4 +26,4 @@ To build the project, ensure you have the Android SDK and NDK (version 20.1.5948
 This project is licensed under the GNU General Public License version 2. See the [LICENSE](LICENSE) file for details.
 
 ## Credits
-Copyright (C) 2017 - 2022 Zoff <zoff@zoff.cc>
+Copyright (C) 2017 - 2022 BVMDebu <bvmdebu@bvmdebu.cc>

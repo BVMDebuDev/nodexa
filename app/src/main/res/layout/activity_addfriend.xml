@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/glass_primary"
+        android:background="@drawable/bg_glass_toolbar"
         android:elevation="0dp"
         app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
@@ -27,10 +27,11 @@
             android:orientation="vertical">
 
             <com.google.android.material.card.MaterialCardView
+                android:background="@drawable/bg_glass_panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                app:cardBackgroundColor="@color/glass_surface"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/glass_outline"
@@ -58,18 +59,17 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/friend_qrbutton_01"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
                         android:layout_marginTop="16dp"
                         android:onClick="read_qr_code"
                         android:text="@string/layout___scan_qr_code"
-                        app:cornerRadius="16dp"
                         app:icon="@drawable/friend_add_qr_icon" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/friend_gallery_qr_button"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
                         android:layout_marginTop="8dp"
@@ -97,7 +97,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/glass_surface"
+        android:background="@drawable/bg_glass_bottom_bar"
         android:orientation="horizontal"
         android:padding="8dp">
 
@@ -112,14 +112,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/friend_addbutton"
+            style="@style/Widget.Nodexa.GlassButton"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:enabled="false"
             android:onClick="add_friend_clicked"
-            android:text="@string/add_friend_activity_add"
-            app:cornerRadius="16dp" />
+            android:text="@string/add_friend_activity_add" />
     </LinearLayout>
 
     <!-- Hidden compatibility view -->

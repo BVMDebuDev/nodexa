@@ -2,23 +2,8 @@
 <resources>
     <string name="pref_description_X_zoom_incoming_video">επιτρέπετε να κάνετε pinch-zoom στο παράθυρο Videocall. Αυτό δεν λειτουργεί πλήρως!</string>
     <string name="pref_title_X_zoom_incoming_video">Μεγέθυνση του Παραθύρου τηλεοπτικής κλήσης</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Εάν αντιμετωπίζετε προβλήματα με την απενεργοποίηση της οθόνης σε μια ακουστική κλήση, ρυθμίστε το σε off</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Απενεργοποίηση οθόνης</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">μοιραστείτε αρχεία στο TRIfA μέσω της πρόθεσης κοινής χρήσης.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">κοινοποίηση αρχείων</string>
-    <string name="pref_description_U_keep_nospam">κρατήστε την τιμή NoSpam. Αυτό δεν είναι ασφαλές, ενεργοποιήστε το μόνο αν ξέρετε τι κάνετε!</string>
-    <string name="pref_title_U_keep_nospam">NoSpam</string>
     <string name="pref_description_local_discovery_enabled">χρήση κόμβων στο τοπικό LAN για εκκίνηση</string>
     <string name="pref_title_local_discovery_enabled">Ανακάλυψη LAN δικτύου</string>
-    <string name="pref_description_conference_show_system_messages">εμφάνιση μηνυμάτων συστήματος σε διασκέψεις</string>
-    <string name="pref_title_conference_show_system_messages">Μηνύματα συστήματος</string>
-    <string name="pref_description_set_fps">προσπαθήστε να ορίσετε 15fps ρυθμό καρέ βίντεο, αυτό μπορεί να επιφέρει σφάλμα σε ορισμένα τηλέφωνα</string>
-    <string name="pref_title_set_fps">ορισμός fps</string>
-    <string name="pref_description_use_push_service">ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Αυτό θα χρησιμοποιήσει το Google FCM ή το Unified Push για εξοικονόμηση μπαταρίας και εύρους ζώνης.
-\nΗ εφαρμογή θα πραγματοποιεί συνδέσεις HTTPS: σε ορισμένους διακομιστές PUSH απευθείας (όχι μέσω Tox).
-\nΕνεργοποιήστε το μόνο αν το αποδέχεστε αυτό.
-\nΑυτή η λειτουργία χρειάζεται την εφαρμογή Tox Push Message App εγκατεστημένη.</string>
-    <string name="pref_title_use_push_service">Χρήση της υπηρεσίας Push</string>
     <string name="pref_description_compact_chatlist">Εμφάνιση Chatmessage πιο συμπαγής εξοικονόμηση χώρου</string>
     <string name="pref_title_compact_chatlist">Συμπτύξτε τη λίστα συνομιλίας</string>
     <string name="pref_description_compact_friendlist">Κάντε τη λίστα φίλων πιο συμπαγή, αν έχετε μεγάλη λίστα φίλων</string>
@@ -28,8 +13,6 @@
     <string name="pref_title_window_security">Αποτροπή λήψης στιγμιότυπου οθόνης</string>
     <string name="pref_description_h264_encoder_use_intra_refresh">Ο κωδικοποιητής H264 θα πρέπει να χρησιμοποιεί πλαίσια ανανέωσης εντός του χώρου</string>
     <string name="pref_title_h264_encoder_use_intra_refresh">H264 εσωτερική ανανέωση</string>
-    <string name="pref_description_fps_half">Ταχύτητα καρέ βίντεο 1/2 : 12fps αντί για 25fps</string>
-    <string name="pref_title_fps_half">χαμηλότερα fps</string>
     <string name="pref_description_orbot_enabled">Πρέπει να εγκαταστήσετε το Orbot για να το χρησιμοποιήσετε.
 \nΗ αλλαγή χρειάζεται επανεκκίνηση!</string>
     <string name="pref_title_orbot_enabled">ενεργοποιήστε το διακομιστή μεσολάβησης Tor</string>
@@ -65,8 +48,8 @@
     <string name="pref_description_auto_accept_image">αυτόματη αποδοχή εικόνων και φωτογραφιών έως 12 MByte σε μέγεθος</string>
     <string name="pref_title_auto_accept_image">αυτόματη αποδοχή εικόνων</string>
     <string name="pref_header_general">Γενικά</string>
-    <string name="title_activity_maintenance">Συντήρηση</string>
-    <string name="title_activity_share">άνοιγμα με το TRIfA</string>
+    <string name="title_activity_backup">Backup</string>
+    <string name="title_activity_share">άνοιγμα με το Nodexa</string>
     <string name="title_activity_check_password">Εισαγωγή κωδικού πρόσβασης</string>
     <string name="title_activity_set_password">Ορίστε κωδικό</string>
     <string name="title_activity_aboutpage">Σχετικά με</string>
@@ -92,10 +75,6 @@
     <string name="layout___relay_pubkey">Ώθηση relay:</string>
     <string name="layout___remove_own_relay">αφαιρέστε το δικό σας Relay</string>
     <string name="layout___click_image_to_change_your_avatar">κάντε κλικ στην Εικόνα για να αλλάξετε το Avatar σας</string>
-    <string name="layout___im_port_tox_savadata_unsecure">Θύρα άμεσων μηνυμάτων TOX SAVEDATA *MΗ ΑΣΦΑΛΉ*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">εξαγωγή κρυπτογραφημένων συνομιλιών *μη ασφαλής*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">εξαγωγή κρυπτογραφημένων αρχείων *μη ασφαλής*</string>
-    <string name="layout___export_tox_savedata_unsecure">Εξαγωγή tox savedata *μη ασφαλές*</string>
     <string name="layout___iobrowser_start">περιήγηση στον κρυπτογραφημένο αποθηκευτικό χώρο</string>
     <string name="layout___test_ringtone_sound">δοκιμή ήχου κλήσης</string>
     <string name="layout___test_notification_sound">δοκιμή Ήχου ειδοποίησης</string>
@@ -136,15 +115,14 @@
     <string name="Aboutpage_8">χρησιμοποιημένες βιβλιοθήκες:</string>
     <string name="Aboutpage_6">Τι είναι το Tox;</string>
     <string name="Aboutpage_5b">Έκδοση:</string>
-    <string name="Aboutpage_5a">TRIfA ένας πελάτης Tox για Android</string>
+    <string name="Aboutpage_5a">Nodexa ένας πελάτης Tox για Android</string>
     <string name="Aboutpage_4">ανάγνωση πληροφοριών κατάρρευσης της εφαρμογής...</string>
     <string name="Aboutpage_2">Αποστολή αναφοράς αιφνίδιας διακοπής λειτουργίας μέσω ηλεκτρονικού ταχυδρομείου</string>
-    <string name="Aboutpage_0">Αρχείο σφαλμάτων TRIfA</string>
+    <string name="Aboutpage_0">Αρχείο σφαλμάτων Nodexa</string>
     <string name="MainActivity_notification_new_message5">νέο μήνυμα</string>
     <string name="MainActivity_notification_new_message4">νέο μήνυμα</string>
     <string name="MainActivity_notification_new_message3">νέο μήνυμα</string>
     <string name="MainActivity_toast_msgs_deleted">Τα μηνύματα διαγράφηκαν</string>
-    <string name="MainActivity_toast_msg_exported">Τα μηνύματα εξήχθησαν</string>
     <string name="MainActivity_toast_msg_deleted">Τα μηνύματα διαγράφηκαν</string>
     <string name="MainActivity_no_email_app_found">Δεν βρέθηκε εφαρμογή ηλεκτρονικού ταχυδρομείου</string>
     <string name="MainActivity_error_starting_email_app">Σφάλμα κατά την εκκίνηση της εφαρμογής ηλεκτρονικού ταχυδρομείου</string>
@@ -152,10 +130,8 @@
     <string name="MainActivity_notification_new_message2">νέο μήνυμα</string>
     <string name="MainActivity_notification_new_message">νέο μήνυμα</string>
     <string name="MainActivity_friend_is_typing">γίνεται πληκτρολόγηση ...</string>
-    <string name="MainActivity_add_to_batt_opt">Παρακαλώ προσθέστε το TRIfA στη λίστα εξαιρέσεων για τη βελτιστοποίηση της μπαταρίας!</string>
+    <string name="MainActivity_add_to_batt_opt">Παρακαλώ προσθέστε το Nodexa στη λίστα εξαιρέσεων για τη βελτιστοποίηση της μπαταρίας!</string>
     <string name="MainActivity_info_dialog_title">ΠΛΗΡΟΦΟΡΊΕΣ</string>
-    <string name="MainActivity_new_noti_token_dialog_text">Λήψη νέου διακριτικού ειδοποίησης. Να χρησιμοποιήσω αυτό το Token;</string>
-    <string name="MainActivity_new_noti_token_dialog_title">Ενδειξη</string>
     <string name="MainActivity_ok_take_me_there_button">Εντάξει, πήγαινέ με εκεί</string>
     <string name="MainActivity_yes_button">ναι</string>
     <string name="MainActivity_no_button">όχι</string>
@@ -164,7 +140,7 @@
     <string name="MainActivity_available">Διαθέσιμο</string>
     <string name="MainActivity_exit">Έξοδος</string>
     <string name="MainActivity_about">Σχετικά</string>
-    <string name="MainActivity_maint">Συντήρηση</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_logout_login">Αποσύνδεση/Σύνδεση</string>
     <string name="MainActivity_settings">Ρυθμίσεις</string>
     <string name="MainActivity_profile">Προφίλ</string>
@@ -178,7 +154,6 @@
     <string name="pref_title_new_message_notifications">Ειδοποιήσεις νέων μηνυμάτων</string>
     <string name="pref_header_notifications">Ειδοποιήσεις</string>
     <string name="pref_title_system_sync_settings">Ρυθμίσεις συγχρονισμού συστήματος</string>
-    <string name="pref_description_X_battery_saving_timeout">Η προεπιλεγμένη ρύθμιση είναι 15 λεπτά</string>
     <string name="pref_title_X_battery_saving_timeout">Χρόνος εκτός σύνδεσης σε λειτουργία εξοικονόμησης μπαταριών</string>
     <string name="pref_description_X_audio_recording_frame_size">Η προεπιλεγμένη ρύθμιση είναι 40 ms</string>
     <string name="pref_title_X_audio_recording_frame_size">Πλαίσιο ακουστικής ανάκρουσης</string>
@@ -203,9 +178,6 @@
     <string name="pref_description_X_misc_button_enabled">!! Πειραματικό !!
 \nπροσθέστε ένα κουμπί στην οθόνη κλήσης για να στείλετε ένα σταθερό μήνυμα</string>
     <string name="pref_title_X_misc_button_enabled">Διάφορα</string>
-    <string name="pref_description_X_battery_saving_mode">!! Πειραματικό !!
-\nαυτό θα εξοικονομήσει λίγο περισσότερη μπαταρία, αλλά η αποστολή και η λήψη μηνυμάτων θα διαρκέσει περισσότερο.
-\nΠιθανώς και κάποια άλλα κακά αποτελέσματα!</string>
     <string name="pref_title_X_battery_saving_mode">Λειτουργία εξοικονόμησης μπαταρίας</string>
     <string name="pref_description_X_use_native_audio_play">!! Πειραματικό !!
 \nΧρήση εγγενούς ήχου για αναπαραγωγή ήχου</string>
@@ -242,48 +214,29 @@
     <string name="pref_description_use_camera_x">!! Πειραματικό !!
 \nΧρησιμοποιήστε το CameraΧ και αφαιρέστε το φόντο σε βιντεοκλήσεις
 \nΑυτό μπορεί να μην λειτουργήσει πλήρως, παρακαλώ να είστε προσεκτικοί και να μην εξαρτηθείτε σε αυτή την λειτουργία πάντα!</string>
-    <string name="MainActivity_setup_push_tip_text">Δεν έχετε εγκαταστήσει και ρυθμίσει την εφαρμογή ειδοποιήσεων Push. Το TΡΙfΑ θα λειτουργήσει πλήρως χωρίς ειδοποίηση ώθησης, αλλά πρέπει να είναι συνεχώς σε απευθείας σύνδεση για να λαμβάνετε μηνύματα. Με την προώθηση ειδοποίησης μπορείτε να βελτιώσετε την χρηση μπαταρίας και το internet bandwidth.
-\n
-\nΘέλετε να δείτε πώς μπορείτε να ρυθμίσετε την ειδοποίηση ώθησης τώρα;</string>
     <string name="layout___group_mypubjkey2">Το pubkey μου:</string>
     <string name="title_activity_conferenceinfo">Πληροφορίες διάσκεψης</string>
     <string name="add_group_activity_name">Δημιουργία ιδιωτικής ομάδας</string>
-    <string name="add_public_group_activity_name">Δημιουργία δημόσιας ομάδας</string>
-    <string name="join_public_activity_name">Συμμετοχή σε δημόσια ομάδα</string>
     <string name="layout___conf_title">Τίτλος:</string>
     <string name="title_activity_groupinfo">Πληροφορίες ομάδας</string>
     <string name="pref_description_use_incognito_keyboard2">Ενεργοποιήστε το για να ενημερώσετε το πληκτρολόγιο ώστε να μην μαθαίνει από τις καταχωρημένες σας λέξεις</string>
-    <string name="pref_title_download_push_msg_app">Λήψη εφαρμογής μηνυμάτων ώθησης</string>
     <string name="pref_title_use_camera_x">Αφαίρεση φόντου</string>
     <string name="add_group_activity_help">Δημιουργήστε μια νέα ιδιωτική (μόνο με πρόσκληση) ομάδα με ένα δεδομένο όνομα ομάδας.</string>
     <string name="add_private_group_failed">Η δημιουργία ιδιωτικής ομάδας απέτυχε</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Αφαίρεση εικόνας προφίλ</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Θέλετε να καταργήσετε την εικόνα του προφίλ σας;</string>
     <string name="layout___create_new_private_group">Δημιουργήστε νέα ιδιωτική ομάδα</string>
-    <string name="layout___create_new_public_group">Δημιουργήστε νέα δημόσια ομάδα</string>
     <string name="title_activity_grouppeerinfo">Πληροφορίες ατόμου ομάδας</string>
     <string name="pref_title_use_incognito_keyboard2">Ανωνυμία πληκτρολογίου</string>
-    <string name="add_public_group_activity_help">Δημιουργήστε μια νέα δημόσια ομάδα με ένα δεδομένο όνομα ομάδας.</string>
-    <string name="join_public_group_activity_help">Εγγραφείτε σε μια δημόσια ομάδα με το δεδομένο αναγνωριστικό ομάδας.</string>
     <string name="add_group_activity_add">Δημιουργία ομάδας</string>
     <string name="join_group_activity_join">Συμμετοχή σε ομάδα</string>
-    <string name="join_public_group_joined">Έχετε συμμετάσχει στη δημόσια ομάδα</string>
-    <string name="join_public_group_failed">Η συμμετοχή στη δημόσια ομάδα απέτυχε</string>
-    <string name="add_public_group_failed">Η δημιουργία δημόσιας ομάδας απέτυχε</string>
-    <string name="add_public_group_success">Δημιουργήσατε μια δημόσια ομάδα</string>
     <string name="add_private_group_success">Δημιουργήσατε μια ιδιωτική ομάδα</string>
     <string name="add_friend_failed">Η προσθήκη φίλου απέτυχε</string>
     <string name="add_friend_success">Έχετε προσθέσει έναν νέο φίλο</string>
     <string name="layout___group_name">Όνομα ομάδας</string>
-    <string name="layout___group_id">Αναγνωριστικό ομάδας</string>
     <string name="layout___conf_id">Αναγνωριστικό διάσκεψης:</string>
-    <string name="layout___group_id2">Αναγνωριστικό ομάδας:</string>
     <string name="layout___group_name2">Όνομα ομάδας:</string>
     <string name="layout___group_myname2">Το όνομά μου στην ομάδα:</string>
     <string name="layout___add_friend">Προσθήκη φίλου</string>
-    <string name="layout___join_public_group">Εγγραφείτε σε μια δημόσια ομάδα</string>
-    <string name="pref_title_speakerphone_tweak">Διόρθωση μεγαφώνου για κλήσεις</string>
-    <string name="pref_description_speakerphone_tweak">Εάν η εφαρμογή δεν μεταβεί στο ηχείο σε μια κλήση, τότε προσπαθήστε να ενεργοποιήσετε αυτή την διόρθωση.</string>
-    <string name="MainActivity_setup_push_tip_title">Ρύθμιση Ειδοποιήσεων Push</string>
     <string name="layout___capabilities">Δυνατότητες:</string>
 </resources>

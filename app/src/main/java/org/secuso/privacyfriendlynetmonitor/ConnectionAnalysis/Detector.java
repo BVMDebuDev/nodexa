@@ -65,7 +65,7 @@ import java.util.List;
 
 public class Detector
 {
-    private static final String TAG = "trifa.Detector";
+    private static final String TAG = "nodexa.Detector";
 
     //Members
     //Get commands for shell readin

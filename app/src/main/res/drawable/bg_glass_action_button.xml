@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <gradient
+                        android:angle="135"
+                        android:startColor="#44FFFFFF"
+                        android:centerColor="#2233BEEA"
+                        android:endColor="#22003145" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <stroke
+                        android:width="1dp"
+                        android:color="#55FFFFFF" />
+                    <solid android:color="#00FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <gradient
+                        android:angle="135"
+                        android:startColor="#FFFFFFFF"
+                        android:centerColor="@color/primary"
+                        android:endColor="@color/glass_primary" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <stroke
+                        android:width="1dp"
+                        android:color="@color/glass_outline" />
+                    <solid android:color="#00FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <gradient
+                        android:angle="135"
+                        android:startColor="#DDFFFFFF"
+                        android:centerColor="@color/glass_primary"
+                        android:endColor="#55BCEFFF" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <gradient
+                        android:angle="315"
+                        android:startColor="#00FFFFFF"
+                        android:endColor="#26003145" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <corners android:radius="18dp" />
+                    <stroke
+                        android:width="1dp"
+                        android:color="@color/glass_outline" />
+                    <solid android:color="#00FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

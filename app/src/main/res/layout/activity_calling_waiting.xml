@@ -2,9 +2,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000"
+    android:background="@drawable/main_window_background"
     android:orientation="vertical"
-    tools:context="com.zoffcc.applications.trifa.CallingWaitingActivity">
+    tools:context="com.bvmdebu.nodexa.CallingWaitingActivity">
 
     <TextView
         android:layout_width="match_parent"
@@ -15,10 +15,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight="3"
-        android:background="@android:color/transparent"
+        android:background="@drawable/bg_glass_panel"
         android:gravity="center_horizontal|center_vertical"
+        android:padding="16dp"
         android:text="waiting for friend"
-        android:textColor="@color/md_grey_600"
+        android:textColor="@color/onSurface"
         android:textSize="25sp"
         tools:ignore="HardcodedText" />
 
@@ -30,7 +31,7 @@
         android:background="@android:color/transparent"
         android:gravity="center_horizontal|center_vertical"
         android:text="friend name"
-        android:textColor="@color/md_grey_600"
+        android:textColor="@color/onSurface"
         android:textSize="25sp"
         tools:ignore="HardcodedText" />
 
@@ -41,7 +42,7 @@
         android:background="@android:color/transparent"
         android:gravity="center_horizontal|center_vertical"
         android:text="to come online ..."
-        android:textColor="@color/md_grey_600"
+        android:textColor="@color/onSurfaceVariant"
         android:textSize="25sp"
         tools:ignore="HardcodedText" />
 
@@ -78,7 +79,7 @@
         android:id="@+id/decline_waiting_button"
         android:layout_width="@dimen/calling_activity_bottom_buttons_height"
         android:layout_height="@dimen/calling_activity_bottom_buttons_height"
-        android:background="@android:color/transparent"
+        android:background="@drawable/bg_glass_action_button"
         android:keepScreenOn="true"
         android:scaleType="fitXY"
         android:layout_gravity="center"

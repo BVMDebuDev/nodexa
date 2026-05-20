@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/glass_primary"
+        android:background="@drawable/bg_glass_toolbar"
         android:elevation="0dp"
         app:theme="?attr/actionBarTheme" />
 
@@ -27,10 +27,11 @@
             android:padding="12dp">
 
             <com.google.android.material.card.MaterialCardView
+                android:background="@drawable/bg_glass_panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                app:cardBackgroundColor="@color/glass_surface"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/glass_outline"
@@ -50,35 +51,26 @@
                         app:civ_border_color="?attr/colorPrimary"
                         app:civ_border_width="2dp" />
 
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/profile_icon_edit"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignBottom="@id/profile_icon"
-                        android:layout_alignEnd="@id/profile_icon"
-                        android:layout_margin="4dp"
-                        app:fabSize="mini"
-                        app:srcCompat="@drawable/ic_baseline_edit_24"
-                        app:tint="#FFFFFF" />
-
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/profile_icon_remove"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignBottom="@id/profile_icon"
-                        android:layout_alignStart="@id/profile_icon"
-                        android:layout_margin="4dp"
-                        app:fabSize="mini"
-                        app:srcCompat="@drawable/ic_baseline_clear_24"
-                        app:tint="#FFFFFF" />
+                        android:layout_height="44dp"
+                        android:layout_below="@id/profile_icon"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="14dp"
+                        android:minWidth="112dp"
+                        android:text="@string/profile_edit_picture"
+                        app:icon="@drawable/ic_baseline_edit_24" />
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                android:background="@drawable/bg_glass_panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                app:cardBackgroundColor="@color/glass_surface"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/glass_outline"
@@ -105,11 +97,41 @@
                             android:textColor="?attr/colorOnSurface" />
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_glass_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Status"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <Spinner
+                            android:id="@+id/spinner_own_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:dropDownVerticalOffset="8dp"
+                            android:dropDownWidth="180dp"
+                            android:popupBackground="@drawable/bg_glass_popup"
+                            android:minWidth="96dp" />
+                    </LinearLayout>
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:hint="Status"
+                        android:hint="@string/profile_greetings"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -121,14 +143,24 @@
                             android:textColor="?attr/colorOnSurface" />
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profile_done_button"
+                        style="@style/Widget.Nodexa.GlassButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="18dp"
+                        android:text="@string/profile_done"
+                        app:icon="@drawable/ic_baseline_check_24" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                android:background="@drawable/bg_glass_panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                app:cardBackgroundColor="@color/glass_surface"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/glass_outline"
@@ -149,13 +181,22 @@
                         android:textStyle="bold"
                         android:textSize="16sp" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="Note: Every Tox Client can Join with US"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+
                     <ImageView
                         android:id="@+id/mytoxid_imageview"
-                        android:layout_width="200dp"
-                        android:layout_height="200dp"
+                        android:layout_width="280dp"
+                        android:layout_height="280dp"
                         android:layout_marginVertical="16dp"
-                        android:background="#FFFFFF"
-                        android:padding="8dp" />
+                        android:background="@android:color/transparent"
+                        android:padding="0dp" />
 
                     <TextView
                         android:id="@+id/mytoxid_textview"
@@ -170,7 +211,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/copy_toxid_button"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
@@ -179,7 +220,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/new_nospam_button"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -189,57 +230,23 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="8dp"
-                app:cardBackgroundColor="@color/glass_surface"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/glass_outline"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:gravity="center_horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Identicon"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textStyle="bold"
-                        android:textSize="16sp" />
-
-                    <ImageView
-                        android:id="@+id/my_identicon_imageview"
-                        android:layout_width="120dp"
-                        android:layout_height="120dp"
-                        android:layout_marginTop="16dp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/remove_relay_button"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Nodexa.GlassButton"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="8dp"
-                android:text="@string/layout___remove_own_relay"
-                android:textColor="?attr/colorError" />
+                android:text="@string/layout___remove_own_relay" />
 
             <!-- Hidden for compatibility -->
             <TextView android:id="@+id/my_relay_toxid_textview" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-            <TextView android:id="@+id/my_toxcapabilities_textview" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <TextView android:id="@+id/my_relay_toxid_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <Button android:id="@+id/remove_own_pushurl_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <TextView android:id="@+id/my_pushurl_textview" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <TextView android:id="@+id/my_pushurl_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <TextView android:id="@+id/mytox_network_connections" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+            <ImageView android:id="@+id/my_identicon_imageview" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <Button android:id="@+id/load_network_connections_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <TextView android:id="@+id/dummy_0004" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 

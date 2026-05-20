@@ -1,6 +1,6 @@
 /**
- * [TRIfA], Java part of Tox Reference Implementation for Android
- * Copyright (C) 2017 Zoff <zoff@zoff.cc>
+ * [Nodexa], Java part of Tox Reference Implementation for Android
+ * Copyright (C) 2017 BVMDebu <bvmdebu@bvmdebu.cc>
  * <p>
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -42,16 +42,16 @@ import androidx.core.graphics.ColorUtils;
 
 public class EmojiTextViewLinks extends com.vanniktech.emoji.EmojiTextView
 {
-    private static final String TAG = "trifa.EmojiTextV";
+    private static final String TAG = "nodexa.EmojiTextV";
 
     private static final int MIN_PHONE_NUMBER_LENGTH = 8;
-    private static final int DEFAULT_COLOR = Color.RED;
+    private static final int DEFAULT_COLOR = Color.WHITE;
 
     private AutoLinkOnClickListener autoLinkOnClickListener;
     private AutoLinkMode[] autoLinkModes;
     private String customRegex;
 
-    private boolean isUnderLineEnabled = false;
+    private boolean isUnderLineEnabled = true;
 
     private int mentionModeColor = DEFAULT_COLOR;
     private int hashtagModeColor = DEFAULT_COLOR;
@@ -232,32 +232,32 @@ public class EmojiTextViewLinks extends com.vanniktech.emoji.EmojiTextView
 
     public void setMentionModeColor(@ColorInt int mentionModeColor)
     {
-        this.mentionModeColor = mentionModeColor;
+        this.mentionModeColor = DEFAULT_COLOR;
     }
 
     public void setHashtagModeColor(@ColorInt int hashtagModeColor)
     {
-        this.hashtagModeColor = hashtagModeColor;
+        this.hashtagModeColor = DEFAULT_COLOR;
     }
 
     public void setUrlModeColor(@ColorInt int urlModeColor)
     {
-        this.urlModeColor = urlModeColor;
+        this.urlModeColor = DEFAULT_COLOR;
     }
 
     public void setPhoneModeColor(@ColorInt int phoneModeColor)
     {
-        this.phoneModeColor = phoneModeColor;
+        this.phoneModeColor = DEFAULT_COLOR;
     }
 
     public void setEmailModeColor(@ColorInt int emailModeColor)
     {
-        this.emailModeColor = emailModeColor;
+        this.emailModeColor = DEFAULT_COLOR;
     }
 
     public void setCustomModeColor(@ColorInt int customModeColor)
     {
-        this.customModeColor = customModeColor;
+        this.customModeColor = DEFAULT_COLOR;
     }
 
     public void setSelectedStateColor(@ColorInt int defaultSelectedColor)

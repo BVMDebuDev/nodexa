@@ -57,7 +57,7 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-    <!--<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>-->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.RAISED_THREAD_PRIORITY" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
@@ -69,13 +69,14 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:icon="@mipmap/ic_launcher4"
-        android:roundIcon="@mipmap/ic_launcher4_round"
-        android:label="TRIfA"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Nodexa"
         android:supportsRtl="true"
         android:requestLegacyExternalStorage="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/AppTheme"
-        tools:replace="android:allowBackup,android:fullBackupContent,android:label">
+        tools:replace="android:allowBackup,android:label">
 
         <activity
             android:name=".StartMainActivityWrapper"
@@ -110,44 +111,9 @@
             android:label="Blocked Friends">
         </activity>
         <activity
-            android:name=".AddPrivateGroupActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/add_group_activity_name">
-        </activity>
-        <activity
-            android:name=".AddPublicGroupActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/add_public_group_activity_name">
-        </activity>
-        <activity
-            android:name=".JoinPublicGroupActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/join_public_activity_name">
-        </activity>
-        <activity
             android:name=".MessageListActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
             android:label="@string/message_list_activity_name">
-        </activity>
-        <activity
-            android:name=".ConferenceMessageListActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/conference_message_list_activity_name">
-        </activity>
-        <activity
-            android:name=".GroupMessageListActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/group_message_list_activity_name">
-        </activity>
-        <activity
-            android:name=".ConferenceAudioActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/conference_audio_activity_name">
-        </activity>
-        <activity
-            android:name=".ConfGroupAudioPlayer"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/conference_audio_activity_player_name">
         </activity>
         <activity
             android:name=".CallingActivity"
@@ -184,26 +150,6 @@
             android:label="@string/title_activity_friendinfo">
         </activity>
         <activity
-            android:name=".ConferenceInfoActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/title_activity_conferenceinfo">
-        </activity>
-        <activity
-            android:name=".GroupInfoActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/title_activity_conferenceinfo">
-        </activity>
-        <activity
-            android:name=".ConferencePeerInfoActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/title_activity_conferencepeerinfo">
-        </activity>
-        <activity
-            android:name=".GroupPeerInfoActivity"
-            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
-            android:label="@string/title_activity_grouppeerinfo">
-        </activity>
-        <activity
             android:name=".ImageviewerActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
         </activity>
@@ -212,11 +158,15 @@
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
         </activity>
         <activity
-            android:name=".TrifaSetPatternActivity"
+            android:name=".VideoViewerActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
         </activity>
         <activity
-            android:name=".TrifaCheckPatternActivity"
+            android:name=".NodexaSetPatternActivity"
+            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
+        </activity>
+        <activity
+            android:name=".NodexaCheckPatternActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
         </activity>
         <activity
@@ -244,16 +194,17 @@
             android:label="@string/title_activity_settings">
         </activity>
         <activity
+            android:name=".BiometricSettingsActivity"
+            android:excludeFromRecents="true"
+            android:label="@string/biometric_settings_title">
+        </activity>
+        <activity
             android:name=".Aboutpage"
             android:label="@string/title_activity_aboutpage">
         </activity>
         <activity
-            android:name=".MaintenanceActivity"
-            android:label="@string/title_activity_maintenance">
-        </activity>
-        <activity
-            android:name=".ExportActivity"
-            android:label="@string/title_activity_export">
+            android:name=".BackupActivity"
+            android:label="@string/title_activity_backup">
         </activity>
         <activity
             android:name=".ShareActivity"
@@ -330,7 +281,7 @@
         </receiver>
 
         <service
-            android:name=".TrifaToxService"
+            android:name=".NodexaToxService"
             android:enabled="true"
             android:foregroundServiceType="specialUse"
             android:exported="false">
@@ -349,26 +300,6 @@
         </service>
 
         <service
-            android:name=".ConfGroupAudioService"
-            android:enabled="true"
-            android:foregroundServiceType="specialUse"
-            android:exported="false">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="watchdog service" />
-        </service>
-
-        <service
-            android:name=".GroupGroupAudioService"
-            android:enabled="true"
-            android:foregroundServiceType="specialUse"
-            android:exported="false">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="watchdog service" />
-        </service>
-
-        <service
             android:name=".CallAudioService"
             android:enabled="true"
             android:foregroundServiceType="specialUse"
@@ -378,35 +309,28 @@
                 android:value="watchdog service" />
         </service>
 
-        <receiver android:name=".ConfGroupAudioService$ButtonReceiver" android:enabled="true">
-        </receiver>
-
         <receiver android:name=".CallAudioService$ButtonReceiver" android:enabled="true">
         </receiver>
 
         <receiver android:name=".WakeupAlarmReceiver" android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.zoffcc.applications.trifa.TOXSERVICE_ALARM">
+                <action android:name="com.bvmdebu.nodexa.TOXSERVICE_ALARM">
                 </action>
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".MyExternReceiver" android:enabled="true" android:exported="true">
+        <service
+            android:name=".NodexaFirebaseMessagingService"
+            android:exported="false">
             <intent-filter>
-                <action android:name="com.zoffcc.applications.trifa.EXTERN_RECV" />
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
-        </receiver>
-
-        <receiver android:name=".MyTokenReceiver" android:enabled="true" android:exported="true">
-            <intent-filter>
-                <action android:name="com.zoffcc.applications.trifa.TOKEN_CHANGED" />
-            </intent-filter>
-        </receiver>
+        </service>
 
         <provider
             android:name=".StdContentProvider"
-            android:authorities="com.zoffcc.applications.trifa.std_fileprovider"
+            android:authorities="com.bvmdebu.nodexa.std_fileprovider"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data
@@ -416,19 +340,12 @@
 
         <provider
             android:name=".Ext2ContentProvider"
-            android:authorities="com.zoffcc.applications.trifa.ext2_provider"
+            android:authorities="com.bvmdebu.nodexa.ext2_provider"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/ext2filepaths" />
-        </provider>
-
-        <provider
-            android:name=".IOCipherContentProvider"
-            android:authorities="com.zoffcc.applications.trifa.ext1_fileprovider"
-            android:grantUriPermissions="true"
-            android:exported="true">
         </provider>
 
     </application>

@@ -17,8 +17,8 @@
     <string name="title_activity_aboutpage">در باره</string>
     <string name="title_activity_set_password">گذاشتن رمز عبور</string>
     <string name="title_activity_check_password">رمز عبور را وارد کنید</string>
-    <string name="title_activity_share">با TRIfA باز کنید</string>
-    <string name="title_activity_maintenance">نگهداری</string>
+    <string name="title_activity_share">با Nodexa باز کنید</string>
+    <string name="title_activity_backup">Backup</string>
 
 
     <string-array name="spinner_own_status_array">
@@ -86,26 +86,11 @@
     <string name="pref_title_orbot_enabled">Tor Proxy را فعال کنید</string>
     <string name="pref_description_orbot_enabled">برای استفاده از این ، باید Orbot را نصب کنید. \nتغییر نیاز به RESTART دارد!</string>
 
-    <string name="pref_title_fps_half">فریم در ثانیه</string>
-    <string name="pref_description_fps_half">فیلم فریم 1/2: بنابراین 12fps به جای 25fps</string>
-
-    <string name="pref_title_set_fps">تنظیم فریم در ثانیه</string>
-    <string name="pref_description_set_fps">سعی کنید ویدیوی 15 فریم در ثانیه را فریمرفت تنظیم کنید ، این ممکن است در برخی از تلفن ها خراب شود</string>
-
     <string name="pref_title_display_name">نام نمایش</string>
     <string name="pref_default_display_name">جان اسمیت</string>
 
-    <string name="pref_title_conference_show_system_messages">پیام های سیستم</string>
-    <string name="pref_description_conference_show_system_messages">نمایش پیام های سیستم در کنفرانس ها</string>
-
     <string name="pref_title_local_discovery_enabled">کشف شبکه</string>
     <string name="pref_description_local_discovery_enabled">برای راه اندازي از گره ها در LAN محلي استفاده كنيد</string>
-
-    <string name="pref_title_U_keep_nospam">NoSpam را نگه دارید</string>
-    <string name="pref_description_U_keep_nospam">مقدار NoSpam را حفظ کنید. این بی خطر نیست ، فقط اگر می دانید چه می کنید فعال کنید!</string>
-
-    <string name="pref_title_allow_screen_off_in_audio_call">صفحه را خاموش کنید</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">اگر با خاموش کردن صفحه در Audiocall مشکلی دارید ، این را خاموش کنید</string>
 
     <string name="pref_title_X_zoom_incoming_video">پنجره بزرگنمایی Videocall</string>
     <string name="pref_description_X_zoom_incoming_video">اجازه دهید پنجره Videocall را بزرگنمایی کنید. این به طور کامل کار نمی کند!</string>
@@ -114,7 +99,6 @@
     <string name="pref_description_X_use_native_audio_play">!! Expermimental !! \nبرای پخش صدا از صدای بومی استفاده کنید</string>
 
     <string name="pref_title_X_battery_saving_mode">حالت پس انداز باتری</string>
-    <string name="pref_description_X_battery_saving_mode">!! Expermimental !! \nاین باتری کمی بیشتر صرفه جویی می کند ، اما ارسال و دریافت این پیام مدت زمان بیشتری خواهد برد. \nاحتمالاً برخی از اثرات بد دیگر نیز وجود دارد!</string>
 
     <string name="pref_title_X_misc_button_enabled">متفرقه دکمه</string>
     <string name="pref_description_X_misc_button_enabled">!! برای ارسال پیام ثابت دکمه ای را در صفحه تماس بگیرید</string>
@@ -187,7 +171,6 @@
     </string-array>
 
     <string name="pref_title_X_battery_saving_timeout">زمان آفلاین در حالت Batterysavings</string>
-    <string name="pref_description_X_battery_saving_timeout">تنظیم پیش فرض 15 دقیقه است</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -246,7 +229,7 @@
     <string name="MainActivity_profile">مشخصات</string>
     <string name="MainActivity_settings">تنظیمات</string>
     <string name="MainActivity_logout_login">ورود /ورود</string>
-    <string name="MainActivity_maint">نگهداری</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">در باره</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="MainActivity_available">در دسترس</string>
@@ -255,7 +238,7 @@
     <string name="MainActivity_no_button">نه</string>
     <string name="MainActivity_ok_take_me_there_button">خوب ، من را آنجا ببر</string>
     <string name="MainActivity_info_dialog_title">اطلاعات</string>
-    <string name="MainActivity_add_to_batt_opt">لطفاً برای استفاده از Batteryoptimization ، TRIfA را به لیست استثناء اضافه کنید!</string>
+    <string name="MainActivity_add_to_batt_opt">لطفاً برای استفاده از Batteryoptimization ، Nodexa را به لیست استثناء اضافه کنید!</string>
     <string name="MainActivity_friend_is_typing">دوست در حال تایپ کردن است ...</string>
     <string name="MainActivity_notification_new_message">پیام جدید</string>
     <string name="MainActivity_notification_new_message2">پیام جدید</string>
@@ -263,16 +246,15 @@
     <string name="MainActivity_error_starting_email_app">خطا در شروع برنامه ایمیل</string>
     <string name="MainActivity_no_email_app_found">هیچ برنامه ایمیل یافت نشد</string>
     <string name="MainActivity_toast_msg_deleted">پیام ها حذف شدند</string>
-    <string name="MainActivity_toast_msg_exported">پیام ها صادر شد</string>
     <string name="MainActivity_toast_msgs_deleted">پیام ها حذف شدند</string>
     <string name="MainActivity_notification_new_message3">پیام جدید</string>
     <string name="MainActivity_notification_new_message4">پیام جدید</string>
     <string name="MainActivity_notification_new_message5">پیام جدید</string>
 
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
+    <string name="Aboutpage_0">Nodexa Crashlog</string>
     <string name="Aboutpage_2">گزارش Crash را از طریق ایمیل ارسال کنید</string>
     <string name="Aboutpage_4">خواندن اطلاعات خرابی ...</string>
-    <string name="Aboutpage_5a">TRIfA a Tox Client برای Android</string>
+    <string name="Aboutpage_5a">Nodexa a Tox Client برای Android</string>
     <string name="Aboutpage_5b">نسخه:</string>
     <string name="Aboutpage_6">Tox چیست؟</string>
     <string name="Aboutpage_8">کتابخانه های استفاده شده:</string>
@@ -319,8 +301,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">تنظیم مجدد Bootstrapnodes به طور پیش فرض</string>
     <string name="layout___test_notification_sound">تست صدای اعلان</string>
     <string name="layout___test_ringtone_sound">تست صدای زنگ</string>
-    <string name="layout___export_tox_savedata_unsecure">صادرات توکس ذخیره شده * ناامن *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">درگاه IM TOX SAVADATA * عدم اطمینان *</string>
     <string name="layout___click_image_to_change_your_avatar">روی تصویر کلیک کنید تا آواتار خود را تغییر دهید</string>
     <string name="layout___remove_own_relay">رله خود را حذف کنید</string>
     <string name="layout___relay_pubkey">رله Pubkey:</string>

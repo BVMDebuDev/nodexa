@@ -73,7 +73,7 @@
                 android:layout_gravity="bottom"
                 android:layout_marginBottom="4dp"
                 android:layout_marginStart="10dp"
-                android:src="@drawable/user_pacific"
+                android:src="@drawable/ic_default_avatar"
                 app:civ_border_color="@color/glass_outline"
                 app:civ_border_width="1dp" />
         </LinearLayout>

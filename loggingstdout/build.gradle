@@ -2,7 +2,6 @@ apply plugin: 'com.android.library'
 
 android {
     compileSdkVersion = 29
-    buildToolsVersion = '30.0.3'
     compileOptions.encoding = 'UTF-8'
 
     defaultConfig {
@@ -55,6 +54,5 @@ android {
             path 'src/main/cpp/CMakeLists.txt'
         }
     }
-    namespace 'com.zoffcc.applications.loggingstdout'
+    namespace 'com.bvmdebu.loggingstdout'
 }
-

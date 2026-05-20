@@ -1,10 +1,15 @@
-# Built artifacts
+# Gradle / Android build output
 bin/
 gen/
 out/
 build/
 .gradle/
 **/build/
+.cxx/
+.externalNativeBuild/
+**/.cxx/
+**/.externalNativeBuild/
+captures/
 
 # IDE files
 .idea/
@@ -17,20 +22,32 @@ build/
 
 # Local configuration
 local.properties
+app/google-services.json
 .DS_Store
 Thumbs.db
 
-# JNI artifacts
-jnilib/build/
-native-audio-jni/build/
-loggingstdout/build/
-app/build/
+# Generated reports and packaged artifacts
+lint-report.*
+**/lint-report.*
+*.apk
+*.aab
+*.ap_
+*.dex
 
 # Captures and logs
-captures/
 *.log
+*.hprof
 
-# Backup files
+# Local secrets / signing
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.properties.local
+
+# Backup/editor files
 *~
 *.swp
+*.swo
 *.bak

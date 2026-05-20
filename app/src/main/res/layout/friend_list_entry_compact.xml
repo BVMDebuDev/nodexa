@@ -79,8 +79,31 @@
             android:layout_alignEnd="@id/f_avatar_icon"
             android:visibility="gone" />
 
+        <LinearLayout
+            android:id="@+id/f_state_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/f_pin_indicator"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="4dp"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/f_notification"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
         <!-- Hidden legacy views -->
-        <ImageView android:id="@+id/f_notification" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
         <TextView android:id="@+id/f_status_message" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
         <TextView android:id="@+id/f_ip_addr_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
         <TextView android:id="@+id/f_last_online_timestamp" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />

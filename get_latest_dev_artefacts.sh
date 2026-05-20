@@ -7,7 +7,7 @@ export _HOME_
 
 jq --version || exit 1
 
-furl_text=$(wget -q -O - 'https://circleci.com/api/v1.1/project/github/zoff99/ToxAndroidRefImpl/latest/artifacts?branch=zoff99%2Fdev003&filter=successful')
+furl_text=$(wget -q -O - 'https://circleci.com/api/v1.1/project/github/bvmdebu/ToxAndroidRefImpl/latest/artifacts?branch=bvmdebu%2Fdev003&filter=successful')
 libs_urls=$(echo $furl_text |jq ' .[].url' |grep 'libjni-c-toxcore.so')
 
 url_arm_lib=$(echo "$libs_urls" |grep /armeabi/|tr -d '"')

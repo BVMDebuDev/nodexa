@@ -16,8 +16,8 @@
     <string name="title_activity_aboutpage">Di</string>
     <string name="title_activity_set_password">Impostare la password</string>
     <string name="title_activity_check_password">Inserire la password</string>
-    <string name="title_activity_share">aperto con TRIfA</string>
-    <string name="title_activity_maintenance">Manutenzione</string>
+    <string name="title_activity_share">aperto con Nodexa</string>
+    <string name="title_activity_backup">Backup</string>
     <string-array name="spinner_own_status_array">
         <item>in linea</item>
         <item>Lontano</item>
@@ -69,26 +69,15 @@
     <string name="pref_description_udp_enabled">per la maggior parte dei dispositivi mobili UDP causerà molto più traffico Internet. \nIl cambio ha bisogno di RIAVVIO! \nL\'impostazione predefinita è OFF</string>
     <string name="pref_title_orbot_enabled">abilitare Tor Proxy</string>
     <string name="pref_description_orbot_enabled">Devi usare Orbot per usare questo. \nIl cambio ha bisogno di RIAVVIO!</string>
-    <string name="pref_title_fps_half">fps più bassi</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: quindi 12 fps invece di 25 fps</string>
-    <string name="pref_title_set_fps">imposta fps</string>
-    <string name="pref_description_set_fps">prova a impostare framerate video a 15 fps, questo potrebbe bloccarsi su alcuni telefoni</string>
     <string name="pref_title_display_name">Nome da visualizzare</string>
     <string name="pref_default_display_name">John Smith</string>
-    <string name="pref_title_conference_show_system_messages">Messaggi di sistema</string>
-    <string name="pref_description_conference_show_system_messages">mostra i messaggi di sistema nelle conferenze</string>
     <string name="pref_title_local_discovery_enabled">Rilevazione LAN</string>
     <string name="pref_description_local_discovery_enabled">utilizzare i nodi sulla LAN locale per il bootstrap</string>
-    <string name="pref_title_U_keep_nospam">mantenere NoSpam</string>
-    <string name="pref_description_U_keep_nospam">mantenere il valore NoSpam. Questo non è sicuro, attivalo solo se sai cosa stai facendo!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Spegni lo schermo</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Se si verificano problemi con lo spegnimento dello schermo in una chiamata audio, impostarlo su off</string>
     <string name="pref_title_X_zoom_incoming_video">Zoom Finestra Videocall</string>
     <string name="pref_description_X_zoom_incoming_video">consentire di pizzicare-ingrandire la finestra di Videocall. Questo non funziona completamente!</string>
     <string name="pref_title_X_use_native_audio_play">Sistema audio nativo</string>
     <string name="pref_description_X_use_native_audio_play">!! Sperimentale !! \nUtilizzare audio nativo per riprodurre l\'audio</string>
     <string name="pref_title_X_battery_saving_mode">Modalità risparmio batteria</string>
-    <string name="pref_description_X_battery_saving_mode">!! Sperimentale !! \nquesto farà risparmiare un po \'più di batteria, ma il messaggio richiederà più tempo per inviare e ricevere. \n Probabilmente anche altri effetti negativi!</string>
     <string name="pref_title_X_misc_button_enabled">Varie. Pulsante</string>
     <string name="pref_description_X_misc_button_enabled">!! Sperimentale !! \naggiungi un pulsante nella schermata di chiamata per inviare un messaggio fisso</string>
     <string name="pref_title_X_eac_delay_ms">Ritardo AEC</string>
@@ -151,7 +140,6 @@
         <item>20</item>
     </string-array>
     <string name="pref_title_X_battery_saving_timeout">Tempo offline in modalità Risparmio batteria</string>
-    <string name="pref_description_X_battery_saving_timeout">L\'impostazione predefinita è 15 minuti</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -194,7 +182,7 @@
     <string name="MainActivity_profile">Profilo</string>
     <string name="MainActivity_settings">impostazioni</string>
     <string name="MainActivity_logout_login">Logout /Login</string>
-    <string name="MainActivity_maint">Manutenzione</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">Di</string>
     <string name="MainActivity_exit">Uscita</string>
     <string name="MainActivity_available">A disposizione</string>
@@ -203,7 +191,7 @@
     <string name="MainActivity_no_button">no</string>
     <string name="MainActivity_ok_take_me_there_button">OK, portami lì</string>
     <string name="MainActivity_info_dialog_title">INFORMAZIONI</string>
-    <string name="MainActivity_add_to_batt_opt">Aggiungi TRIfA all\'elenco delle eccezioni per Batteryoptimization!</string>
+    <string name="MainActivity_add_to_batt_opt">Aggiungi Nodexa all\'elenco delle eccezioni per Batteryoptimization!</string>
     <string name="MainActivity_friend_is_typing">amico sta scrivendo ...</string>
     <string name="MainActivity_notification_new_message">nuovo messaggio</string>
     <string name="MainActivity_notification_new_message2">nuovo messaggio</string>
@@ -211,15 +199,14 @@
     <string name="MainActivity_error_starting_email_app">Errore durante l\'avvio dell\'app e-mail</string>
     <string name="MainActivity_no_email_app_found">Nessuna app di posta elettronica trovata</string>
     <string name="MainActivity_toast_msg_deleted">Messaggi cancellati</string>
-    <string name="MainActivity_toast_msg_exported">Messaggi esportati</string>
     <string name="MainActivity_toast_msgs_deleted">Messaggi cancellati</string>
     <string name="MainActivity_notification_new_message3">nuovo messaggio</string>
     <string name="MainActivity_notification_new_message4">nuovo messaggio</string>
     <string name="MainActivity_notification_new_message5">nuovo messaggio</string>
-    <string name="Aboutpage_0">Registro dei crash del TRIfA</string>
+    <string name="Aboutpage_0">Registro dei crash del Nodexa</string>
     <string name="Aboutpage_2">invia un rapporto di crash via e-mail</string>
     <string name="Aboutpage_4">leggere le informazioni sugli arresti anomali ...</string>
-    <string name="Aboutpage_5a">TRIfA un client Tox per Android</string>
+    <string name="Aboutpage_5a">Nodexa un client Tox per Android</string>
     <string name="Aboutpage_5b">Versione:</string>
     <string name="Aboutpage_6">Che cos\'è Tox?</string>
     <string name="Aboutpage_8">librerie usate:</string>
@@ -255,8 +242,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">ripristina Bootstrapnodes ai valori predefiniti</string>
     <string name="layout___test_notification_sound">test Suono di notifica</string>
     <string name="layout___test_ringtone_sound">prova il suono della suoneria</string>
-    <string name="layout___export_tox_savedata_unsecure">esporta tox savedata * non sicuro *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">Porta IM TOX SAVADATA * UNSECURE *</string>
     <string name="layout___click_image_to_change_your_avatar">fai clic su Immagine per cambiare il tuo avatar</string>
     <string name="layout___remove_own_relay">rimuovere il proprio relè</string>
     <string name="layout___relay_pubkey">Relè Pubkey:</string>
@@ -307,8 +292,6 @@
     <string name="title_activity_wrong_credentials">Credenziali sbagliate</string>
     <string name="layout___iobrowser_start">sfoglia l\'archivio crittografato</string>
     <string name="messages_search_default_text">ricercare ...</string>
-    <string name="MainActivity_new_noti_token_dialog_text">Nuovo token di notifica ricevuto. Usare questo Token\?</string>
-    <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">si</string>
     <string name="pref_description_auto_accept_all_upto">accettare automaticamente tutti i file fino a 200 MByte di dimensioni</string>
     <string name="pref_title_auto_accept_all_upto">accettare automaticamente tutti i file</string>
@@ -316,7 +299,6 @@
     <string name="pref_title_compact_chatlist">Lista chat compatta</string>
     <string name="pref_description_compact_friendlist">Rendere la lista degli amici più compatta, se hai una grande lista di amici</string>
     <string name="pref_title_compact_friendlist">Lista amici compatta</string>
-    <string name="pref_title_use_push_service">Usa servizio push</string>
     <string name="title_activity_conferenceinfo">Informazioni sulla conferenza</string>
     <string name="pref_title_use_incognito_keyboard2">Tastiera in incognito</string>
     <string name="pref_description_use_incognito_keyboard2">Attivare per indicare alla tastiera di non imparare dalle parole immesse</string>
@@ -326,8 +308,6 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">Rimuovere l\'immagine del profilo</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vuoi rimuovere la tua immagine del profilo\?</string>
     <string name="layout___capabilities">Capacità:</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">Esporta chat criptate *non sicuro*</string>
-    <string name="pref_title_download_push_msg_app">Scarica l\'app Push Message</string>
     <string name="pref_title_toxirc_muted_peers_01">Utenti disattivati di Toxirc Bridge</string>
     <string name="pref_description_toxirc_muted_peers_01">Utente 1 silenziato (lasciare vuoto se non usato)</string>
     <string name="pref_description_toxirc_muted_peers_02">Utente 2 silenziato (lasciare vuoto se non usato)</string>
@@ -340,32 +320,15 @@
     <string name="layout___conf_title">Titolo:</string>
     <string name="layout___friends_pushurl">URL push degli amici:</string>
     <string name="layout___remove_friends_pushurl">rimuovi l\'URL push di amici</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">Esporta file criptati *non sicuro*</string>
-    <string name="pref_description_use_push_service">ATTENZIONE: Questo userà Google FCM o Unified Push per salvare batteria e larghezza di banda.
-\nL\'app farà connessioni HTTPS direttamente ad alcuni server PUSH (non via Tox).
-\nAttiva questo solo se accetti questo.
-\nQuesta funzionalità ha bisogno che l\'app Tox Message App sia installata.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">condividere file</string>
     <string name="layout___remove_own_pushurl">Rimuovi URL Push</string>
     <string name="layout___own_pushurl">URL push:</string>
-    <string name="pref_title_speakerphone_tweak">Correzione degli altoparlanti per le chiamate</string>
-    <string name="MainActivity_setup_push_tip_title">Impostare la notifica push</string>
-    <string name="MainActivity_setup_push_tip_text">Non hai installato l\'app di notifica push e non hai impostato la notifica push. TRIfA funzionerà completamente senza Push Notification, ma deve essere costantemente online per ricevere messaggi. Con Push Notification puoi risparmiare batteria e larghezza di banda Internet.
-\n
-\nVuoi vedere come puoi impostare la notifica push ora\?</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Condividi file a TRIfa attraverso l\'intento di condivisione.</string>
-    <string name="pref_description_speakerphone_tweak">Se l\'app non cambia altoparlante in chiamata, allora attiva questa fix.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Paging dei messaggi</string>
-    <string name="add_public_group_activity_name">Crea gruppo pubblico</string>
-    <string name="join_public_activity_name">Entra nel gruppo pubblico</string>
     <string name="group_message_list_activity_name">Gruppo</string>
     <string name="title_activity_groupinfo">Info gruppo</string>
     <string name="title_activity_grouppeerinfo">Peerinfo Gruppo</string>
     <string name="add_group_activity_name">Crea gruppo privato</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">aprire i file dalla memoria crittografata</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Nuove chat di gruppo</string>
     <string name="pref_title_custom_bootstrap_nodes">Utilizzare nodi Bootstrap personalizzati</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">aprire i file direttamente dall\'archiviazione crittografata tramite Intent. Questo può essere potenzialmente pericoloso, perché altre app dannose potrebbero aprire altri file nell\'archivio crittografato di TRIfA.</string>
     <string name="FriendListHolder_toggle_notification_silent_title">attiva/disattiva Notifica</string>
     <string name="add_friend_success">Hai aggiunto un nuovo amico</string>
     <string name="layout___load_network_connections">caricare le connessioni di rete</string>
@@ -374,11 +337,8 @@
     <string name="pref_title_mic_gain_factor_toggle">Guadagno del microfono per abbassare il volume</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Imposta il numero di messaggi da mostrare per pagina. 0 significa nessuna paginazione</string>
     <string name="pref_description_mic_gain_factor_toggle">Se il microfono registra con troppa sensibilità, abilitare questa impostazione e il fattore di guadagno del microfono abbasserà effettivamente il volume del microfono</string>
-    <string name="pref_title_allow_push_server_ntfy">Consenti il server ntfy.sh</string>
     <string name="pref_description_enable_ngc_features">!! Sperimentale!!
 \nQuesto NON funziona completamente !!</string>
-    <string name="pref_description_allow_push_server_ntfy">ATTENZIONE: si consenti al server ntfy.sh di ricevere notifiche push, questo potrebbe far trapelare i tuoi metadati di timestamp quando ricevi notifiche push, se un amico si iscrive con il tuo token push. ntfy.sh NON ha password e NESSUNA autenticazione. Sei stato avvertito.</string>
-    <string name="add_public_group_success">Hai creato un gruppo pubblico</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
     <string name="incoming_filetransfer_size_too_large">Dimensione del file in arrivo troppo grande. Possono essere ricevuti solo file fino a 2 GByte.</string>
     <string name="FriendListHolder_toggle_notification_silent_message">Vuoi attivare/disattivare il silenzio delle notifiche per questo amico\?</string>
@@ -387,30 +347,19 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_title">annullare il trasferimento di file</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
     <string name="layout___group_name2">Nome del gruppo:</string>
-    <string name="layout___create_new_public_group">Creare un nuovo gruppo pubblico</string>
-    <string name="layout___join_public_group">Partecipare a un gruppo pubblico</string>
     <string name="add_friend_failed">l\'aggiunta di un amico non è riuscita</string>
-    <string name="join_public_group_failed">L\'adesione al gruppo pubblico è fallita</string>
     <string name="add_private_group_failed">La creazione di un gruppo pubblico è fallita</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">annullare il trasferimento di file</string>
     <string name="join_group_activity_join">Unirsi al gruppo</string>
     <string name="add_group_activity_help">Crea un nuovo gruppo privato (solo su invito) con un determinato nome di gruppo.</string>
-    <string name="add_public_group_activity_help">Creare un nuovo gruppo pubblico con un determinato nome di gruppo.</string>
-    <string name="join_public_group_activity_help">Partecipare a un gruppo pubblico con l\'ID del gruppo indicato.</string>
     <string name="add_group_activity_add">Creare un gruppo</string>
-    <string name="join_public_group_joined">Hai aderito al Gruppo Pubblico</string>
-    <string name="add_public_group_failed">La creazione di un gruppo pubblico è fallita</string>
     <string name="layout___group_name">Nome del gruppo</string>
     <string name="layout___audio_roundtrip_test_start">Test di latenza audio</string>
-    <string name="join_public_group_activity_warning">Avvertimento:
-\nl\'adesione a un gruppo pubblico tramite ID gruppo non funziona ancora in modo affidabile!!</string>
     <string name="add_private_group_success">Hai creato un gruppo privato</string>
     <string name="invite_friend_success">Hai ricevuto una richiesta di amicizia</string>
     <string name="invite_join_group_success">Sei stato invitato a far parte di un gruppo</string>
     <string name="invite_join_conference_success">Siete stati invitati a una conferenza di gruppo</string>
-    <string name="layout___group_id">ID di gruppo</string>
-    <string name="layout___group_id2">ID di gruppo:</string>
-    <string name="MainActivity_join_trifa_groupchat">Iscriviti al Gruppo Info</string>
+    <string name="MainActivity_join_nodexa_groupchat">Iscriviti al Gruppo Info</string>
     <string name="layout___peer_first_join_date">Data della prima iscrizione:</string>
     <string name="layout___conf_message_stats">Messaggi in Conferenza:</string>
     <string name="layout___group_peerlimit2">Limite di nodi:</string>
@@ -424,11 +373,9 @@
     <string name="MainActivity_manually_logged_out_true">attivare</string>
     <string name="MainActivity_manually_logged_out_false">Disconnettersi</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Tenere premuto per registrare un messaggio audio</string>
-    <string name="title_activity_export">Esportare</string>
     <string name="pref_title_gainprocessing_active">Guadagno dal microfono</string>
     <string name="pref_description_gainprocessing_active">regola automaticamente il guadagno del microfono per rendere il suono più forte.\nSe si verificano problemi durante le chiamate, provare a disattivare questa opzione</string>
     <string name="pref_title_rnnoise_active">Rumore di sfondo</string>
     <string name="pref_description_rnnoise_active">Rimuovere il rumore di fondo con RNNoise</string>
     <string name="layout___report_issue">segnalare un bug o un problema</string>
-    <string name="layout___reveal_passwords">rivelare password ed esportare</string>
 </resources>

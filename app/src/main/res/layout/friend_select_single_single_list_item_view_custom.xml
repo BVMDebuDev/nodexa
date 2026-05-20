@@ -3,40 +3,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/outside_friend_info_container"
     android:layout_width="fill_parent"
-    android:layout_height="87dp"
+    android:layout_height="wrap_content"
     android:layout_margin="0dp"
     android:background="@null"
     android:elevation="0dp"
     android:orientation="vertical"
-    android:padding="0dip">
+    android:padding="4dp">
 
     <RelativeLayout
         android:id="@+id/friend_line_container"
         android:layout_width="fill_parent"
         android:layout_height="85dp"
-        android:layout_marginLeft="0dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginRight="0dp"
-        android:layout_marginBottom="0dp"
-        android:background="@null"
-        android:elevation="2dp"
-        android:padding="2dip">
+        android:background="@drawable/bg_glass_card"
+        android:elevation="0dp"
+        android:padding="8dp">
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/f_avatar_icon"
-            android:layout_width="60dp"
+            android:layout_width="52dp"
             android:layout_height="fill_parent"
             android:layout_alignParentTop="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginLeft="8dp"
+            android:layout_marginLeft="2dp"
             android:layout_marginRight="6dip"
             android:src="@drawable/circle_blue"
-            app:civ_border_color="#40000000"
-            app:civ_border_width="4dp" />
+            app:civ_border_color="@color/glass_outline"
+            app:civ_border_width="2dp" />
 
         <RelativeLayout
             android:id="@+id/f_status_container"
-            android:layout_width="18dp"
+            android:layout_width="12dp"
             android:layout_height="fill_parent"
             android:layout_alignParentTop="true"
             android:layout_alignParentBottom="true"
@@ -45,16 +41,18 @@
 
             <ImageView
                 android:id="@+id/f_status_icon"
-                android:layout_width="18dp"
-                android:layout_height="fill_parent"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_centerInParent="true"
                 android:scaleType="centerInside"
                 android:src="@drawable/circle_red" />
 
             <ImageView
                 android:id="@+id/f_relay_icon"
-                android:layout_width="10dp"
-                android:layout_height="fill_parent"
-                android:layout_marginLeft="4dip"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
                 android:scaleType="centerInside"
                 android:src="@drawable/circle_red"
                 android:visibility="invisible" />
@@ -83,40 +81,11 @@
                 android:paddingRight="5dp"
                 android:paddingBottom="0dp"
                 android:text="example name elfrk powekroekw pewr pokwepo op"
-                android:textColor="@color/md_black_1000"
+                android:textColor="@color/onSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </RelativeLayout>
 
     </RelativeLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="@null">
-
-        <TextView
-            android:layout_width="20dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@android:color/transparent"
-            android:text="@null" />
-
-        <ImageView
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center_vertical"
-            android:layout_weight="100"
-            android:background="@color/md_grey_300_seperator" />
-
-        <TextView
-            android:layout_width="20dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@android:color/transparent"
-            android:text="@null" />
-
-    </LinearLayout>
-
 </LinearLayout>
-

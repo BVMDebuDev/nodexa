@@ -18,8 +18,8 @@
     <string name="title_activity_aboutpage">Handla om</string>
     <string name="title_activity_set_password">Välj lösenord</string>
     <string name="title_activity_check_password">Skriv in lösenord</string>
-    <string name="title_activity_share">öppet med TRIfA</string>
-    <string name="title_activity_maintenance">Underhåll</string>
+    <string name="title_activity_share">öppet med Nodexa</string>
+    <string name="title_activity_backup">Backup</string>
     <string-array name="spinner_own_status_array">
         <item>Uppkopplad</item>
         <item>Bort</item>
@@ -73,24 +73,13 @@
     <string name="pref_description_udp_enabled">för de flesta mobila enheter kommer UDP att orsaka mycket mer internettrafik. \nÄndra behov ÅTERSTART! \nFelinställningen är AV</string>
     <string name="pref_title_orbot_enabled">aktivera Tor Proxy</string>
     <string name="pref_description_orbot_enabled">Du måste installera Orbot för att kunna använda detta. \nÄndra behov ÅTERSTART!</string>
-    <string name="pref_title_fps_half">lägre fps</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: så 12fps istället för 25fps</string>
-    <string name="pref_title_set_fps">ställa in fps</string>
-    <string name="pref_description_set_fps">försök att ställa in 15fps videoram, detta kan krascha på vissa telefoner</string>
-    <string name="pref_title_conference_show_system_messages">Systemmeddelanden</string>
-    <string name="pref_description_conference_show_system_messages">visa systemmeddelanden i konferenser</string>
     <string name="pref_title_local_discovery_enabled">LAN-upptäckt</string>
     <string name="pref_description_local_discovery_enabled">använd noder på lokalt LAN för att starta upp</string>
-    <string name="pref_title_U_keep_nospam">behåll NoSpam</string>
-    <string name="pref_description_U_keep_nospam">behålla NoSpam-värde. Det här är inte säkert, aktivera bara om du vet vad du gör!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Stäng av skärmen</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Om du får problem med att stänga av skärmen i en Audiocall ställer du in den till</string>
     <string name="pref_title_X_zoom_incoming_video">Zoom Videocall-fönster</string>
     <string name="pref_description_X_zoom_incoming_video">låt att knipa in zoomfönstret Videocall. Detta fungerar inte helt!</string>
     <string name="pref_title_X_use_native_audio_play">Native Audio System</string>
     <string name="pref_description_X_use_native_audio_play">!! Experimentell !! \nAnvänd Native Audio för att spela ljud</string>
     <string name="pref_title_X_battery_saving_mode">Batterisparläge</string>
-    <string name="pref_description_X_battery_saving_mode">!! Experimentellt !! \nDetta sparar lite mer batteri, men meddelandet tar längre tid att skicka och ta emot. \n Troligtvis några andra dåliga effekter också!</string>
     <string name="pref_title_X_misc_button_enabled">Övrigt. Knapp</string>
     <string name="pref_description_X_misc_button_enabled">!! Expermimental !! \lägg till en knapp på samtalskärmen för att skicka ett fast meddelande</string>
     <string name="pref_title_X_eac_delay_ms">AEC försening</string>
@@ -143,7 +132,6 @@
         <item>20</item>
     </string-array>
     <string name="pref_title_X_battery_saving_timeout">Offline Time i Batterysavings-läge</string>
-    <string name="pref_description_X_battery_saving_timeout">Standardinställningen är 15 minuter</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -186,7 +174,7 @@
     <string name="MainActivity_profile">Profil</string>
     <string name="MainActivity_settings">inställningar</string>
     <string name="MainActivity_logout_login">Logga ut /in</string>
-    <string name="MainActivity_maint">Underhåll</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">Handla om</string>
     <string name="MainActivity_exit">Utgång</string>
     <string name="MainActivity_available">Tillgängliga</string>
@@ -195,7 +183,7 @@
     <string name="MainActivity_no_button">Nej</string>
     <string name="MainActivity_ok_take_me_there_button">OK, ta mig dit</string>
     <string name="MainActivity_info_dialog_title">INFO</string>
-    <string name="MainActivity_add_to_batt_opt">Lägg till TRIfA i undantagslistan för Batteryoptimization!</string>
+    <string name="MainActivity_add_to_batt_opt">Lägg till Nodexa i undantagslistan för Batteryoptimization!</string>
     <string name="MainActivity_friend_is_typing">vän skriver ...</string>
     <string name="MainActivity_notification_new_message">nytt meddelande</string>
     <string name="MainActivity_notification_new_message2">nytt meddelande</string>
@@ -203,15 +191,14 @@
     <string name="MainActivity_error_starting_email_app">Fel vid start av e-post-appen</string>
     <string name="MainActivity_no_email_app_found">Ingen e-postapp hittades</string>
     <string name="MainActivity_toast_msg_deleted">Meddelanden raderade</string>
-    <string name="MainActivity_toast_msg_exported">Meddelanden exporteras</string>
     <string name="MainActivity_toast_msgs_deleted">Meddelanden raderade</string>
     <string name="MainActivity_notification_new_message3">nytt meddelande</string>
     <string name="MainActivity_notification_new_message4">nytt meddelande</string>
     <string name="MainActivity_notification_new_message5">nytt meddelande</string>
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
+    <string name="Aboutpage_0">Nodexa Crashlog</string>
     <string name="Aboutpage_2">skicka Crash-rapport via e-post</string>
     <string name="Aboutpage_4">läser kraschinfo ...</string>
-    <string name="Aboutpage_5a">TRIfA en Tox-klient för Android</string>
+    <string name="Aboutpage_5a">Nodexa en Tox-klient för Android</string>
     <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">Vad är Tox?</string>
     <string name="Aboutpage_8">begagnade bibliotek:</string>
@@ -247,8 +234,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">återställ Bootstrapnodes till standard</string>
     <string name="layout___test_notification_sound">test Meddelande ljud</string>
     <string name="layout___test_ringtone_sound">testa ringsignalljud</string>
-    <string name="layout___export_tox_savedata_unsecure">exportera tox Savata * osäker *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * UNECECURE *</string>
     <string name="layout___click_image_to_change_your_avatar">klicka på Bild för att ändra din Avatar</string>
     <string name="layout___remove_own_relay">ta bort eget relä</string>
     <string name="layout___relay_pubkey">Relä Pubkey:</string>

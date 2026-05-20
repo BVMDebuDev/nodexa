@@ -19,14 +19,18 @@ set(CMAKE_C_FLAGS1 "${CMAKE_C_FLAGS} -Wall \
 -Wno-missing-field-initializers \
 -Wno-padded \
 -Wno-reserved-id-macro \
--Wno-sign-compare \
--Wno-thread-safety-analysis \
--Wno-type-limits \
--Wno-unused-parameter \
--Wno-used-but-marked-unused \
--Wno-vla \
--Wno-documentation-unknown-command \
-\
+	-Wno-sign-compare \
+	-Wno-strict-prototypes \
+	-Wno-thread-safety-analysis \
+	-Wno-type-limits \
+	-Wno-unused-parameter \
+	-Wno-used-but-marked-unused \
+	-Wno-vla \
+	-Wno-cast-qual \
+	-Wno-documentation-unknown-command \
+	-Wno-float-equal \
+	-Wno-#warnings \
+	\
 -Wno-missing-variable-declarations \
 -Wno-missing-prototypes \
 -Wno-error=deprecated-declarations \
@@ -42,8 +46,8 @@ set(CMAKE_C_FLAGS1 "${CMAKE_C_FLAGS} -Wall \
 
 set(CMAKE_C_FLAGS2 "${CMAKE_C_FLAGS} -Wall -Iwebrtc6/webrtc -Irnnoise1/include")
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS1} -std=c99 -fPIC -g -fstack-protector-all -Wl,-z,max-page-size=16384")
-SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wl,-z,max-page-size=16384")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS1} -std=c99 -fPIC -g -fstack-protector-all")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
 
 add_library(native-audio-jni SHARED
         native-audio-jni.c

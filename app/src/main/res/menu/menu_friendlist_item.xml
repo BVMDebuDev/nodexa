@@ -12,10 +12,6 @@
         android:title="@string/layout___pin_chat"
         android:visible="true"/>
     <item
-        android:id="@+id/item_favorite"
-        android:title="@string/layout___add_to_favorites"
-        android:visible="true"/>
-    <item
         android:id="@+id/item_mute"
         android:title="@string/layout___mute_notifications"
         android:visible="true"/>
@@ -26,10 +22,6 @@
     <item
         android:id="@+id/item_block"
         android:title="@string/layout___block_friend"
-        android:visible="true"/>
-    <item
-        android:id="@+id/item_dummy01"
-        android:title="   ---   "
         android:visible="true"/>
     <item
         android:id="@+id/item_delete"

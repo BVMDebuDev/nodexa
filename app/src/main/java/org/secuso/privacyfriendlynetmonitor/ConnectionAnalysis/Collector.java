@@ -52,7 +52,7 @@ import android.os.Build;
 import android.os.StrictMode;
 import android.util.Log;
 
-import com.zoffcc.applications.trifa.BootstrapNodeEntryDB;
+import com.bvmdebu.nodexa.BootstrapNodeEntryDB;
 
 import org.secuso.privacyfriendlynetmonitor.Assistant.Const;
 import org.secuso.privacyfriendlynetmonitor.Assistant.KnownPorts;
@@ -77,11 +77,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static com.zoffcc.applications.trifa.BootstrapNodeEntryDB.get_tcprelay_nodelist_from_db;
-import static com.zoffcc.applications.trifa.HelperGeneric.get_my_pkg_info;
-import static com.zoffcc.applications.trifa.MainActivity.DEBUG_BSN_ON_PROFILE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MY_PACKAGE_NAME;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.tcprelay_node_list;
+import static com.bvmdebu.nodexa.BootstrapNodeEntryDB.get_tcprelay_nodelist_from_db;
+import static com.bvmdebu.nodexa.HelperGeneric.get_my_pkg_info;
+import static com.bvmdebu.nodexa.MainActivity.DEBUG_BSN_ON_PROFILE;
+import static com.bvmdebu.nodexa.NodexaGlobals.MY_PACKAGE_NAME;
+import static com.bvmdebu.nodexa.NodexaGlobals.tcprelay_node_list;
 
 
 /**
@@ -91,7 +91,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.tcprelay_node_list;
  */
 public class Collector
 {
-    private static final String TAG = "trifa.Collector";
+    private static final String TAG = "nodexa.Collector";
 
     //application caches
     private static HashMap<Integer, PackageInfo> sCachePackage = new HashMap<>();

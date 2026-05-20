@@ -1,14 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:layout_height="38dp"
+    android:background="@drawable/bg_status_spinner_item"
     android:gravity="center"
-    android:paddingEnd="8dp">
+    android:minWidth="104dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp">
 
     <ImageView
         android:id="@+id/spinner_item_icon_02"
         android:layout_width="14dp"
         android:layout_height="14dp"
         android:src="@drawable/circle_green" />
+
+    <TextView
+        android:id="@+id/spinner_item_text_02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
 </LinearLayout>

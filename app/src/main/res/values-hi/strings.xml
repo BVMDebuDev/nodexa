@@ -16,8 +16,8 @@
     <string name="title_activity_aboutpage">संबंधित विषय(About)</string>
     <string name="title_activity_set_password">पासवर्ड सेट करें</string>
     <string name="title_activity_check_password">पास वर्ड दर्ज करें</string>
-    <string name="title_activity_share">TRIfA के साथ खोले</string>
-    <string name="title_activity_maintenance">रखरखाव</string>
+    <string name="title_activity_share">Nodexa के साथ खोले</string>
+    <string name="title_activity_backup">Backup</string>
     <string-array name="spinner_own_status_array">
         <item>ऑनलाइन</item>
         <item>दूर</item>
@@ -69,27 +69,16 @@
     <string name="pref_description_udp_enabled">अधिकांश मोबाइल उपकरणों के लिए UDP अधिक इंटरनेट ट्रैफ़िक का कारण बनेगी। \nपरिवर्तन की आवश्यकता RESTART! \nDefault सेटिंग है</string>
     <string name="pref_title_orbot_enabled">टोर प्रॉक्सी को सक्षम करें</string>
     <string name="pref_description_orbot_enabled">इसका उपयोग करने के लिए आपको Orbot इंस्टॉल करना होगा। \nपरिवर्तन की आवश्यकता है RESTART!</string>
-    <string name="pref_title_fps_half">कम एफपीएस</string>
-    <string name="pref_description_fps_half">वीडियो Framerate 1/2: तो 25fps के बजाय 12fps</string>
-    <string name="pref_title_set_fps">एफपीएस सेट करें</string>
-    <string name="pref_description_set_fps">15fps वीडियो फ़्रैमरेट सेट करने का प्रयास करें, इससे कुछ फ़ोन क्रैश हो सकते हैं</string>
     <string name="pref_title_display_name">प्रदर्शित होने वाला नाम</string>
     <string name="pref_default_display_name">जॉन स्मिथ</string>
-    <string name="pref_title_conference_show_system_messages">सिस्टम संदेश</string>
-    <string name="pref_description_conference_show_system_messages">सम्मेलनों में सिस्टम संदेश दिखाएं</string>
     <string name="pref_title_local_discovery_enabled">लैन खोज</string>
     <string name="pref_description_local_discovery_enabled">बूट करने के लिए स्थानीय लैन पर नोड्स का उपयोग करें</string>
-    <string name="pref_title_U_keep_nospam">NoSpam रखें</string>
-    <string name="pref_description_U_keep_nospam">NoSpam मान रखें। यह सुरक्षित नहीं है, केवल सक्रिय करें यदि आप जानते हैं कि आप क्या कर रहे हैं!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">स्क्रीन बंद करें</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">यदि आप ऑडीओकल में स्क्रीन को बंद करने में परेशानी का अनुभव करते हैं, तो इसे बंद कर दें</string>
     <string name="pref_title_X_zoom_incoming_video">ज़ूम वीडियोकॉल विंडो</string>
     <string name="pref_description_X_zoom_incoming_video">विडोकॉल विंडो को पिंच-ज़ूम करने की अनुमति दें। यह पूरी तरह से काम नहीं कर रहा है!</string>
     <string name="pref_title_X_use_native_audio_play">देशी ऑडियो सिस्टम</string>
     <string name="pref_description_X_use_native_audio_play">!! प्रायोगिक !!
 \nध्वनि सुनने के लिए मूल ऑडियो का उपयोग करें</string>
     <string name="pref_title_X_battery_saving_mode">बैटरी बचत प्रणाली</string>
-    <string name="pref_description_X_battery_saving_mode">!! प्रायोगिक !! \nthis थोड़ी अधिक बैटरी बचाएगा, लेकिन संदेश भेजने और प्राप्त करने में अधिक समय लगेगा। \nकुछ अन्य बुरे प्रभाव भी!</string>
     <string name="pref_title_X_misc_button_enabled">विविध। बटन</string>
     <string name="pref_description_X_misc_button_enabled">!! प्रायोगिक !! \nएक निश्चित संदेश भेजने के लिए कॉलिंग स्क्रीन पर एक बटन</string>
     <string name="pref_title_X_eac_delay_ms">एईसी देरी</string>
@@ -152,7 +141,6 @@
         <item>20</item>
     </string-array>
     <string name="pref_title_X_battery_saving_timeout">ऑफलाइन समय Batterysavings मोड में</string>
-    <string name="pref_description_X_battery_saving_timeout">डिफ़ॉल्ट सेटिंग 15 मिनट की है</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -195,7 +183,7 @@
     <string name="MainActivity_profile">प्रोफ़ाइल</string>
     <string name="MainActivity_settings">समायोजन</string>
     <string name="MainActivity_logout_login">लॉगआउट /लॉग इन</string>
-    <string name="MainActivity_maint">रखरखाव</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">के बारे में</string>
     <string name="MainActivity_exit">बाहर जाएं</string>
     <string name="MainActivity_available">उपलब्ध</string>
@@ -204,7 +192,7 @@
     <string name="MainActivity_no_button">नहीं</string>
     <string name="MainActivity_ok_take_me_there_button">ठीक है, मुझे वहाँ ले चलो</string>
     <string name="MainActivity_info_dialog_title">जानकारी</string>
-    <string name="MainActivity_add_to_batt_opt">कृपया Batteryoptimization की अपवाद सूची में TRIfA जोड़ें!</string>
+    <string name="MainActivity_add_to_batt_opt">कृपया Batteryoptimization की अपवाद सूची में Nodexa जोड़ें!</string>
     <string name="MainActivity_friend_is_typing">दोस्त टाइप कर रहा है ...</string>
     <string name="MainActivity_notification_new_message">नया संदेश</string>
     <string name="MainActivity_notification_new_message2">नया संदेश</string>
@@ -212,15 +200,14 @@
     <string name="MainActivity_error_starting_email_app">ईमेल ऐप शुरू करने में त्रुटि</string>
     <string name="MainActivity_no_email_app_found">कोई ईमेल ऐप नहीं मिला</string>
     <string name="MainActivity_toast_msg_deleted">संदेश हटाए गए</string>
-    <string name="MainActivity_toast_msg_exported">निर्यात किए गए संदेश</string>
     <string name="MainActivity_toast_msgs_deleted">संदेश हटाए गए</string>
     <string name="MainActivity_notification_new_message3">नया संदेश</string>
     <string name="MainActivity_notification_new_message4">नया संदेश</string>
     <string name="MainActivity_notification_new_message5">नया संदेश</string>
-    <string name="Aboutpage_0">TRIfA क्रैशलॉग</string>
+    <string name="Aboutpage_0">Nodexa क्रैशलॉग</string>
     <string name="Aboutpage_2">ईमेल के माध्यम से क्रैश रिपोर्ट भेजें</string>
     <string name="Aboutpage_4">क्रैश की जानकारी पढ़ने ...</string>
-    <string name="Aboutpage_5a">TRIfA Android के लिए एक विषाक्त ग्राहक</string>
+    <string name="Aboutpage_5a">Nodexa Android के लिए एक विषाक्त ग्राहक</string>
     <string name="Aboutpage_5b">संस्करण:</string>
     <string name="Aboutpage_6">टॉक्स क्या है?</string>
     <string name="Aboutpage_8">प्रयुक्त पुस्तकालय:</string>
@@ -256,8 +243,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">डिफ़ॉल्ट पर बूटस्ट्रैपोड्स रीसेट करें</string>
     <string name="layout___test_notification_sound">परीक्षण अधिसूचना ध्वनि</string>
     <string name="layout___test_ringtone_sound">रिंगटोन्स ध्वनि का परीक्षण करें</string>
-    <string name="layout___export_tox_savedata_unsecure">एक्सपोर्ट टॉक्सिक सेवेटा * असुरक्षित *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM- पोर्ट TOX SAVADATA * UNSECURE *</string>
     <string name="layout___click_image_to_change_your_avatar">अपने अवतार को बदलने के लिए छवि पर क्लिक करें</string>
     <string name="layout___remove_own_relay">खुद को हटा दें</string>
     <string name="layout___relay_pubkey">रिले पबकी:</string>
@@ -294,69 +279,41 @@
 \nकैमराएक्स (CameraX) का उपयोग करें और वीडियो कॉल में पृष्ठभूमि हटाएं
 \nयह अभी पूरी तरह से काम नहीं कर सकता है, कृपया सावधान रहें और हमेशा काम करने के लिए इस पर निर्भर न रहें!</string>
     <string name="pref_description_toxirc_muted_peers_03">म्यूट किया गया उपयोगकर्ता 3 (उपयोग न होने पर खाली छोड़ दें)</string>
-    <string name="pref_title_use_push_service">(push service)पुश सर्विस का उपयोग करें</string>
     <string name="pref_description_window_security">इस सेटिंग को सक्षम करने से गतिविधियों में FLAG_SECURE जुड़ जाता है।
 \nयह स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग को रोकता है और हाल के पूर्वावलोकन में सामग्री दिखाता है</string>
     <string name="pref_title_window_security">स्क्रीनशॉट लेनेसे रोकें</string>
     <string name="title_activity_groupinfo">समूह की जानकारी</string>
     <string name="pref_description_video_cam_resolution">चलचित्र संपर्क के लिए किस विभेदन का उपयोग करें</string>
     <string name="pref_description_global_font_size">अक्षर का आकार चुनें</string>
-    <string name="pref_title_download_push_msg_app">(Push Message App)पुश मैसेज एप डाउनलोड करें</string>
     <string name="pref_title_use_incognito_keyboard2">गुप्त कुंजीपटल</string>
     <string name="pref_title_compact_friendlist">संक्षिप्त मित्र सूची</string>
     <string name="pref_title_toxirc_muted_peers_01">Toxirc ब्रिज म्यूट किए गए उपयोगकर्ता</string>
     <string name="pref_description_toxirc_muted_peers_02">म्यूट किया गया उपयोगकर्ता 2 (उपयोग न होने पर खाली छोड़ दें)</string>
-    <string name="join_public_group_joined">आप सार्वजनिक समूह में शामिल हो गए हैं</string>
-    <string name="add_public_group_failed">सार्वजनिक समूह बनाना विफल रहा</string>
     <string name="add_private_group_failed">निजी समूह बनाना विफल रहा</string>
     <string name="add_private_group_success">आपने एक निजी समूह बनाया है</string>
-    <string name="add_public_group_success">आपने सार्वजनिक समूह बनाया है</string>
     <string name="MainActivity_yes_button">हां</string>
-    <string name="layout___group_id">ग्रुप आईडी</string>
     <string name="layout___group_name">समूह का नाम</string>
     <string name="layout___group_name2">समूह का नाम:</string>
     <string name="layout___group_mypubjkey2">मेरी Pubkey:</string>
     <string name="layout___group_myname2">समूह में मेरा नाम:</string>
-    <string name="layout___group_id2">ग्रुप आईडी:</string>
     <string name="layout___remove_friends_pushurl">remove Friends Push URL</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">एन्क्रिप्टेड फ़ाइलों को निर्यात करें *असुरक्षित*</string>
     <string name="layout___own_pushurl">Push URL:</string>
-    <string name="layout___join_public_group">सार्वजनिक समूह में शामिल हों</string>
-    <string name="layout___create_new_public_group">नया सार्वजनिक समूह बनाएं</string>
     <string name="layout___migdb_do_not_close">इस स्क्रीन को बंद न करें</string>
     <string name="pref_title_auto_accept_all_upto">स्वत: सभी फाइलों को स्वीकार करें</string>
     <string name="pref_title_custom_bootstrap_nodes">कस्टम बूटस्ट्रैप नोड्स (Custom Bootstrap nodes) का उपयोग करें</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">फ़ाइलें साझा करें</string>
     <string name="title_activity_grouppeerinfo">समूह सहकर्मी की जानकारी</string>
     <string name="pref_description_toxirc_muted_peers_01">म्यूट किया गया उपयोगकर्ता 1 (उपयोग न होने पर खाली छोड़ दें)</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">एन्क्रिप्टेड स्टोरेज (Encrypted Storage) से फाइलें खोलें</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">Intent के माध्यम से सीधे एन्क्रिप्टेड स्टोरेज से फाइलें खोलें। यह संभावित रूप से खतरनाक हो सकता है, क्योंकि अन्य दुर्भावनापूर्ण ऐप्स (malicious apps) TRIfA के एन्क्रिप्टेड स्टोरेज में अन्य फाइलें खोल सकते हैं।</string>
-    <string name="pref_description_use_push_service">चेतावनी: यह बैटरी और बैंडविड्थ बचाने के लिए Google FCM या यूनिफाइड पुश का उपयोग करेगा।
-\nऐप HTTPS: कुछ PUSH सर्वर से सीधे कनेक्शन बनाएगा (Tox के माध्यम से नहीं)।
-\nइसे तभी सक्रिय करें जब आप इसे स्वीकार करते हैं।
-\nइस सुविधा के लिए Tox Push Message App इंस्टॉल होना चाहिए।</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Share Intent के माध्यम से TRIfA को फ़ाइलें साझा करें।</string>
-    <string name="add_public_group_activity_help">दिए गए समूह नाम के साथ एक नया सार्वजनिक समूह बनाएं।</string>
-    <string name="join_public_group_failed">सार्वजनिक समूह में शामिल होना विफल रहा</string>
     <string name="FriendListHolder_toggle_notification_silent_title">अधिसूचना टॉगल (toggle) करें</string>
     <string name="add_friend_success">आपने एक नया मित्र जोड़ा है</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">क्या आप इस फ़ाइल स्थानांतरण को रद्द करना चाहते हैं\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">पार्श्वचित्र चित्र हटाएं</string>
     <string name="layout___migdb_text">डेटाबेस फ़ाइलों को स्थानांतरित किया जा रहा हैं</string>
     <string name="wrong_credentials_error">गलत प्रामाणिकताएं</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">एन्क्रिप्टेड चैट को निर्यात करें *असुरक्षित*</string>
     <string name="layout___add_friend">मित्र जोड़ें</string>
-    <string name="join_public_activity_name">सार्वजनिक समूह में शामिल हों</string>
-    <string name="add_public_group_activity_name">सार्वजनिक समूह बनाएं</string>
     <string name="pref_title_force_udp_only">बाध्य UDP तरीका</string>
     <string name="layout___friends_pushurl">Friends Push URL:</string>
-    <string name="MainActivity_setup_push_tip_text">आपने पुश नोटिफिकेशन ऐप इंस्टॉल नहीं किया है और पुश नोटिफिकेशन सेटअप नहीं किया है। TRIfA पुश अधिसूचना के बिना पूरी तरह से काम करेगा, लेकिन संदेश प्राप्त करने के लिए इसे लगातार ऑनलाइन रहने की आवश्यकता है। पुश अधिसूचना के साथ आप बैटरी और इंटरनेट बैंडविड्थ बचा सकते हैं।
-\n
-\nक्या आप देखना चाहते हैं कि अब आप पुश अधिसूचना कैसे सेटअप कर सकते हैं\?</string>
     <string name="FriendListHolder_toggle_notification_silent_message">क्या आप इस मित्र के लिए नोटिफिकेशन साइलेंस को टॉगल करना चाहते हैं\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">फ़ाइल स्थानांतरण रद्द करें</string>
-    <string name="pref_title_speakerphone_tweak">संपर्क के लिए स्पीकर ठीक करें</string>
-    <string name="MainActivity_setup_push_tip_title">Push Notification स्थापित करे</string>
     <string name="add_group_activity_name">निजी समूह बनाएं</string>
     <string name="group_message_list_activity_name">समूह</string>
     <string name="conference_audio_activity_player_name">ध्वनि सम्मेलन वादक</string>
@@ -372,20 +329,16 @@
     <string name="pref_description_compact_friendlist">यदि आपके पास मित्रों की एक बड़ी सूची है, तो मित्र सूची को और अधिक संक्षिप्त बनाएं</string>
     <string name="pref_title_compact_chatlist">संक्षिप्त चैट सूची</string>
     <string name="pref_description_compact_chatlist">यह चैट संदेश को अधिक कॉम्पैक्ट सेविंग स्पेस में प्रदर्शित करता है</string>
-    <string name="pref_description_speakerphone_tweak">यदि ऐप कॉल में स्पीकर पर स्विच नहीं करता है, तो इस फिक्स को सक्रिय करने का प्रयास करें।</string>
     <string name="pref_title_X_tox_set_do_not_sync_av">AV सिंक न करें</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">!! प्रायोगिक !!
 \nवीडियो या ऑडियो को सिंक न करें। यदि आपको वीडियो कॉल की समस्या है, तो अंतिम उपाय के रूप में इस सेटिंग का उपयोग करें।</string>
     <string name="add_group_activity_help">दिए गए समूह नाम के साथ, एक नया निजी (केवल आमंत्रित) समूह बनाएं।</string>
     <string name="add_group_activity_add">समूह बनाएँ</string>
     <string name="layout___iobrowser_start">एन्क्रिप्टेड स्टोरेज ब्राउज़ करें</string>
-    <string name="join_public_group_activity_help">दिए गए समूह आईडी (Group ID) के साथ एक सार्वजनिक समूह में शामिल हों।</string>
     <string name="join_group_activity_join">समूह में शामिल हों</string>
     <string name="add_friend_failed">मित्र जोड़ने में विफल</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">क्या आप इस फ़ाइल स्थानांतरण को रद्द करना चाहते हैं\?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">फ़ाइल स्थानांतरण रद्द करें</string>
-    <string name="MainActivity_new_noti_token_dialog_title">टोकन/Token</string>
-    <string name="MainActivity_new_noti_token_dialog_text">नया अधिसूचना टोकन/Token प्राप्त हुआ। इस टोकन/Token का प्रयोग करें\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">क्या आप अपना पार्श्वचित्र चित्र हटाना चाहते हैं\?</string>
     <string name="messages_search_default_text">खोजें ...</string>
     <string name="layout___conf_title">शीर्षक:</string>

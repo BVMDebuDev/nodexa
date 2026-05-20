@@ -1,0 +1,34 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/pref_header_battery">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="battery_optimization_settings"
+            android:summary="@string/pref_description_battery_optimization_disabled"
+            android:title="@string/pref_title_battery_optimization_settings" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="background_keep_alive"
+            android:summary="@string/pref_description_background_keep_alive"
+            android:title="@string/pref_title_background_keep_alive" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="X_battery_saving_mode"
+            android:summary="@string/pref_description_X_battery_saving_mode"
+            android:title="@string/pref_title_X_battery_saving_mode" />
+
+        <ListPreference
+            android:defaultValue="15"
+            android:entries="@array/X_battery_saving_timeout_titles"
+            android:entryValues="@array/X_battery_saving_timeout_values"
+            android:key="X_battery_saving_timeout"
+            android:negativeButtonText="@null"
+            android:positiveButtonText="@null"
+            android:summary="@string/pref_description_X_battery_saving_timeout"
+            android:title="@string/pref_title_X_battery_saving_timeout" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,30 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/pref_header_privacy_security">
+
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="use_push_service"
+            android:summary="@string/pref_description_use_push_service"
+            android:title="@string/pref_title_use_push_service" />
+
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="use_incognito_keyboard"
+            android:summary="@string/pref_description_use_incognito_keyboard2"
+            android:title="@string/pref_title_use_incognito_keyboard2" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="biometric_required"
+            android:summary="@string/pref_description_biometric_unlock"
+            android:title="@string/pref_title_biometric_unlock" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="window_security"
+            android:summary="@string/pref_description_window_security"
+            android:title="@string/pref_title_window_security" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

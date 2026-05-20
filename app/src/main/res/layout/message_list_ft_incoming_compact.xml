@@ -19,7 +19,7 @@
             android:layout_height="32dp"
             android:layout_gravity="bottom"
             android:layout_marginBottom="4dp"
-            android:src="@drawable/user_pratikshya"
+            android:src="@drawable/ic_default_avatar"
             app:civ_border_color="@color/glass_outline"
             app:civ_border_width="1dp" />
 
@@ -77,6 +77,69 @@
                     android:visibility="gone" />
 
                 <LinearLayout
+                    android:id="@+id/ft_generic_file_bar"
+                    android:layout_width="190dp"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_glass_input"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/ft_generic_file_icon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_file_upload_black_24dp"
+                        app:tint="?attr/colorOnSurface" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/ft_generic_file_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="middle"
+                            android:maxLines="1"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/ft_generic_file_meta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ft_preview_container"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <me.jagar.chatvoiceplayerlibrary.vVoicePlayerView
+                        android:id="@+id/ft_audio_player"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:background="@drawable/bg_glass_input" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/ft_buttons_container"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -85,7 +148,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/ft_button_ok"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Accept"
@@ -94,13 +157,42 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/ft_button_cancel"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/Widget.Nodexa.GlassButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text="Cancel"
                         android:textColor="?attr/colorError"
                         android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ft_export_button_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="end"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageButton
+                        android:id="@+id/ft_export_button"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_glass_action_button"
+                        android:padding="9dp"
+                        app:tint="?attr/colorOnSurface"
+                        android:visibility="gone" />
+
+                    <ImageButton
+                        android:id="@+id/ft_share_button"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_glass_action_button"
+                        android:padding="9dp"
+                        app:tint="?attr/colorOnSurface"
                         android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
@@ -122,11 +214,6 @@
     <LinearLayout android:id="@+id/message_text_date" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
         <TextView android:id="@+id/message_text_date_string" android:layout_width="0dp" android:layout_height="0dp" />
     </LinearLayout>
-    <View android:id="@+id/ft_preview_container" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <me.jagar.chatvoiceplayerlibrary.vVoicePlayerView android:id="@+id/ft_audio_player" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <ImageButton android:id="@+id/ft_dummy1" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/ft_export_button_container" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/ft_export_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/ft_share_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 
 </RelativeLayout>

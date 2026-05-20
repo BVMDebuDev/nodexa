@@ -11,30 +11,80 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/glass_primary"
+        android:background="@drawable/bg_glass_toolbar"
         android:elevation="0dp"
+        app:contentInsetLeft="0dp"
+        app:contentInsetStart="0dp"
+        app:contentInsetStartWithNavigation="0dp"
         app:theme="?attr/actionBarTheme">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
 
-            <Spinner
-                android:id="@+id/spinner_own_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="8dp"
-                android:background="@android:color/transparent" />
+            <FrameLayout
+                android:id="@+id/main_profile_avatar_button"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:contentDescription="@string/MainActivity_profile"
+                android:focusable="true"
+                android:onClick="openProfileFromHeader">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/main_profile_avatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:src="@mipmap/ic_launcher_round"
+                    app:civ_border_color="@color/md_red_700"
+                    app:civ_border_width="2dp" />
+            </FrameLayout>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
                 android:text="@string/app_name"
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/main_login_switch"
+                android:layout_width="48dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_login_switch_track_off"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="1dp">
+
+                <View
+                    android:id="@+id/main_login_switch_thumb"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:background="@drawable/bg_login_switch_thumb" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/main_sidebar_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_glass_card"
+                android:contentDescription="@string/main_sidebar_menu"
+                android:onClick="openMainSidebar"
+                android:padding="9dp"
+                app:srcCompat="@drawable/ic_sidebar_menu"
+                app:tint="?attr/colorOnPrimary" />
         </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
 
@@ -53,13 +103,14 @@
             android:orientation="vertical"
             android:background="@android:color/transparent"
             android:visibility="visible"
-            tools:context="com.zoffcc.applications.trifa.MainActivity">
+            tools:context="com.bvmdebu.nodexa.MainActivity">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/top_info_card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
                 android:layout_margin="8dp"
+                android:visibility="gone"
                 app:cardBackgroundColor="@color/glass_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
@@ -97,11 +148,71 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/e2e_info_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="4dp"
+                android:clickable="false"
+                android:focusable="false"
+                app:cardBackgroundColor="@color/glass_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/glass_outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="10dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@string/chat_list_e2e_title"
+                        android:src="@drawable/ic_lock_24"
+                        app:tint="@color/colorPrimary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/chat_list_e2e_title"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/chat_list_e2e_subtitle"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <fragment
                 android:id="@+id/fl_fragment"
-                android:name="com.zoffcc.applications.trifa.FriendListFragment"
+                android:name="com.bvmdebu.nodexa.FriendListFragment"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:layout_marginTop="4dp"
                 tools:layout="@layout/friend_list_layout" />
 
@@ -144,5 +255,22 @@
         </FrameLayout>
 
     </FrameLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_action_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:contentDescription="@string/main_action_menu"
+        android:onClick="showMainActionMenu"
+        app:backgroundTint="@color/colorPrimary"
+        app:elevation="8dp"
+        app:fabSize="normal"
+        app:rippleColor="@color/glass_primary"
+        app:srcCompat="@drawable/ic_plus_sign"
+        app:tint="@android:color/white" />
 
 </RelativeLayout>

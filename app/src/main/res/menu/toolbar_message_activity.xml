@@ -3,13 +3,13 @@
       xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_copy"
-        android:icon="@drawable/ic_content_copy_white_24dp"
-        android:title="@string/layout___copy"
+        android:icon="@drawable/ic_share_white_24dp"
+        android:title="@string/layout___forward"
         app:showAsAction="always"/>
     <item
         android:id="@+id/action_save"
         android:icon="@drawable/ic_save_white_24dp"
-        android:title="@string/layout___export"
+        android:title="@string/layout___save"
         android:visible="false"
         app:showAsAction="always"/>
     <item

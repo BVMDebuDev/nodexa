@@ -18,8 +18,8 @@
     <string name="title_activity_aboutpage">Ról ről</string>
     <string name="title_activity_set_password">Állítson be jelszót</string>
     <string name="title_activity_check_password">Írd be a jelszót</string>
-    <string name="title_activity_share">nyissa meg a TRIfA-val</string>
-    <string name="title_activity_maintenance">Karbantartás</string>
+    <string name="title_activity_share">nyissa meg a Nodexa-val</string>
+    <string name="title_activity_backup">Backup</string>
 
 
     <string-array name="spinner_own_status_array">
@@ -87,26 +87,11 @@
     <string name="pref_title_orbot_enabled">engedélyezze a Tor Proxy alkalmazást</string>
     <string name="pref_description_orbot_enabled">Ennek használatához telepítenie kell az Orbotot. \nA változáshoz RESTART kell!</string>
 
-    <string name="pref_title_fps_half">alsó fps</string>
-    <string name="pref_description_fps_half">Video framerate 1/2: tehát 12 kép /mp, a 25 kép /mp helyett</string>
-
-    <string name="pref_title_set_fps">set fps</string>
-    <string name="pref_description_set_fps">próbáljon meg beállítani a 15 kép /mp-es videó képkocka sebességet, mert ez egyes telefonok összeomlását okozhatja</string>
-
     <string name="pref_title_display_name">Megjelenítendő név</string>
     <string name="pref_default_display_name">John Smith</string>
 
-    <string name="pref_title_conference_show_system_messages">Rendszerüzenetek</string>
-    <string name="pref_description_conference_show_system_messages">a rendszerüzenetek megjelenítése a konferenciákon</string>
-
     <string name="pref_title_local_discovery_enabled">LAN felfedezés</string>
     <string name="pref_description_local_discovery_enabled">használja a helyi LAN csomópontjait a rendszerindításhoz</string>
-
-    <string name="pref_title_U_keep_nospam">tartsa a NoSpam-ot</string>
-    <string name="pref_description_U_keep_nospam">tartsa a NoSpam értéket. Ez nem biztonságos, csak akkor aktiválja, ha tudja, mit csinál!</string>
-
-    <string name="pref_title_allow_screen_off_in_audio_call">Kapcsolja ki a képernyőt</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Ha problémákat tapasztal a képernyő kikapcsolásakor az audiohívásban, kapcsolja ki ezt</string>
 
     <string name="pref_title_X_zoom_incoming_video">Zoom Videocall ablak</string>
     <string name="pref_description_X_zoom_incoming_video">engedje meg, hogy nagyításra nagyítsa a Videocall ablakot. Ez nem működik teljesen!</string>
@@ -115,7 +100,6 @@
     <string name="pref_description_X_use_native_audio_play">!! Kísérleti !! \nHasználja a natív hangot a hang lejátszásához</string>
 
     <string name="pref_title_X_battery_saving_mode">Akkumulátor megtakarítási mód</string>
-    <string name="pref_description_X_battery_saving_mode">!! Kísérleti jellegű! \na kicsit több energiát takarít meg, de az üzenet továbbküldése és fogadása tovább tart. \nValószínűleg más rossz hatások is!</string>
 
     <string name="pref_title_X_misc_button_enabled">Misc. Gomb</string>
     <string name="pref_description_X_misc_button_enabled">!! Kísérleti !! \rögzített üzenet küldéséhez nyomjon meg egy gombot a Hívás képernyőn</string>
@@ -188,7 +172,6 @@
     </string-array>
 
     <string name="pref_title_X_battery_saving_timeout">Offline idő elemmegtakarítás módban</string>
-    <string name="pref_description_X_battery_saving_timeout">Az alapértelmezett beállítás 15 perc</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -247,7 +230,7 @@
     <string name="MainActivity_profile">Profil</string>
     <string name="MainActivity_settings">Beállítások</string>
     <string name="MainActivity_logout_login">Kilépés /Belépés</string>
-    <string name="MainActivity_maint">Karbantartás</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">Ról ről</string>
     <string name="MainActivity_exit">Kijárat</string>
     <string name="MainActivity_available">Elérhető</string>
@@ -256,7 +239,7 @@
     <string name="MainActivity_no_button">nem</string>
     <string name="MainActivity_ok_take_me_there_button">OK, vigyél oda</string>
     <string name="MainActivity_info_dialog_title">INFO</string>
-    <string name="MainActivity_add_to_batt_opt">Kérjük, vegye fel a TRIfA-t az akkumulátoroptimalizálás kivétellistájához!</string>
+    <string name="MainActivity_add_to_batt_opt">Kérjük, vegye fel a Nodexa-t az akkumulátoroptimalizálás kivétellistájához!</string>
     <string name="MainActivity_friend_is_typing">barátja gépel ...</string>
     <string name="MainActivity_notification_new_message">új üzenet</string>
     <string name="MainActivity_notification_new_message2">új üzenet</string>
@@ -264,16 +247,15 @@
     <string name="MainActivity_error_starting_email_app">Hiba az e-mail alkalmazás indításakor</string>
     <string name="MainActivity_no_email_app_found">Nem található e-mail alkalmazás</string>
     <string name="MainActivity_toast_msg_deleted">Az üzenetek törölve</string>
-    <string name="MainActivity_toast_msg_exported">Exportált üzenetek</string>
     <string name="MainActivity_toast_msgs_deleted">Az üzenetek törölve</string>
     <string name="MainActivity_notification_new_message3">új üzenet</string>
     <string name="MainActivity_notification_new_message4">új üzenet</string>
     <string name="MainActivity_notification_new_message5">új üzenet</string>
 
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
+    <string name="Aboutpage_0">Nodexa Crashlog</string>
     <string name="Aboutpage_2">Küldjön összeomlási jelentést e-mailben</string>
     <string name="Aboutpage_4">összeomlás információ olvasása ...</string>
-    <string name="Aboutpage_5a">TRIfA egy Tox kliens Androidra</string>
+    <string name="Aboutpage_5a">Nodexa egy Tox kliens Androidra</string>
     <string name="Aboutpage_5b">Változat:</string>
     <string name="Aboutpage_6">Mi a Tox?</string>
     <string name="Aboutpage_8">használt könyvtárak:</string>
@@ -320,8 +302,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">állítsa vissza a Bootstrapnodes alapértelmezett értékére</string>
     <string name="layout___test_notification_sound">teszt Értesítési hang</string>
     <string name="layout___test_ringtone_sound">teszt csengőhang hang</string>
-    <string name="layout___export_tox_savedata_unsecure">export tox savedata * nem biztonságos *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * BIZTOS *</string>
     <string name="layout___click_image_to_change_your_avatar">kattintson a képre az Avatár megváltoztatásához</string>
     <string name="layout___remove_own_relay">távolítsa el a saját relét</string>
     <string name="layout___relay_pubkey">Relé pubkey:</string>

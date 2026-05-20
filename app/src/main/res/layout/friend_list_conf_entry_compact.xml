@@ -1,93 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/outside_friend_info_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="0dp"
     android:layout_marginVertical="0dp"
+    app:cardBackgroundColor="@color/glass_surface"
     app:cardCornerRadius="0dp"
     app:cardElevation="0dp"
     app:cardMaxElevation="0dp"
     app:contentPadding="0dp"
-    app:cardBackgroundColor="@color/glass_surface"
     app:strokeWidth="0dp">
 
     <RelativeLayout
         android:id="@+id/f_conf_container_parent"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="8dp">
+        android:layout_height="48dp"
+        android:paddingHorizontal="8dp">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/f_avatar_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/circle_blue" />
 
         <ImageView
-            android:id="@+id/f_notification"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="6dp"
-            android:src="@drawable/circle_red"
-            android:visibility="gone" />
+            android:id="@+id/f_status_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_alignBottom="@id/f_avatar_icon"
+            android:layout_alignEnd="@id/f_avatar_icon"
+            tools:src="@drawable/circle_red" />
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/f_avatar_icon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/f_notification"
-            android:src="@drawable/circle_blue"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
-            app:strokeColor="?attr/colorOutline"
-            app:strokeWidth="1dp" />
-
-        <LinearLayout
-            android:id="@+id/f_status_info_container"
+        <TextView
+            android:id="@+id/f_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:layout_toEndOf="@id/f_avatar_icon"
-            android:layout_toStartOf="@id/unread_count_container"
-            android:orientation="vertical">
+            android:layout_toStartOf="@id/f_group_meta_container"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Group Name"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/f_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Conference"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <FrameLayout
-            android:id="@+id/unread_count_container"
+        <LinearLayout
+            android:id="@+id/f_group_meta_container"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true">
+            android:layout_centerVertical="true"
+            android:gravity="end|center_vertical"
+            android:minWidth="50dp"
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/f_unread_count"
+            <LinearLayout
+                android:id="@+id/f_state_container"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/widget_unread_count_background"
-                android:minWidth="20dp"
-                android:minHeight="20dp"
+                android:layout_gravity="end"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
-                android:padding="2dp"
-                android:text="0"
-                android:textColor="#ffffff"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="invisible" />
-        </FrameLayout>
+                android:orientation="horizontal">
 
-        <!-- Hidden but kept for compatibility -->
-        <TextView android:id="@+id/f_status_message" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-        <ImageView android:id="@+id/f_status_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-        <ImageView android:id="@+id/f_user_status_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                <ImageView
+                    android:id="@+id/f_pin_indicator"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginEnd="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/f_notification"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/f_group_type_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Group"
+                android:textColor="@color/md_green_700"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/f_unread_wrapper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp">
+
+                <TextView
+                    android:id="@+id/f_unread_count"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/widget_unread_count_background"
+                    android:gravity="center"
+                    android:textColor="#FFFFFF"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:visibility="invisible"
+                    tools:text="1"
+                    tools:visibility="visible" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/f_user_status_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_alignTop="@id/f_avatar_icon"
+            android:layout_alignEnd="@id/f_avatar_icon"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/f_status_message"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <RelativeLayout
+            android:id="@+id/f_status_info_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
     </RelativeLayout>
 </com.google.android.material.card.MaterialCardView>

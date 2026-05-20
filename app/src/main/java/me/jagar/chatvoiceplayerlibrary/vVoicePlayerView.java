@@ -26,8 +26,8 @@ import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import com.zoffcc.applications.trifa.R;
-import com.zoffcc.applications.trifa.VFileMediaDataSource;
+import com.bvmdebu.nodexa.R;
+import com.bvmdebu.nodexa.VFileMediaDataSource;
 
 import java.io.IOException;
 

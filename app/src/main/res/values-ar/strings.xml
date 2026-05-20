@@ -16,8 +16,8 @@
     <string name="title_activity_aboutpage">حول</string>
     <string name="title_activity_set_password">ضبط كلمة السر</string>
     <string name="title_activity_check_password">أدخل كلمة المرور</string>
-    <string name="title_activity_share">مفتوح مع TRIfA</string>
-    <string name="title_activity_maintenance">اعمال صيانة</string>
+    <string name="title_activity_share">مفتوح مع Nodexa</string>
+    <string name="title_activity_backup">Backup</string>
     <string-array name="spinner_own_status_array">
         <item>عبر الانترنت</item>
         <item>بعيدا</item>
@@ -69,26 +69,15 @@
     <string name="pref_description_udp_enabled">بالنسبة لمعظم الأجهزة المحمولة ، سيتسبب UDP في حركة مرور على الإنترنت أكثر بكثير. \nالتغيير يحتاج إلى RESTART! \nإعداد الإعداد الافتراضي متوقف</string>
     <string name="pref_title_orbot_enabled">تمكين Tor Proxy</string>
     <string name="pref_description_orbot_enabled">تحتاج إلى تثبيت Orbot لاستخدام هذا. \nالتغيير يحتاج إلى RESTART!</string>
-    <string name="pref_title_fps_half">إطارات في الثانية أقل</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: حتى 12 إطارًا في الثانية بدلاً من 25 إطارًا في الثانية</string>
-    <string name="pref_title_set_fps">تعيين إطارا في الثانية</string>
-    <string name="pref_description_set_fps">حاول ضبط معدل إطارات الفيديو بمعدل 15 إطارًا في الثانية ، وقد يتعطل هذا في بعض الهواتف</string>
     <string name="pref_title_display_name">اسم العرض</string>
     <string name="pref_default_display_name">جون سميث</string>
-    <string name="pref_title_conference_show_system_messages">رسائل النظام</string>
-    <string name="pref_description_conference_show_system_messages">إظهار رسائل النظام في المؤتمرات</string>
     <string name="pref_title_local_discovery_enabled">اكتشاف LAN</string>
     <string name="pref_description_local_discovery_enabled">استخدام العقد على LAN المحلية للتشغيل</string>
-    <string name="pref_title_U_keep_nospam">الاحتفاظ بـ NoSpam</string>
-    <string name="pref_description_U_keep_nospam">الحفاظ على قيمة NoSpam. هذا ليس آمنًا ، قم بالتنشيط فقط إذا كنت تعرف ما تفعله!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">قم بإيقاف تشغيل الشاشة</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">إذا واجهت مشاكل مع إيقاف تشغيل الشاشة في Audiocall ، فاضبط هذا على</string>
     <string name="pref_title_X_zoom_incoming_video">تكبير نافذة محادثة فيديو</string>
     <string name="pref_description_X_zoom_incoming_video">السماح بتكبير /تصغير نافذة مكالمة الفيديو. هذا لا يعمل بشكل كامل!</string>
     <string name="pref_title_X_use_native_audio_play">نظام الصوت الأصلي</string>
     <string name="pref_description_X_use_native_audio_play">!! تجريبي !! \nاستخدم الصوت الأصلي لتشغيل الصوت</string>
     <string name="pref_title_X_battery_saving_mode">وضع توفير البطارية</string>
-    <string name="pref_description_X_battery_saving_mode">!! تجريبي !! \nسيوفر هذا قدرًا أكبر قليلاً من طاقة البطارية ، لكن الرسالة ستستغرق وقتًا أطول في الإرسال والاستقبال. \nربما هناك بعض التأثيرات السيئة الأخرى أيضًا!</string>
     <string name="pref_title_X_misc_button_enabled">متفرقات. زر</string>
     <string name="pref_description_X_misc_button_enabled">!! تجريبي !! \nإضافة زر على شاشة الاتصال لإرسال رسالة ثابتة</string>
     <string name="pref_title_X_eac_delay_ms">تأخير AEC</string>
@@ -151,7 +140,6 @@
         <item>20</item>
     </string-array>
     <string name="pref_title_X_battery_saving_timeout">الوقت دون اتصال في وضع Batterysavings</string>
-    <string name="pref_description_X_battery_saving_timeout">الإعداد الافتراضي هو 15 دقيقة</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -194,7 +182,7 @@
     <string name="MainActivity_profile">الملف الشخصي</string>
     <string name="MainActivity_settings">الإعدادات</string>
     <string name="MainActivity_logout_login">تسجيل الخروج /تسجيل الدخول</string>
-    <string name="MainActivity_maint">اعمال صيانة</string>
+    <string name="MainActivity_backup">Backup</string>
     <string name="MainActivity_about">حول</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="MainActivity_available">متاح</string>
@@ -203,7 +191,7 @@
     <string name="MainActivity_no_button">لا</string>
     <string name="MainActivity_ok_take_me_there_button">حسنا ، خذني هناك</string>
     <string name="MainActivity_info_dialog_title">INFO</string>
-    <string name="MainActivity_add_to_batt_opt">الرجاء إضافة TRIfA إلى قائمة الاستثناءات لتحسين البطارية!</string>
+    <string name="MainActivity_add_to_batt_opt">الرجاء إضافة Nodexa إلى قائمة الاستثناءات لتحسين البطارية!</string>
     <string name="MainActivity_friend_is_typing">صديق يكتب ...</string>
     <string name="MainActivity_notification_new_message">رسالة جديدة</string>
     <string name="MainActivity_notification_new_message2">رسالة جديدة</string>
@@ -211,15 +199,14 @@
     <string name="MainActivity_error_starting_email_app">خطأ في بدء تطبيق البريد الإلكتروني</string>
     <string name="MainActivity_no_email_app_found">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="MainActivity_toast_msg_deleted">تم حذف الرسائل</string>
-    <string name="MainActivity_toast_msg_exported">تم تصدير الرسائل</string>
     <string name="MainActivity_toast_msgs_deleted">تم حذف الرسائل</string>
     <string name="MainActivity_notification_new_message3">رسالة جديدة</string>
     <string name="MainActivity_notification_new_message4">رسالة جديدة</string>
     <string name="MainActivity_notification_new_message5">رسالة جديدة</string>
-    <string name="Aboutpage_0">TRIfA سجل الأعطال</string>
+    <string name="Aboutpage_0">Nodexa سجل الأعطال</string>
     <string name="Aboutpage_2">إرسال تقرير الأعطال عبر البريد الإلكتروني</string>
     <string name="Aboutpage_4">قراءة معلومات الأعطال ...</string>
-    <string name="Aboutpage_5a">TRIfA عميل Tox لنظام Android</string>
+    <string name="Aboutpage_5a">Nodexa عميل Tox لنظام Android</string>
     <string name="Aboutpage_5b">الإصدار:</string>
     <string name="Aboutpage_6">ما هو التوكس؟</string>
     <string name="Aboutpage_8">المكتبات المستعملة:</string>
@@ -255,8 +242,6 @@
     <string name="layout___reset_bootstrapnodes_to_default">إعادة تعيين Bootstrapnodes إلى الافتراضي</string>
     <string name="layout___test_notification_sound">اختبار صوت الإخطار</string>
     <string name="layout___test_ringtone_sound">اختبار صوت نغمة الرنين</string>
-    <string name="layout___export_tox_savedata_unsecure">تصدير ساماتا المحفوظة * غير آمنة *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * غير آمن *</string>
     <string name="layout___click_image_to_change_your_avatar">انقر فوق الصورة لتغيير الصورة الرمزية الخاصة بك</string>
     <string name="layout___remove_own_relay">إزالة التتابع الخاصة</string>
     <string name="layout___relay_pubkey">تتابع Pubkey:</string>
@@ -307,8 +292,6 @@
     <string name="title_activity_wrong_credentials">أوراق اعتماد خاطئة</string>
     <string name="layout___iobrowser_start">استعراض التخزين المشفر</string>
     <string name="messages_search_default_text">بحث...</string>
-    <string name="MainActivity_new_noti_token_dialog_text">تم استلام رمز إعلام جديد. استخدم هذا الرمز؟</string>
-    <string name="MainActivity_new_noti_token_dialog_title">رمز</string>
     <string name="MainActivity_yes_button">نعم</string>
     <string name="pref_description_auto_accept_all_upto">قبول تلقائي لجميع الملفات التي يصل حجمها إلى 200 ميغا بايت</string>
     <string name="pref_title_auto_accept_all_upto">قبول تلقائي لجميع الملفات</string>
@@ -317,32 +300,16 @@
     <string name="pref_description_compact_friendlist">اجعل قائمة الأصدقاء أكثر إحكاما ، إذا كانت لديك قائمة كبيرة من الأصدقاء</string>
     <string name="pref_title_compact_friendlist">قائمة الأصدقاء المضغوطة</string>
     <string name="invite_friend_success">لقد تلقيت طلب صداقة</string>
-    <string name="layout___create_new_public_group">إنشاء مجموعة عامة جديدة</string>
-    <string name="layout___join_public_group">انضم إلى مجموعة عامة</string>
-    <string name="pref_title_speakerphone_tweak">إصلاح مكبر الصوت للمكالمات</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">فتح الملفات مباشرة من التخزين المشفر عبر Intent. قد يكون هذا خطيرًا ، لأن التطبيقات الضارة الأخرى يمكن أن تفتح ملفات أخرى في وحدة التخزين المشفرة في TRIfA.</string>
     <string name="pref_title_mic_gain_factor_toggle">كسب الميكروفون لخفض مستوى الصوت</string>
     <string name="pref_description_mic_gain_factor_toggle">إذا كان الميكروفون الخاص بك يسجل بحساسية كبيرة جدًا ، فقم بتمكين هذا الإعداد وسيقوم عامل كسب الميكروفون في الواقع بخفض مستوى صوت الميكروفون</string>
-    <string name="pref_description_use_push_service">تحذير: سيستخدم هذا Google FCM أو Unified Push لحفظ البطارية والنطاق الترددي.
-\nسيجعل التطبيق HTTPS: اتصالات ببعض خوادم PUSH مباشرة (وليس عبر Tox).
-\nقم بتنشيط هذا فقط إذا قبلت ذلك.
-\nتحتاج هذه الميزة إلى تثبيت تطبيق Tox Push Message.</string>
-    <string name="pref_title_download_push_msg_app">تحميل تطبيقة جوجل الخاصة بخدمة push</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">مشاركة الملفات على TRIfA عبر Share Intent.</string>
     <string name="add_private_group_success">لقد قمت بإنشاء مجموعة خاصة</string>
     <string name="pref_title_use_camera_x">إزالة الخلفية</string>
     <string name="pref_description_enable_ngc_features">!! تجريبي !!
 \nهذا لا يعمل بشكل كامل !!</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - دردشات المجموعة الجديدة</string>
     <string name="pref_description_toxirc_muted_peers_03">مستخدم كتم الصوت 3 (اتركه فارغا إذا لم يتم استخدامه)</string>
-    <string name="add_public_group_success">لقد قمت بإنشاء مجموعة عامة</string>
-    <string name="join_public_group_activity_help">انضم إلى مجموعة عامة باستخدام معرف المجموعة المحدد.</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">إلغاء نقل الملفات</string>
-    <string name="join_public_group_activity_warning">تحذير:
-\nالانضمام إلى مجموعة عامة عبر معرف المجموعة لا يعمل بشكل موثوق حتى الآن !!</string>
-    <string name="join_public_group_failed">فشل الانضمام إلى المجموعة العامة</string>
     <string name="join_group_activity_join">إنضم للمجموعة</string>
-    <string name="join_public_group_joined">لقد انضممت إلى المجموعة العامة</string>
     <string name="invite_join_group_success">لقد تمت دعوتك إلى مجموعة</string>
     <string name="invite_join_conference_success">لقد تمت دعوتك إلى مجموعة المؤتمر</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">هل تريد إلغاء هذا الملف؟</string>
@@ -352,21 +319,14 @@
     <string name="layout___own_pushurl">دفع URL:</string>
     <string name="pref_title_message_paging_num_msgs_per_page">ترحيل الرسائل</string>
     <string name="pref_description_message_paging_num_msgs_per_page">قم بتعيين عدد الرسائل المراد عرضها في كل صفحة. 0 يعني عدم وجود ترحيل</string>
-    <string name="pref_title_allow_push_server_ntfy">السماح بخادم ntfy.sh</string>
-    <string name="pref_description_allow_push_server_ntfy">تحذير: اسمح لخادم ntfy.sh بدفع الإشعارات ، فقد يؤدي ذلك إلى تسريب البيانات الوصفية للطوابع الزمنية عند تلقي إشعارات الدفع ، إذا اشترك أحد الأصدقاء برمز الدفع الخاص بك. ntfy.sh ليس لديه كلمات مرور ولا مصادقة. لقد تم تحذيرك.</string>
-    <string name="pref_description_speakerphone_tweak">إذا لم يتحول التطبيق إلى مكبر الصوت في مكالمة ، فحاول تنشيط هذا الإصلاح.</string>
     <string name="incoming_filetransfer_size_too_large">حجم الملف الوارد كبير جدًا. يمكن استلام الملفات التي تصل إلى 2 غيغابايت فقط.</string>
     <string name="layout___group_name">اسم المجموعة</string>
     <string name="pref_title_window_security">منع لقطات تصوير الشاشة</string>
     <string name="title_activity_groupinfo">معلومات المجموعة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
     <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">تصدير الملفات المشفرة
-\n\"غير آمن\"</string>
     <string name="layout___load_network_connections">تحميل اتصالات الشبكة</string>
     <string name="layout___remove_own_pushurl">إزالة Push URL</string>
-    <string name="layout___group_id">معرف مجموعة</string>
-    <string name="add_public_group_activity_name">إنشاء مجموعة عامة</string>
     <string name="pref_description_use_camera_x">!! تجريبي !!
 \nاستخدم CameraX وقم بإزالة الخلفية في مكالمات الفيديو
 \nقد لا يعمل هذا بشكل كامل حتى الآن ، يرجى توخي الحذر وعدم الاعتماد على هذا للعمل دائمًا!</string>
@@ -374,26 +334,16 @@
     <string name="title_activity_grouppeerinfo">مجموعة الأقران</string>
     <string name="pref_description_window_security">اختار المنع يضع علامة امان للتطبيقات
 \nهذا يمنع تصوير وتسجيل الشاشة</string>
-    <string name="join_public_activity_name">انضم إلى المجموعة العامة</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">تصدير تلمحلدثات المشفرة
-\n\"غير آمن\"</string>
-    <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
-\n
-\nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
     <string name="layout___group_myname2">اسمي في المجموعة:</string>
     <string name="pref_title_use_incognito_keyboard2">لوحة مفاتيح غبية</string>
     <string name="layout___add_friend">أضف صديق</string>
     <string name="pref_description_use_incognito_keyboard2">اختر هذه اللوحة اذا اردت منع لوحة المفاتيح من ان تتعلم من كلماتك</string>
-    <string name="pref_title_use_push_service">استعما خدمة push من جوجل</string>
     <string name="pref_title_toxirc_muted_peers_01">تم كتم المستخدمين Toxirc Bridge</string>
     <string name="pref_description_toxirc_muted_peers_01">مستخدم كتم الصوت 1 (اتركه فارغا إذا لم يتم استخدامه)</string>
     <string name="layout___group_mypubjkey2">بلدي بابكي:</string>
     <string name="pref_title_custom_bootstrap_nodes">استخدم عقد Bootstrap المخصصة</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">فتح الملفات من التخزين المشفر</string>
     <string name="add_group_activity_help">قم بإنشاء مجموعة خاصة جديدة (بدعوة فقط) باسم مجموعة محدد.</string>
-    <string name="add_public_group_activity_help">أنشئ مجموعة عامة جديدة باسم مجموعة محدد.</string>
     <string name="add_group_activity_add">إنشاء مجموعة</string>
-    <string name="add_public_group_failed">فشل إنشاء مجموعة عامة</string>
     <string name="add_friend_failed">فشل إضافة صديق</string>
     <string name="add_friend_success">لقد قمت بإضافة صديق جديد</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">إلغاء نقل الملفات</string>
@@ -401,18 +351,15 @@
     <string name="layout___group_name2">اسم المجموعة:</string>
     <string name="layout___capabilities">الامكانيات:</string>
     <string name="pref_description_toxirc_muted_peers_02">مستخدم كتم الصوت 2 (اتركه فارغا إذا لم يتم استخدامه)</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">مشاركة الملفات</string>
     <string name="add_private_group_failed">فشل إنشاء مجموعة خاصة</string>
     <string name="layout___conf_title">العنوان:</string>
     <string name="layout___friends_pushurl">أصدقاء دفع URL:</string>
     <string name="title_activity_conferenceinfo">معلومات الاجتماع</string>
     <string name="add_group_activity_name">إنشاء مجموعة خاصة</string>
     <string name="group_message_list_activity_name">مجموعة</string>
-    <string name="MainActivity_setup_push_tip_title">إعداد إعلام دفع</string>
     <string name="layout___conf_id">معرف المؤتمر:</string>
-    <string name="layout___group_id2">معرف مجموعة:</string>
     <string name="layout___remove_friends_pushurl">إزالة الأصدقاء دفع URL</string>
     <string name="layout___peer_first_join_date">تاريخ التسجيل الأول:</string>
-    <string name="MainActivity_join_trifa_groupchat">الانضمام إلى مجموعة المعلومات</string>
+    <string name="MainActivity_join_nodexa_groupchat">الانضمام إلى مجموعة المعلومات</string>
     <string name="pref_title_notification_show_content">وحدة الإخطار</string>
 </resources>

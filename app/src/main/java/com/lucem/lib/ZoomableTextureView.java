@@ -1,6 +1,6 @@
 /**
- * [TRIfA], Java part of Tox Reference Implementation for Android
- * Copyright (C) 2017 Zoff <zoff@zoff.cc>
+ * [Nodexa], Java part of Tox Reference Implementation for Android
+ * Copyright (C) 2017 BVMDebu <bvmdebu@bvmdebu.cc>
  * <p>
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,7 +31,7 @@ import android.view.ScaleGestureDetector;
 import android.view.TextureView;
 import android.view.View;
 
-import com.zoffcc.applications.trifa.R;
+import com.bvmdebu.nodexa.R;
 
 public class ZoomableTextureView extends TextureView
 {

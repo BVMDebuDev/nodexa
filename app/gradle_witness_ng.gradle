@@ -6,7 +6,7 @@ import java.security.MessageDigest
 
 // ----------------------------------------------------
 //
-// Zoff (c) in 2020 - 2022
+// BVMDebu (c) in 2020 - 2022
 //
 // run: "gradlew -q calculateChecksums"
 // to generate new checksums. you need to put those manually into 'witness.gradle'

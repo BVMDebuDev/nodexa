@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="add_group_activity_name">व्यक्तीगत समूह तयार करा</string>
-    <string name="add_public_group_activity_name">सार्वजनिक समूह तयार करा</string>
     <string name="message_list_activity_name">गप्पागोष्टी</string>
     <string name="conference_message_list_activity_name">मजकूर सम्मेलन</string>
     <string name="group_message_list_activity_name">समूह</string>
@@ -18,13 +17,12 @@
     <string name="title_activity_conferencepeerinfo">पीरइन्फो</string>
     <string name="title_activity_grouppeerinfo">ग्रुप पीरइन्फो</string>
     <string name="title_activity_set_password">खुणेचा शब्द सेट करा</string>
-    <string name="title_activity_share">TRIfA सह उघडा</string>
-    <string name="title_activity_maintenance">देखभाल</string>
+    <string name="title_activity_share">Nodexa सह उघडा</string>
+    <string name="title_activity_backup">Backup</string>
     <string name="pref_title_auto_accept_image">आपोआप प्रतिमा स्वीकारा</string>
     <string name="pref_description_auto_accept_image">12 मेगाबाइट आकारापर्यंत प्रतिमा आणि फोटो स्वयं स्वीकारा</string>
     <string name="pref_title_auto_accept_video">व्हिडिओ स्वयंचलितपणे स्वीकारा</string>
     <string name="pref_title_auto_accept_all_upto">सर्व फाइल्स स्वयंचलितपणे स्वीकारा</string>
-    <string name="join_public_activity_name">सार्वजनिक समूहात सामील व्हा</string>
     <string name="add_friend_activity_name">मित्र जोडा</string>
     <string name="conference_audio_activity_name">श्राव्य/ध्वनि सम्मेलन</string>
     <string name="set_password_message_password_dont_match">खूणेचा शब्द जुळत नाही</string>

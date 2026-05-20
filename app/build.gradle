@@ -1,6 +1,6 @@
 /**
- * [TRIfA], Gradle part of Tox Reference Implementation for Android
- * Copyright (C) 2017 - 2022 Zoff <zoff@zoff.cc>
+ * [Nodexa], Gradle part of Tox Reference Implementation for Android
+ * Copyright (C) 2017 - 2022 BVMDebu <bvmdebu@bvmdebu.cc>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,10 @@ plugins {
 }
 // apply plugin: 'kotlin-android-extensions'
 
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
 def getGitHash = { ->
     try {
         def stdout = new ByteArrayOutputStream()
@@ -40,9 +44,12 @@ def getGitHash = { ->
 
 android {
     compileSdkVersion 34
-    buildToolsVersion "34.0.0"
     compileOptions.encoding = 'UTF-8'
     // generatedDensities = []
+
+    buildFeatures {
+        buildConfig true
+    }
 
     aaptOptions {
         additionalParameters "--no-version-vectors"
@@ -58,12 +65,12 @@ android {
         main {
             jniLibs.srcDirs = ['nativelibs']
             java {
-                exclude 'com/zoffcc/applications/trifa/VideoFrameAnalyser.java'
+                exclude 'com/bvmdebu/nodexa/VideoFrameAnalyser.java'
             }
         }
         androidTest {
             java {
-                exclude 'com/zoffcc/applications/trifa/VideoFrameAnalyser.java'
+                exclude 'com/bvmdebu/nodexa/VideoFrameAnalyser.java'
             }
         }
     }
@@ -73,6 +80,8 @@ android {
         //
         doNotStrip "*/armeabi-v7a/*.so"
         doNotStrip "*/arm64-v8a/*.so"
+        doNotStrip "*/x86/*.so"
+        doNotStrip "*/x86_64/*.so"
         //
         pickFirst 'lib/arm64-v8a/libjni-c-toxcore.so'
         //
@@ -208,6 +217,7 @@ android {
         checkReleaseBuilds false
         abortOnError false
         absolutePaths false
+        disable 'MissingTranslation'
         // lintConfig file("lint.xml")
         showAll true
         textReport true
@@ -242,12 +252,12 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.zoffcc.applications.trifa"
+        applicationId "com.bvmdebu.nodexa"
         minSdkVersion 21
         //noinspection OldTargetApi
         targetSdkVersion 33
-        versionCode 10271
-        versionName "1.0.271"
+        versionCode 20509
+        versionName "2.5.9"
 
         renderscriptTargetApi 21
         renderscriptSupportModeEnabled true
@@ -279,7 +289,7 @@ android {
             // proguardFile ('proguard-disable.pro')
         }
     }
-    namespace 'com.zoffcc.applications.trifa'
+    namespace 'com.bvmdebu.nodexa'
 }
 
 
@@ -380,6 +390,7 @@ dependencies {
     androidTestImplementation 'androidx.multidex:multidex-instrumentation:2.0.0'
     implementation 'info.guardianproject.netcipher:netcipher:2.1.0'
     implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.google.firebase:firebase-messaging:24.1.2'
     implementation 'com.github.medyo:android-about-page:1.2.4'
     implementation 'de.hdodenhof:circleimageview:2.2.0'
     implementation 'me.zhanghai.android.patternlock:library:2.1.2'

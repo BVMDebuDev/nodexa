@@ -4,7 +4,7 @@
 
 #-keep class !com.google.gson.** { *; }
 
--keep class com.zoffcc.applications.trifa.** { *; }
+-keep class com.bvmdebu.nodexa.** { *; }
 -keep class com.github.gfx.android.orma.Schema { *; }
 -keep class javax.annotation.** { *; }
 -keep class android.graphics.** { *; }

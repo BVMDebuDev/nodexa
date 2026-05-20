@@ -6,9 +6,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/md_always_black_1000"
-    tools:context="com.zoffcc.applications.trifa.CallingActivity">
+    tools:context="com.bvmdebu.nodexa.CallingActivity">
 
-    <com.zoffcc.applications.trifa.CustomVideoImageView
+    <com.bvmdebu.nodexa.CustomVideoImageView
         android:id="@+id/video_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -18,7 +18,7 @@
         android:layout_width="160dp"
         android:layout_height="160dp"
         android:layout_centerInParent="true"
-        android:src="@mipmap/ic_launcher_round" />
+        android:src="@drawable/ic_default_avatar" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/top_info_bar"
@@ -139,8 +139,23 @@
             android:id="@+id/camera_toggle_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:visibility="gone"
             app:fabSize="mini"
             app:srcCompat="@android:drawable/ic_menu_camera"
+            app:backgroundTint="?attr/colorSurfaceVariant"
+            app:tint="?attr/colorOnSurface"
+            app:elevation="0dp" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/call_more_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/call_extra_menu"
+            android:visibility="gone"
+            tools:visibility="visible"
+            app:fabSize="mini"
+            app:srcCompat="@drawable/ic_more_vert_white_24dp"
             app:backgroundTint="?attr/colorSurfaceVariant"
             app:tint="?attr/colorOnSurface"
             app:elevation="0dp" />
@@ -148,7 +163,7 @@
     </LinearLayout>
 
     <!-- Hidden compatibility views -->
-    <LinearLayout android:id="@+id/calling_friend_online_status" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <LinearLayout android:id="@+id/calling_friend_online_status" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" android:visibility="gone" />
     <FrameLayout android:id="@+id/debug001" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <TextView android:id="@+id/debug001_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <FrameLayout android:id="@+id/video_box_left_top_01" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
@@ -171,7 +186,7 @@
     <com.google.speech.levelmeter.BarLevelDrawable android:id="@+id/audio_bar_in_v" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <com.google.speech.levelmeter.BarLevelDrawable android:id="@+id/audio_bar_out_v" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <FrameLayout android:id="@+id/video_box_self_preview_01" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <com.zoffcc.applications.trifa.CameraDrawingOverlay android:id="@+id/camera_drawing_overlay" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <com.bvmdebu.nodexa.CameraDrawingOverlay android:id="@+id/camera_drawing_overlay" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/self_preview_container"
         android:layout_width="120dp"
@@ -185,13 +200,13 @@
         app:strokeColor="@color/glass_outline"
         app:strokeWidth="1dp">
 
-        <com.zoffcc.applications.trifa.CameraSurfacePreview
+        <com.bvmdebu.nodexa.CameraSurfacePreview
             android:id="@+id/camera_surfaceview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
     </com.google.android.material.card.MaterialCardView>
-    <LinearLayout android:id="@+id/quality_slider_container" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <LinearLayout android:id="@+id/quality_slider_container" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" android:visibility="gone" />
     <com.etiennelawlor.discreteslider.library.ui.DiscreteSlider android:id="@+id/quality_slider" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <TextView android:id="@+id/text_vq_low" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <TextView android:id="@+id/text_vq_med" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />

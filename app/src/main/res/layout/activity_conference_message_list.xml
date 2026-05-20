@@ -11,8 +11,9 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/glass_primary"
+        android:background="@drawable/bg_glass_toolbar"
         android:elevation="0dp"
+        android:visibility="gone"
         app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
         <LinearLayout
@@ -35,7 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_below="@id/toolbar"
-        android:background="@color/glass_surface"
+        android:background="@drawable/bg_glass_panel"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
@@ -101,11 +102,21 @@
             android:src="@android:drawable/ic_menu_call"
             android:scaleType="centerInside"
             app:tint="?attr/colorPrimary" />
+
+        <ImageButton
+            android:id="@+id/ml_more_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_more_vert_white_24dp"
+            android:scaleType="centerInside"
+            app:tint="?attr/colorPrimary" />
     </LinearLayout>
 
     <fragment
         android:id="@+id/ml_fragment"
-        android:name="com.zoffcc.applications.trifa.ConferenceMessageListFragment"
+        android:name="com.bvmdebu.nodexa.ConferenceMessageListFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/input_container"
@@ -123,7 +134,7 @@
             android:id="@+id/emoji_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/glass_surface"
+            android:background="@drawable/bg_glass_bottom_bar"
             android:gravity="bottom"
             android:orientation="horizontal"
             android:padding="8dp">
@@ -137,16 +148,12 @@
                 android:scaleType="centerInside"
                 app:tint="?attr/colorOnSurfaceVariant" />
 
-            <com.google.android.material.card.MaterialCardView
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/glass_surface"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/glass_outline"
-                app:strokeWidth="1dp">
+                android:background="@drawable/bg_glass_input">
 
                 <com.vanniktech.emoji.EmojiEditText
                     android:id="@+id/ml_new_message"
@@ -159,7 +166,7 @@
                     android:paddingVertical="12dp"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="16sp" />
-            </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
 
             <ImageButton
                 android:id="@+id/ml_button_01"

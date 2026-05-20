@@ -1,13 +1,28 @@
 <preference-headers xmlns:android="http://schemas.android.com/apk/res/android">
 
     <header
-        android:fragment="com.zoffcc.applications.trifa.SettingsActivity$GeneralPreferenceFragment"
-        android:icon="@drawable/ic_info_black_24dp"
+        android:fragment="com.bvmdebu.nodexa.SettingsActivity$GeneralPreferenceFragment"
+        android:icon="@drawable/ic_home_24"
         android:title="@string/pref_header_general"/>
 
     <header
-        android:fragment="com.zoffcc.applications.trifa.SettingsActivity$NotificationPreferenceFragment"
-        android:icon="@drawable/ic_notifications_black_24dp"
+        android:fragment="com.bvmdebu.nodexa.SettingsActivity$PrivacySecurityPreferenceFragment"
+        android:icon="@drawable/ic_lock_24"
+        android:title="@string/pref_header_privacy_security"/>
+
+    <header
+        android:fragment="com.bvmdebu.nodexa.SettingsActivity$NotificationPreferenceFragment"
+        android:icon="@drawable/ic_notifications_24"
         android:title="@string/pref_header_notifications"/>
+
+    <header
+        android:fragment="com.bvmdebu.nodexa.SettingsActivity$BatteryPreferenceFragment"
+        android:icon="@drawable/ic_battery_24"
+        android:title="@string/pref_header_battery"/>
+
+    <header
+        android:fragment="com.bvmdebu.nodexa.SettingsActivity$NetworkPreferenceFragment"
+        android:icon="@drawable/ic_network_tower_24"
+        android:title="@string/pref_header_network"/>
 
 </preference-headers>

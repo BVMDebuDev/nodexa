@@ -28,7 +28,7 @@ import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import com.zoffcc.applications.trifa.R;
+import com.bvmdebu.nodexa.R;
 
 import java.io.File;
 import java.io.IOException;

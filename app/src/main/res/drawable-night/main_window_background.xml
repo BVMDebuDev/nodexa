@@ -4,16 +4,52 @@
         <shape>
             <gradient
                 android:angle="315"
-                android:startColor="#1A1C1E"
-                android:centerColor="#111318"
-                android:endColor="#1C1B1F" />
+                android:startColor="@color/surface"
+                android:centerColor="@color/surface_end"
+                android:endColor="@color/surface_accent" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.12"
+                android:centerY="0.18"
+                android:gradientRadius="420dp"
+                android:startColor="#995FD8FF"
+                android:centerColor="#332FA7F0"
+                android:endColor="#00060A27" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.94"
+                android:centerY="0.08"
+                android:gradientRadius="380dp"
+                android:startColor="#88D85DFF"
+                android:centerColor="#4432105F"
+                android:endColor="#00060A27" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="1.0"
+                android:gradientRadius="560dp"
+                android:startColor="#7740D8FF"
+                android:centerColor="#22092B54"
+                android:endColor="#00060A27" />
         </shape>
     </item>
     <item>
         <shape>
             <gradient
                 android:angle="135"
-                android:startColor="#0AFFFFFF"
+                android:startColor="#33C8F2FF"
                 android:endColor="#00FFFFFF"
                 android:type="linear" />
         </shape>

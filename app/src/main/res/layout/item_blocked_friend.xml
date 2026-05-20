@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="8dp"
     android:layout_marginVertical="4dp"
-    app:cardBackgroundColor="@color/glass_surface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/glass_outline"
-    app:strokeWidth="1dp">
+    android:background="@drawable/bg_glass_card">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -23,7 +19,7 @@
             android:layout_toStartOf="@+id/unblock_button"
             android:layout_centerVertical="true"
             android:ellipsize="middle"
-            android:maxLines="1"
+            android:singleLine="true"
             android:textColor="?attr/colorOnSurface"
             android:textSize="16sp" />
 
@@ -35,6 +31,6 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:text="Unblock"
-            android:textColor="?attr/colorError" />
+            android:textColor="@color/colorPrimary" />
     </RelativeLayout>
-</com.google.android.material.card.MaterialCardView>
+</FrameLayout>

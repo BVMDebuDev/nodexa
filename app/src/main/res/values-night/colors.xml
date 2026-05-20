@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Modern Purple/Blue Gradient Dark Theme - Enhanced Vibrancy -->
-    <color name="primary">#EADDFF</color> <!-- Very Light Purple -->
-    <color name="onPrimary">#21005D</color>
-    <color name="primaryContainer">#4F378B</color>
-    <color name="onPrimaryContainer">#EADDFF</color>
-    <color name="secondary">#03DAC6</color>
-    <color name="onSecondary">#000000</color>
+    <color name="primary">#7DDCFF</color>
+    <color name="onPrimary">#002536</color>
+    <color name="primaryContainer">#0B4F68</color>
+    <color name="onPrimaryContainer">#D8F6FF</color>
+    <color name="secondary">#4CC3E6</color>
+    <color name="onSecondary">#001F2A</color>
 
-    <!-- Background colors for gradient effect - Vibrant Purple/Blue -->
-    <color name="surface">#2D004D</color> <!-- Rich Purple -->
-    <color name="surface_end">#120458</color> <!-- Deep Blue -->
-    <color name="surface_accent">#5A189A</color> <!-- Vibrant Purple -->
+    <color name="surface">#060A27</color>
+    <color name="surface_end">#092B54</color>
+    <color name="surface_accent">#32105F</color>
 
-    <color name="onSurface">#FFFFFF</color> <!-- Pure White for Dark Mode -->
-    <color name="surfaceVariant">#3C096C</color>
-    <color name="onSurfaceVariant">#F0E6FF</color>
+    <color name="onSurface">#EAF9FF</color>
+    <color name="surfaceVariant">#123B50</color>
+    <color name="onSurfaceVariant">#BDEFFF</color>
 
-    <color name="glass_surface">#AA121212</color> <!-- Glassy black -->
-    <color name="glass_primary">#AA7B2CBF</color>
-    <color name="glass_outline">#33FFFFFF</color>
+    <color name="glass_surface">#662A6A84</color>
+    <color name="glass_primary">#665FD8FF</color>
+    <color name="glass_outline">#99C8F2FF</color>
+    <color name="login_green">#46E88B</color>
+    <color name="logout_red">#FF7B72</color>
 
     <!-- Legacy compatibility -->
-    <color name="colorPrimary">#D0BCFF</color>
-    <color name="colorPrimaryDark">#381E72</color>
-    <color name="colorAccent">#CCC2DC</color>
-    <color name="md_white_1000">#121212</color>
-    <color name="md_black_1000">#FFFFFF</color>
+    <color name="colorPrimary">#7DDCFF</color>
+    <color name="colorPrimaryDark">#0B4F68</color>
+    <color name="colorAccent">#4CC3E6</color>
+    <color name="md_white_1000">#061A2A</color>
+    <color name="md_black_1000">#EAF9FF</color>
     <color name="md_always_black_1000">#000000</color>
-    <color name="md_grey_300_seperator">#3E3E3E</color>
-    <color name="gray">#CAC4D0</color>
-    <color name="friend_list_text_color">#FFFFFF</color>
-    <color name="fast_scroller_color">#D0BCFF</color>
-    <color name="message_text_date_string_color">#FFFFFF</color>
-    <color name="scroll_date_header_color">#FFFFFF</color>
+    <color name="md_grey_300_seperator">#285B70</color>
+    <color name="gray">#BDEFFF</color>
+    <color name="friend_list_text_color">#EAF9FF</color>
+    <color name="fast_scroller_color">#7DDCFF</color>
+    <color name="message_text_date_string_color">#EAF9FF</color>
+    <color name="scroll_date_header_color">#EAF9FF</color>
     <color name="message_list_scroll_to_bottom_fab_bg_normal">#9E9E9E</color>
-    <color name="message_list_scroll_to_bottom_fab_bg_new_message">#D0BCFF</color>
-    <color name="icon_colors">#D0BCFF</color>
-    <color name="date_bg_color">#EED0BCFF</color>
-    <color name="textblock_link_color_for_orange">#D0BCFF</color>
+    <color name="message_list_scroll_to_bottom_fab_bg_new_message">#7DDCFF</color>
+    <color name="icon_colors">#7DDCFF</color>
+    <color name="date_bg_color">#CC0E3A53</color>
+    <color name="textblock_link_color_for_orange">#9BE7FF</color>
     <color name="textblock_link_color_for_red">#FFB4AB</color>
-    <color name="textblock_link_color_for_blue">#D0BCFF</color>
+    <color name="textblock_link_color_for_blue">#9BE7FF</color>
 </resources>

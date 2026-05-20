@@ -17,12 +17,21 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
         <item name="drawerArrowStyle">@style/DrawerArrowStyle</item>
+        <item name="popupMenuStyle">@style/GlassPopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/GlassActionOverflowMenu</item>
+        <item name="android:popupMenuStyle">@style/GlassPopupMenu</item>
+        <item name="android:actionOverflowMenuStyle">@style/GlassActionOverflowMenu</item>
+        <item name="alertDialogTheme">@style/GlassAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/GlassAlertDialog</item>
+        <item name="colorBackgroundFloating">@color/glass_surface</item>
+        <item name="actionModeStyle">@style/GlassActionMode</item>
+        <item name="android:actionModeStyle">@style/GlassActionMode</item>
 
         <!-- Compatibility for legacy libraries -->
-        <item name="material_drawer_background">@color/surface</item>
+        <item name="material_drawer_background">@color/glass_surface</item>
         <item name="material_drawer_primary_text">@color/onSurface</item>
-        <item name="material_drawer_primary_icon">@color/onSurfaceVariant</item>
-        <item name="material_drawer_selected">@color/surfaceVariant</item>
+        <item name="material_drawer_primary_icon">@color/icon_colors</item>
+        <item name="material_drawer_selected">@color/glass_primary</item>
         <item name="material_drawer_selected_text">@color/colorPrimary</item>
         <item name="material_drawer_header_selection_text">@color/onSurface</item>
 
@@ -30,6 +39,12 @@
         <item name="android:textColorPrimary">@color/onSurface</item>
         <item name="android:textColorSecondary">@color/onSurfaceVariant</item>
         <item name="android:editTextColor">@color/onSurface</item>
+        <item name="colorControlActivated">@color/colorPrimary</item>
+        <item name="colorControlNormal">@color/onSurfaceVariant</item>
+        <item name="android:colorControlActivated">@color/colorPrimary</item>
+        <item name="android:colorControlNormal">@color/onSurfaceVariant</item>
+        <item name="buttonStyle">@style/Widget.Nodexa.GlassButton</item>
+        <item name="materialButtonStyle">@style/Widget.Nodexa.GlassButton</item>
 
         <!-- Menu styling -->
         <item name="actionMenuTextColor">@color/onSurface</item>
@@ -43,6 +58,67 @@
     <style name="DrawerArrowStyle" parent="Widget.AppCompat.DrawerArrowToggle">
         <item name="spinBars">true</item>
         <item name="color">@android:color/white</item>
+    </style>
+
+    <style name="GlassPopupMenuTheme" parent="AppTheme">
+        <item name="popupMenuStyle">@style/GlassPopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/GlassActionOverflowMenu</item>
+        <item name="android:popupMenuStyle">@style/GlassPopupMenu</item>
+        <item name="android:actionOverflowMenuStyle">@style/GlassActionOverflowMenu</item>
+        <item name="colorBackgroundFloating">@color/glass_surface</item>
+        <item name="android:textColorPrimary">@color/onSurface</item>
+        <item name="android:textColorSecondary">@color/onSurfaceVariant</item>
+    </style>
+
+    <style name="GlassPopupMenu">
+        <item name="android:popupBackground">@drawable/bg_glass_popup</item>
+        <item name="android:dropDownSelector">@drawable/bg_glass_menu_item_pressed</item>
+    </style>
+
+    <style name="GlassActionOverflowMenu">
+        <item name="android:popupBackground">@drawable/bg_glass_popup</item>
+        <item name="android:dropDownSelector">@drawable/bg_glass_menu_item_pressed</item>
+    </style>
+
+    <style name="GlassAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnSurface">@color/onSurface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@drawable/bg_glass_popup</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColorPrimary">@color/onSurface</item>
+        <item name="android:textColorSecondary">@color/onSurfaceVariant</item>
+        <item name="buttonBarButtonStyle">@style/GlassDialogButton</item>
+    </style>
+
+    <style name="GlassDialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="GlassActionMode" parent="@style/Widget.AppCompat.ActionMode">
+        <item name="background">@drawable/bg_glass_toolbar</item>
+        <item name="titleTextStyle">@style/GlassActionModeTitle</item>
+        <item name="subtitleTextStyle">@style/GlassActionModeSubtitle</item>
+    </style>
+
+    <style name="GlassActionModeTitle" parent="@style/TextAppearance.AppCompat.Widget.ActionMode.Title">
+        <item name="android:textColor">@color/onSurface</item>
+    </style>
+
+    <style name="GlassActionModeSubtitle" parent="@style/TextAppearance.AppCompat.Widget.ActionMode.Subtitle">
+        <item name="android:textColor">@color/onSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Nodexa.GlassButton" parent="Widget.Material3.Button">
+        <item name="android:background">@drawable/bg_glass_action_button</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/onSurface</item>
+        <item name="iconTint">@color/onSurface</item>
+        <item name="strokeColor">@color/glass_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/glass_primary</item>
+        <item name="cornerRadius">18dp</item>
     </style>
 
 </resources>

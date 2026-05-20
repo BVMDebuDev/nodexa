@@ -27,7 +27,7 @@ static void *thread_func(void *dummy)
 }
 
 jint
-Java_com_zoffcc_applications_loggingstdout_LoggingStdout_start_1logging(JNIEnv *env, jobject clazz)
+Java_com_bvmdebu_loggingstdout_LoggingStdout_start_1logging(JNIEnv *env, jobject clazz)
 {
     // setvbuf(stdout, 0, _IONBF, 0);
     // setvbuf(stderr, 0, _IONBF, 0);

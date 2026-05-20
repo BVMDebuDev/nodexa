@@ -26,8 +26,8 @@
     <string name="pref_title_auto_accept_image">автоматично приймати зображення</string>
     <string name="pref_header_general">Головні</string>
     <string name="settings_toolbar_title">Налаштування</string>
-    <string name="title_activity_maintenance">Обслуговування</string>
-    <string name="title_activity_share">відкрити з TRIfA</string>
+    <string name="title_activity_backup">Backup</string>
+    <string name="title_activity_share">відкрити з Nodexa</string>
     <string name="title_activity_check_password">Ввести пароль</string>
     <string name="title_activity_set_password">Встановити пароль</string>
     <string name="title_activity_aboutpage">Про</string>
@@ -40,31 +40,18 @@
     <string name="pref_description_X_misc_button_enabled">!! Експериментально !!
 \nдодайте кнопку на екрані дзвінка, щоб надіслати фіксоване повідомлення</string>
     <string name="pref_title_X_misc_button_enabled">Кнопка «Інше»</string>
-    <string name="pref_description_X_battery_saving_mode">!! Експериментально !!
-\nце заощадить трохи більше батареї, але надсилання та отримання повідомлення триватиме довше.
-\nМожливо, є й інші погані наслідки!</string>
     <string name="pref_title_X_battery_saving_mode">Режим економії заряду акумулятора</string>
     <string name="pref_description_X_use_native_audio_play">!! Експериментально !!
 \nВикористовуйте рідне аудіо для відтворення звуку</string>
     <string name="pref_title_X_use_native_audio_play">Власна аудіосистема</string>
     <string name="pref_description_X_zoom_incoming_video">дозволити зменшити масштаб вікна відеодзвінка. Це працює не повністю!</string>
     <string name="pref_title_X_zoom_incoming_video">Масштаб вікна відео виклику</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Якщо у вас виникають проблеми з вимкненням екрана в аудіовиклику, вимкніть це</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Вимкнути екран</string>
-    <string name="pref_description_U_keep_nospam">зберегти значення NoSpam. Це не безпечно, активуйте лише якщо ви знаєте, що робите!</string>
-    <string name="pref_title_U_keep_nospam">Зберегти NoSpam</string>
     <string name="pref_description_local_discovery_enabled">використовувати початкові вузли із локальної мережі</string>
     <string name="pref_title_local_discovery_enabled">Пошук у локальній мережі</string>
     <string name="pref_description_video_uv_reversed">Зворотний порядок площин UV у відео камери</string>
     <string name="pref_title_video_uv_reversed">зворотне UV у відео</string>
-    <string name="pref_description_conference_show_system_messages">показувати системні повідомлення на конференціях</string>
-    <string name="pref_title_conference_show_system_messages">Системні повідомлення</string>
-    <string name="pref_description_set_fps">спробуйте встановити частоту кадрів 15 кадрів в секунду, це може зірватися на деяких телефонах</string>
-    <string name="pref_title_set_fps">встановити fps</string>
     <string name="pref_description_h264_encoder_use_intra_refresh">Кодер H264 повинен використовувати кадри внутрішнього оновлення</string>
     <string name="pref_title_h264_encoder_use_intra_refresh">H264 внутрішнє оновлення</string>
-    <string name="pref_description_fps_half">Частота кадрів відео 1/2: так 12 кадрів в секунду замість 25 кадрів в секунду</string>
-    <string name="pref_title_fps_half">зменшити кількість кадрів у секунду</string>
     <string name="pref_description_orbot_enabled">Для використання опції встановіть додаток Orbot.
 \nПотрібен пепезапуск додатку!</string>
     <string name="pref_title_orbot_enabled">увімкнути Tor-проксі</string>
@@ -84,7 +71,7 @@
     <string name="pref_title_software_echo_cancel">Ехоподавлення</string>
     <string name="pref_description_auto_accept_all_upto">автоматично приймати всі файли розміром до 200 MByte</string>
     <string name="pref_description_auto_accept_image">автоматично приймати зображення та світлини розміром до 12 МБайт</string>
-    <string name="MainActivity_add_to_batt_opt">Будь ласка, додайте TRIfA до списку винятків для оптимізації батареї!</string>
+    <string name="MainActivity_add_to_batt_opt">Будь ласка, додайте Nodexa до списку винятків для оптимізації батареї!</string>
     <string name="layout___set_password_or_skip">Встановіть пароль або пропустіть.
 \n
 \nЯкщо ви вирішите пропустити, то
@@ -98,7 +85,6 @@
     <string name="pref_title_new_message_notifications">Сповіщення про нові повідомлення</string>
     <string name="pref_header_notifications">Сповіщення</string>
     <string name="pref_title_system_sync_settings">Налаштування системної синхронізації</string>
-    <string name="pref_description_X_battery_saving_timeout">Налаштування за замовчуванням - 15 хвилин</string>
     <string name="pref_title_X_battery_saving_timeout">Автономний час у режимі економії заряду акумулятора</string>
     <string name="pref_description_X_audio_recording_frame_size">Налаштування за замовчуванням - 40 мс</string>
     <string name="pref_title_X_audio_recording_frame_size">Розмір аудіофрейму</string>

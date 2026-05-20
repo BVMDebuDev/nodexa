@@ -52,11 +52,11 @@
 
                 <LinearLayout
                     android:id="@+id/ft_outgoing_rounded_bg"
-                    android:layout_width="wrap_content"
+                    android:layout_width="260dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
                     android:background="@drawable/bg_bubble_outgoing"
-                    android:paddingHorizontal="20dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="14dp"
                     android:paddingVertical="14dp">
 
                     <LinearLayout
@@ -67,10 +67,10 @@
 
                         <com.luseen.autolinklibrary.EmojiTextViewLinks
                             android:id="@+id/m_text"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textColor="?attr/colorOnPrimary"
-                            android:textSize="20sp"
+                            android:textSize="16sp"
                             app:emojiSize="28dp" />
 
                         <ImageView
@@ -91,18 +91,86 @@
 
                     <ImageButton
                         android:id="@+id/ft_preview_image"
-                        android:layout_width="220dp"
-                        android:layout_height="220dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="232dp"
                         android:layout_marginTop="12dp"
                         android:background="@android:color/transparent"
+                        android:adjustViewBounds="false"
+                        android:cropToPadding="true"
                         android:scaleType="centerCrop"
                         android:visibility="gone" />
 
                     <LinearLayout
-                        android:id="@+id/ft_buttons_container"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/ft_generic_file_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_glass_input"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:id="@+id/ft_generic_file_icon"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:src="@drawable/ic_file_upload_black_24dp"
+                            app:tint="?attr/colorOnSurface" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/ft_generic_file_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="middle"
+                                android:maxLines="1"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/ft_generic_file_meta"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ft_preview_container"
+                        android:layout_width="220dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <me.jagar.chatvoiceplayerlibrary.VoicePlayerView
+                            android:id="@+id/ft_audio_player"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_glass_input"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ft_buttons_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="bottom|end"
                         android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
@@ -143,14 +211,12 @@
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_marginStart="16dp"
-            android:src="@drawable/user_pacific"
+            android:src="@drawable/ic_default_avatar"
             app:civ_border_color="@color/glass_outline"
             app:civ_border_width="1dp" />
 
         <!-- Keep for logic but hidden -->
         <ImageView android:id="@+id/img_corner" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-        <LinearLayout android:id="@+id/ft_preview_container" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-        <me.jagar.chatvoiceplayerlibrary.VoicePlayerView android:id="@+id/ft_audio_player" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
         <ImageButton android:id="@+id/ft_dummy1" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 
     </LinearLayout>

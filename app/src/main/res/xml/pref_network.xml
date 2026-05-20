@@ -1,0 +1,53 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/pref_header_network">
+
+        <Preference
+            android:key="custom_bootstrap_nodes"
+            android:summary="__"
+            android:title="@string/pref_title_custom_bootstrap_nodes" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="udp_enabled"
+            android:summary="@string/pref_description_udp_enabled"
+            android:title="@string/pref_title_udp_enabled" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="force_udp_only"
+            android:summary="@string/pref_description_force_udp_only"
+            android:title="@string/pref_title_force_udp_only" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="orbot_enabled"
+            android:summary="@string/pref_description_orbot_enabled"
+            android:title="@string/pref_title_orbot_enabled" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:key="toxirc_muted_peers_01"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:summary="@string/pref_description_toxirc_muted_peers_01"
+            android:title="@string/pref_title_toxirc_muted_peers_01" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:key="toxirc_muted_peers_02"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:summary="@string/pref_description_toxirc_muted_peers_02"
+            android:title="@string/pref_title_toxirc_muted_peers_01" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:key="toxirc_muted_peers_03"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:summary="@string/pref_description_toxirc_muted_peers_03"
+            android:title="@string/pref_title_toxirc_muted_peers_01" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

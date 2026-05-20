@@ -1,6 +1,6 @@
 /**
- * [TRIfA], Java part of Tox Reference Implementation for Android
- * Copyright (C) 2017 Zoff <zoff@zoff.cc>
+ * [Nodexa], Java part of Tox Reference Implementation for Android
+ * Copyright (C) 2017 BVMDebu <bvmdebu@bvmdebu.cc>
  * <p>
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -51,7 +51,7 @@
 #include <stdbool.h>
 
 // ------------------
-// com.zoffcc.applications.trifa W/libOpenSLES: Leaving BufferQueue::Enqueue (SL_RESULT_BUFFER_INSUFFICIENT)
+// com.bvmdebu.Nodexa W/libOpenSLES: Leaving BufferQueue::Enqueue (SL_RESULT_BUFFER_INSUFFICIENT)
 // ------------------
 
 // for __android_log_print(ANDROID_LOG_INFO, "YourApp", "formatted message");
@@ -75,7 +75,7 @@
  *
  *
  */
-static const char *LOGTAG = "trifa.nativeaudio";
+static const char *LOGTAG = "nodexa.nativeaudio";
 // #define DEBUG_NATIVE_AUDIO_DEEP 1 // define to activate full debug logging
 #define WEBRTC_AEC 1
 // #define WEBRTC_DEBUGGING 1
@@ -254,22 +254,22 @@ static SLAndroidSimpleBufferQueueItf recorderBufferQueue = NULL;
 // ----- function defs ------
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1JNI_1audio_1buffer(JNIEnv *env,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1JNI_1audio_1buffer(JNIEnv *env,
                                                                              jclass clazz,
                                                                              jobject buffer,
                                                                              jlong buffer_size_in_bytes,
                                                                              jint num);
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz,
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz,
                                                                     jint bufnum);
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isPlaying(JNIEnv *env, jclass clazz);
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_isPlaying(JNIEnv *env, jclass clazz);
 
-jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopPCM16(JNIEnv *env, jclass clazz);
+jboolean Java_com_bvmdebu_nativeaudio_NativeAudio_StopPCM16(JNIEnv *env, jclass clazz);
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isRecording(JNIEnv *env, jclass clazz);
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_isRecording(JNIEnv *env, jclass clazz);
 
-jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopREC(JNIEnv *env, jclass clazz);
+jboolean Java_com_bvmdebu_nativeaudio_NativeAudio_StopREC(JNIEnv *env, jclass clazz);
 
 float audio_vu(const int16_t *pcm_data, uint32_t sample_count);
 
@@ -734,7 +734,7 @@ void bqPlayerCallback(SLAndroidSimpleBufferQueueItf bq, void *context)
 }
 
 // create the engine and output mix objects
-void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createEngine(JNIEnv *env, jclass clazz,
+void Java_com_bvmdebu_nativeaudio_NativeAudio_createEngine(JNIEnv *env, jclass clazz,
                                                                        jint num_bufs)
 {
     audio_in_vu_value = 0.0f;
@@ -751,7 +751,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createEngine(JNIEnv *e
 
     // find java methods ------------
     NativeAudio_class = NULL;
-    android_find_class_global("com/zoffcc/applications/nativeaudio/NativeAudio",
+    android_find_class_global("com/bvmdebu/nativeaudio/NativeAudio",
                               &NativeAudio_class);
     rec_buffer_ready_method = (*env)->GetStaticMethodID(env, NativeAudio_class, "rec_buffer_ready",
                                                         "(I)V");
@@ -791,7 +791,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createEngine(JNIEnv *e
 
 
 // create buffer queue audio player
-void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudioPlayer(JNIEnv *env,
+void Java_com_bvmdebu_nativeaudio_NativeAudio_createBufferQueueAudioPlayer(JNIEnv *env,
                                                                                        jclass clazz,
                                                                                        jint sampleRate,
                                                                                        jint channels,
@@ -1139,7 +1139,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
 
 // create audio recorder: recorder is not in fast path
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_createAudioRecorder(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_createAudioRecorder(JNIEnv *env, jclass clazz,
                                                                          jint sampleRate,
                                                                          jint num_bufs)
 {
@@ -1366,7 +1366,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_createAudioRecorder(JNIEnv 
 }
 
 
-void Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1JNI_1audio_1buffer(JNIEnv *env,
+void Java_com_bvmdebu_nativeaudio_NativeAudio_set_1JNI_1audio_1buffer(JNIEnv *env,
                                                                                   jclass clazz,
                                                                                   jobject buffer,
                                                                                   jlong buffer_size_in_bytes,
@@ -1384,7 +1384,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1JNI_1audio_1buffe
     audio_play_buffer_size[num] = (long) capacity;
 }
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz, jint bufnum)
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz, jint bufnum)
 {
     if (playing_state == _SHUTDOWN)
     {
@@ -1537,7 +1537,7 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1JNI_1audio_1rec_1buffer(JNIEnv *env,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1JNI_1audio_1rec_1buffer(JNIEnv *env,
                                                                                   jclass clazz,
                                                                                   jobject buffer,
                                                                                   jlong buffer_size_in_bytes,
@@ -1556,7 +1556,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1JNI_1audio_1rec_1buffe
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_setMicGainToggle(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_setMicGainToggle(JNIEnv *env, jclass clazz,
                                                                       jboolean lower_volume)
 {
     wanted_mic_gain_lower_volume = (bool)lower_volume;
@@ -1565,7 +1565,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_setMicGainToggle(JNIEnv *en
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_setMicGainFactor(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_setMicGainFactor(JNIEnv *env, jclass clazz,
                                                                       jfloat gain_factor)
 {
     if (((float) gain_factor >= 1.0f) && ((float) gain_factor <= 15.0f))
@@ -1604,7 +1604,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_setMicGainFactor(JNIEnv *en
     }
 }
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isRecording(JNIEnv *env, jclass clazz)
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_isRecording(JNIEnv *env, jclass clazz)
 {
     if (rec_state == _RECORDING)
     {
@@ -1617,7 +1617,7 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isRecording(JNIEnv *en
 }
 
 
-jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopREC(JNIEnv *env, jclass clazz)
+jboolean Java_com_bvmdebu_nativeaudio_NativeAudio_StopREC(JNIEnv *env, jclass clazz)
 {
     rec_buf_pointer_start = 0;
     rec_buf_pointer_next = 0;
@@ -1658,7 +1658,7 @@ jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopREC(JNIEnv *en
 }
 
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_StartREC(JNIEnv *env, jclass clazz)
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_StartREC(JNIEnv *env, jclass clazz)
 {
     if (rec_state == _SHUTDOWN)
     {
@@ -1763,7 +1763,7 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_StartREC(JNIEnv *env, 
 }
 
 
-jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isPlaying(JNIEnv *env, jclass clazz)
+jint Java_com_bvmdebu_nativeaudio_NativeAudio_isPlaying(JNIEnv *env, jclass clazz)
 {
     if (playing_state == _PLAYING)
     {
@@ -1775,7 +1775,7 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_isPlaying(JNIEnv *env,
     }
 }
 
-jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopPCM16(JNIEnv *env, jclass clazz)
+jboolean Java_com_bvmdebu_nativeaudio_NativeAudio_StopPCM16(JNIEnv *env, jclass clazz)
 {
     playing_state = _STOPPED;
 
@@ -1814,7 +1814,7 @@ jboolean Java_com_zoffcc_applications_nativeaudio_NativeAudio_StopPCM16(JNIEnv *
 
 
 // shut down the native audio system
-void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv *env, jclass clazz)
+void Java_com_bvmdebu_nativeaudio_NativeAudio_shutdownEngine(JNIEnv *env, jclass clazz)
 {
     __android_log_print(ANDROID_LOG_INFO, LOGTAG, "shutdownEngine");
 
@@ -1955,7 +1955,7 @@ float audio_vu(const int16_t *pcm_data, uint32_t sample_count)
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rec_1preset(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1rec_1preset(JNIEnv *env, jclass clazz,
                                                                       jboolean with_loud_speaker)
 {
     use_with_louderspeaker = with_loud_speaker;
@@ -1963,7 +1963,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rec_1preset(JNIEnv *en
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1aec_1active(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1aec_1active(JNIEnv *env, jclass clazz,
                                                                       jint active)
 {
     if (filteraudio_used == 1)
@@ -1974,7 +1974,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1aec_1active(JNIEnv *en
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1gainprocessing_1active(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1gainprocessing_1active(JNIEnv *env, jclass clazz,
                                                                       jint active)
 {
     gainprocessing_active = (int) active;
@@ -1982,7 +1982,7 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1gainprocessing_1active
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1active(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1rnnoise_1active(JNIEnv *env, jclass clazz,
                                                                       jint active)
 {
     rnnoise_active = (int) active;
@@ -1990,13 +1990,13 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1active(JNIEnv
 }
 
 jint
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1aec_1active(JNIEnv *env, jclass clazz)
+Java_com_bvmdebu_nativeaudio_NativeAudio_get_1aec_1active(JNIEnv *env, jclass clazz)
 {
     return aec_active;
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1audio_1aec_1delay(JNIEnv *env,
+Java_com_bvmdebu_nativeaudio_NativeAudio_set_1audio_1aec_1delay(JNIEnv *env,
                                                                             jclass clazz,
                                                                             jint delay)
 {
@@ -2006,18 +2006,18 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1audio_1aec_1delay(JNIE
 }
 
 jint
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1audio_1aec_1delay(JNIEnv *env,
+Java_com_bvmdebu_nativeaudio_NativeAudio_get_1audio_1aec_1delay(JNIEnv *env,
                                                                             jclass clazz)
 {
     return audio_aec_delay;
 }
 
-jfloat Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1vu_1in(JNIEnv *env, jclass clazz)
+jfloat Java_com_bvmdebu_nativeaudio_NativeAudio_get_1vu_1in(JNIEnv *env, jclass clazz)
 {
     return (jfloat) audio_in_vu_value;
 }
 
-jfloat Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1vu_1out(JNIEnv *env, jclass clazz)
+jfloat Java_com_bvmdebu_nativeaudio_NativeAudio_get_1vu_1out(JNIEnv *env, jclass clazz)
 {
     return (jfloat) audio_out_vu_value;
 }
@@ -2087,7 +2087,7 @@ static int32_t downsample_48000_to_16000_basic(int16_t *in, int16_t *out, int32_
 }
 
 void
-Java_com_zoffcc_applications_nativeaudio_NativeAudio_na_1set_1audio_1play_1volume_1percent(JNIEnv *env, jclass clazz,
+Java_com_bvmdebu_nativeaudio_NativeAudio_na_1set_1audio_1play_1volume_1percent(JNIEnv *env, jclass clazz,
         jint volume_percent)
 {
     if((volume_percent >= 0) && (volume_percent <= 100))
