@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "71037562300",
+    "project_id": "nodexa",
+    "storage_bucket": "nodexa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:71037562300:android:25a659b170fd596696cfb9",
+        "android_client_info": {
+          "package_name": "com.bvmdebu.nodexa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPDsv5egV31JPtgz-jZryzvmVyXsV22lo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
