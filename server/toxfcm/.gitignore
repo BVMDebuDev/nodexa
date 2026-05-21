@@ -1,6 +1,0 @@
-config.php
-service-account.json
-*.json
-storage/*.json
-storage/rate-limit/*.json
-storage/oauth-token-cache.json

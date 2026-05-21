@@ -105,6 +105,7 @@ import static com.bvmdebu.nodexa.MainActivity.DEBUG_BATTERY_OPTIMIZATION_LOGGING
 import static com.bvmdebu.nodexa.MainActivity.DEBUG_USE_LOGFRIEND;
 import static com.bvmdebu.nodexa.MainActivity.PREF__X_battery_saving_mode;
 import static com.bvmdebu.nodexa.MainActivity.PREF__X_battery_saving_timeout;
+import static com.bvmdebu.nodexa.MainActivity.PREF__force_tcp_only;
 import static com.bvmdebu.nodexa.MainActivity.PREF__force_udp_only;
 import static com.bvmdebu.nodexa.MainActivity.PREF__use_push_service;
 import static com.bvmdebu.nodexa.MainActivity.SD_CARD_FILES_DEBUG_DIR;
@@ -1797,7 +1798,8 @@ public class NodexaToxService extends Service
             final String bs_tcp_port = settings.getString(PREF_KEY_CUSTOM_BOOTSTRAP_TCP_PORT, "");
             final String bs_tcp_keyhex = settings.getString(PREF_KEY_CUSTOM_BOOTSTRAP_TCP_KEYHEX, "");
 
-            if ((bs_udp_ip.length() > 0) && (bs_udp_port.length() > 0) && (IPisValid(bs_udp_ip)) &&
+            if ((!PREF__force_tcp_only) &&
+                (bs_udp_ip.length() > 0) && (bs_udp_port.length() > 0) && (IPisValid(bs_udp_ip)) &&
                 (isIPPortValid(bs_udp_port)) && (is_valid_tox_public_key(bs_udp_keyhex)))
             {
                 Log.i(TAG, "bootstap_from_custom_nodes:bootstrap_single:ip=" + bs_udp_ip + " port=" +
@@ -1807,7 +1809,8 @@ public class NodexaToxService extends Service
                 Log.i(TAG, "bootstap_from_custom_nodes:bootstrap_single:res=" + bootstrap_result);
             }
 
-            if ((bs_tcp_ip.length() > 0) && (bs_tcp_port.length() > 0) && (IPisValid(bs_tcp_ip)) &&
+            if ((!PREF__force_udp_only) &&
+                (bs_tcp_ip.length() > 0) && (bs_tcp_port.length() > 0) && (IPisValid(bs_tcp_ip)) &&
                 (isIPPortValid(bs_tcp_port)) && (is_valid_tox_public_key(bs_tcp_keyhex)))
             {
                 Log.i(TAG, "bootstap_from_custom_nodes:add_tcp_relay_single:ip=" + bs_tcp_ip + " port=" +
@@ -1859,47 +1862,50 @@ public class NodexaToxService extends Service
 
         bootstap_from_custom_nodes();
 
-        // ----- UDP ------
-        get_udp_nodelist_from_db();
-        Log.i(TAG, "bootstrap_node_list[sort]=" + bootstrap_node_list.toString());
-        try
+        if (!PREF__force_tcp_only)
         {
-            Collections.shuffle(bootstrap_node_list);
-            Collections.shuffle(bootstrap_node_list);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        Log.i(TAG, "bootstrap_node_list[rand]=" + bootstrap_node_list.toString());
-
-        try
-        {
-            Iterator i2 = bootstrap_node_list.iterator();
-            com.bvmdebu.sorm.BootstrapNodeEntryDB ee;
-            int used = 0;
-            while (i2.hasNext())
+            // ----- UDP ------
+            get_udp_nodelist_from_db();
+            Log.i(TAG, "bootstrap_node_list[sort]=" + bootstrap_node_list.toString());
+            try
             {
-                ee = (com.bvmdebu.sorm.BootstrapNodeEntryDB) i2.next();
-                int bootstrap_result = bootstrap_single_wrapper(ee.ip, ee.port, ee.key_hex);
-                Log.i(TAG, "bootstrap_single:res=" + bootstrap_result);
+                Collections.shuffle(bootstrap_node_list);
+                Collections.shuffle(bootstrap_node_list);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            Log.i(TAG, "bootstrap_node_list[rand]=" + bootstrap_node_list.toString());
 
-                if (bootstrap_result == 0)
+            try
+            {
+                Iterator i2 = bootstrap_node_list.iterator();
+                com.bvmdebu.sorm.BootstrapNodeEntryDB ee;
+                int used = 0;
+                while (i2.hasNext())
                 {
-                    used++;
-                    // Log.i(TAG, "bootstrap_single:++:used=" + used);
-                }
+                    ee = (com.bvmdebu.sorm.BootstrapNodeEntryDB) i2.next();
+                    int bootstrap_result = bootstrap_single_wrapper(ee.ip, ee.port, ee.key_hex);
+                    Log.i(TAG, "bootstrap_single:res=" + bootstrap_result);
 
-                if (used >= USE_MAX_NUMBER_OF_BOOTSTRAP_NODES)
-                {
-                    Log.i(TAG, "bootstrap_single:break:used=" + used);
-                    break;
+                    if (bootstrap_result == 0)
+                    {
+                        used++;
+                        // Log.i(TAG, "bootstrap_single:++:used=" + used);
+                    }
+
+                    if (used >= USE_MAX_NUMBER_OF_BOOTSTRAP_NODES)
+                    {
+                        Log.i(TAG, "bootstrap_single:break:used=" + used);
+                        break;
+                    }
                 }
             }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
         // ----- UDP ------
         //

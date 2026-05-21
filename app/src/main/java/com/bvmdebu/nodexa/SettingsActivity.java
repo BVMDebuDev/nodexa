@@ -331,6 +331,11 @@ public class SettingsActivity extends AppCompatPreferenceActivity
             preference.setLayoutResource(R.layout.preference_glass_item);
         }
 
+        if (preference instanceof SwitchPreference)
+        {
+            preference.setWidgetLayoutResource(R.layout.preference_glass_switch_widget);
+        }
+
         if (preference instanceof PreferenceGroup)
         {
             PreferenceGroup group = (PreferenceGroup) preference;
@@ -1405,6 +1410,164 @@ public class SettingsActivity extends AppCompatPreferenceActivity
             addPreferencesFromResource(R.xml.pref_network);
             applyGlassPreferenceRows(getPreferenceScreen());
             setupCustomBootstrapPreference(findPreference("custom_bootstrap_nodes"));
+            setupNetworkModePreferences();
+        }
+
+        private void setupNetworkModePreferences()
+        {
+            final SwitchPreference udpEnabled = (SwitchPreference) findPreference("udp_enabled");
+            final SwitchPreference forceUdpOnly = (SwitchPreference) findPreference("force_udp_only");
+            final SwitchPreference forceTcpOnly = (SwitchPreference) findPreference("force_tcp_only");
+            final SwitchPreference hybridAutoMode = (SwitchPreference) findPreference("hybrid_auto_mode");
+
+            normalizeNetworkModePreferences(udpEnabled, forceUdpOnly, forceTcpOnly, hybridAutoMode);
+
+            if (forceTcpOnly != null)
+            {
+                forceTcpOnly.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+                {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue)
+                    {
+                        boolean enabled = Boolean.TRUE.equals(newValue);
+                        if (enabled)
+                        {
+                            PreferenceManager.getDefaultSharedPreferences(preference.getContext()).edit().
+                                    putBoolean("force_udp_only", false).
+                                    putBoolean("hybrid_auto_mode", false).
+                                    putBoolean("udp_enabled", false).
+                                    apply();
+                            setChecked(forceUdpOnly, false);
+                            setChecked(hybridAutoMode, false);
+                            setChecked(udpEnabled, false);
+                        }
+                        return true;
+                    }
+                });
+            }
+
+            if (forceUdpOnly != null)
+            {
+                forceUdpOnly.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+                {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue)
+                    {
+                        boolean enabled = Boolean.TRUE.equals(newValue);
+                        if (enabled)
+                        {
+                            PreferenceManager.getDefaultSharedPreferences(preference.getContext()).edit().
+                                    putBoolean("force_tcp_only", false).
+                                    putBoolean("hybrid_auto_mode", false).
+                                    putBoolean("udp_enabled", true).
+                                    apply();
+                            setChecked(forceTcpOnly, false);
+                            setChecked(hybridAutoMode, false);
+                            setChecked(udpEnabled, true);
+                        }
+                        return true;
+                    }
+                });
+            }
+
+            if (hybridAutoMode != null)
+            {
+                hybridAutoMode.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+                {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue)
+                    {
+                        boolean enabled = Boolean.TRUE.equals(newValue);
+                        if (enabled)
+                        {
+                            PreferenceManager.getDefaultSharedPreferences(preference.getContext()).edit().
+                                    putBoolean("force_tcp_only", false).
+                                    putBoolean("force_udp_only", false).
+                                    putBoolean("udp_enabled", true).
+                                    apply();
+                            setChecked(forceTcpOnly, false);
+                            setChecked(forceUdpOnly, false);
+                            setChecked(udpEnabled, true);
+                        }
+                        return true;
+                    }
+                });
+            }
+
+            if (udpEnabled != null)
+            {
+                udpEnabled.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+                {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue)
+                    {
+                        boolean enabled = Boolean.TRUE.equals(newValue);
+                        if (enabled)
+                        {
+                            PreferenceManager.getDefaultSharedPreferences(preference.getContext()).edit().
+                                    putBoolean("force_tcp_only", false).
+                                    apply();
+                            setChecked(forceTcpOnly, false);
+                        }
+                        else
+                        {
+                            PreferenceManager.getDefaultSharedPreferences(preference.getContext()).edit().
+                                    putBoolean("force_udp_only", false).
+                                    putBoolean("hybrid_auto_mode", false).
+                                    apply();
+                            setChecked(forceUdpOnly, false);
+                            setChecked(hybridAutoMode, false);
+                        }
+                        return true;
+                    }
+                });
+            }
+        }
+
+        private void normalizeNetworkModePreferences(SwitchPreference udpEnabled, SwitchPreference forceUdpOnly,
+                                                     SwitchPreference forceTcpOnly, SwitchPreference hybridAutoMode)
+        {
+            SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            boolean forceTcp = settings.getBoolean("force_tcp_only", false);
+            boolean forceUdp = settings.getBoolean("force_udp_only", false);
+            boolean hybrid = settings.getBoolean("hybrid_auto_mode", true);
+
+            SharedPreferences.Editor editor = settings.edit();
+            if (forceTcp)
+            {
+                forceUdp = false;
+                hybrid = false;
+                editor.putBoolean("force_udp_only", false).
+                        putBoolean("hybrid_auto_mode", false).
+                        putBoolean("udp_enabled", false);
+            }
+            else if (forceUdp)
+            {
+                hybrid = false;
+                editor.putBoolean("hybrid_auto_mode", false).
+                        putBoolean("udp_enabled", true);
+            }
+            else if (hybrid)
+            {
+                editor.putBoolean("udp_enabled", true);
+            }
+            editor.apply();
+
+            setChecked(forceTcpOnly, forceTcp);
+            setChecked(forceUdpOnly, forceUdp);
+            setChecked(hybridAutoMode, hybrid);
+            if (udpEnabled != null)
+            {
+                udpEnabled.setChecked(settings.getBoolean("udp_enabled", false));
+            }
+        }
+
+        private void setChecked(SwitchPreference preference, boolean checked)
+        {
+            if (preference != null)
+            {
+                preference.setChecked(checked);
+            }
         }
     }
 

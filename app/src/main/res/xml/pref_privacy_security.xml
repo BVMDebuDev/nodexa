@@ -3,7 +3,7 @@
     <PreferenceCategory android:title="@string/pref_header_privacy_security">
 
         <SwitchPreference
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:key="use_push_service"
             android:summary="@string/pref_description_use_push_service"
             android:title="@string/pref_title_use_push_service" />

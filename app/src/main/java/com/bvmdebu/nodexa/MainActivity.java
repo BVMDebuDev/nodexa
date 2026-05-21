@@ -453,8 +453,8 @@ public class MainActivity extends NodexaAppCompatActivity
     //
     static boolean PREF__UV_reversed = true; // TODO: on older phones this needs to be "false"
     static boolean PREF__notification_sound = true;
-    static boolean PREF__notification_vibrate = false;
-    static boolean PREF__notification_show_content = false;
+    static boolean PREF__notification_vibrate = true;
+    static boolean PREF__notification_show_content = true;
     static boolean PREF__notification = true;
     static final int MIN_AUDIO_SAMPLINGRATE_OUT = 48000;
     static final int SAMPLE_RATE_FIXED = 48000;
@@ -470,6 +470,7 @@ public class MainActivity extends NodexaAppCompatActivity
     static int PREF__udp_enabled = 0; // 0 -> Tox TCP mode, 1 -> Tox UDP mode
     static int PREF__audiosource = 2; // 1 -> VOICE_COMMUNICATION, 2 -> VOICE_RECOGNITION
     static boolean PREF__orbot_enabled = false;
+    static boolean PREF__vpn_proxy_enabled = false;
     static final boolean PREF__local_discovery_enabled = true;
     static boolean PREF__ipv6_enabled = true;
     static boolean PREF__audiorec_asynctask = true;
@@ -484,6 +485,8 @@ public class MainActivity extends NodexaAppCompatActivity
     static boolean PREF__window_security = false;
     public static final int PREF__X_eac_delay_ms = 80;
     static boolean PREF__force_udp_only = false;
+    static boolean PREF__force_tcp_only = false;
+    static boolean PREF__hybrid_auto_mode = false;
     static boolean PREF__use_incognito_keyboard = true;
     // from toxav/toxav.h -> valid values: 2.5, 5, 10, 20, 40 or 60 millseconds
     // 120 is also valid!!
@@ -503,10 +506,34 @@ public class MainActivity extends NodexaAppCompatActivity
     static boolean PREF__auto_accept_all_upto = true;
     static int PREF__video_cam_resolution = 0;
     static final int PREF_GLOBAL_FONT_SIZE_DEFAULT = 1;
+
+    private static void applyNetworkPreferences(SharedPreferences settings)
+    {
+        PREF__force_tcp_only = settings.getBoolean("force_tcp_only", false);
+        PREF__force_udp_only = settings.getBoolean("force_udp_only", false) && !PREF__force_tcp_only;
+        PREF__hybrid_auto_mode = settings.getBoolean("hybrid_auto_mode", true) &&
+                                  !PREF__force_tcp_only && !PREF__force_udp_only;
+        PREF__vpn_proxy_enabled = settings.getBoolean("vpn_proxy_enabled", false);
+        PREF__orbot_enabled = settings.getBoolean("orbot_enabled", false);
+
+        boolean udpRequested = settings.getBoolean("udp_enabled", false);
+        if (PREF__force_tcp_only)
+        {
+            PREF__udp_enabled = 0;
+        }
+        else if (PREF__force_udp_only || PREF__hybrid_auto_mode || udpRequested)
+        {
+            PREF__udp_enabled = 1;
+        }
+        else
+        {
+            PREF__udp_enabled = 0;
+        }
+    }
     static int PREF__global_font_size = PREF_GLOBAL_FONT_SIZE_DEFAULT;
     static boolean PREF__compact_friendlist = false;
     static boolean PREF__compact_chatlist = true;
-    static boolean PREF__use_push_service = true;
+    static boolean PREF__use_push_service = false;
     static String[] PREF__toxirc_muted_peers = {};
     static boolean PREF__show_friendnumber_on_friendlist = false;
     static final boolean PREF__messageview_paging = false;
@@ -911,16 +938,16 @@ public class MainActivity extends NodexaAppCompatActivity
                 .apply();
         PREF__UV_reversed = true;
         PREF__notification_sound = settings.getBoolean("notifications_new_message_sound", true);
-        PREF__notification_vibrate = settings.getBoolean("notifications_new_message_vibrate", false);
-        PREF__notification_show_content = settings.getBoolean("notification_show_content", false);
+        PREF__notification_vibrate = settings.getBoolean("notifications_new_message_vibrate", true);
+        PREF__notification_show_content = settings.getBoolean("notification_show_content", true);
         PREF__notification = settings.getBoolean("notifications_new_message", true);
         PREF__software_echo_cancel = settings.getBoolean("software_echo_cancel", false);
         settings.edit().putBoolean("h264_encoder_use_intra_refresh", true).apply();
         PREF__X_battery_saving_mode = settings.getBoolean("X_battery_saving_mode", false);
         PREF__background_keep_alive = BackgroundKeepAliveHelper.isActive(this);
-        PREF__force_udp_only = settings.getBoolean("force_udp_only", false);
         PREF__use_incognito_keyboard = settings.getBoolean("use_incognito_keyboard", true);
         PREF__window_security = settings.getBoolean("window_security", false);
+        applyNetworkPreferences(settings);
 
         try
         {
@@ -930,17 +957,6 @@ public class MainActivity extends NodexaAppCompatActivity
         {
             e.printStackTrace();
             PREF__X_battery_saving_timeout = 15;
-        }
-
-        boolean tmp1 = settings.getBoolean("udp_enabled", false);
-
-        if (tmp1)
-        {
-            PREF__udp_enabled = 1;
-        }
-        else
-        {
-            PREF__udp_enabled = 0;
         }
 
         PREF__higher_video_quality = 0;
@@ -983,8 +999,6 @@ public class MainActivity extends NodexaAppCompatActivity
         // ------- access the clipboard -------
         clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         // ------- access the clipboard -------
-        PREF__orbot_enabled = settings.getBoolean("orbot_enabled", false);
-
         if (PREF__orbot_enabled)
         {
             Log.i(TAG, "M:STARTUP:wait for orbot");
@@ -1192,12 +1206,12 @@ public class MainActivity extends NodexaAppCompatActivity
 
         try
         {
-            PREF__use_push_service = settings.getBoolean("use_push_service", true);
+            PREF__use_push_service = settings.getBoolean("use_push_service", false);
         }
         catch (Exception e)
         {
             e.printStackTrace();
-            PREF__use_push_service = true;
+            PREF__use_push_service = false;
         }
 
         try
@@ -3580,16 +3594,16 @@ public class MainActivity extends NodexaAppCompatActivity
         PREF__UV_reversed = true;
         PREF__notification_sound = settings.getBoolean("notifications_new_message_sound", true);
         PREF__notification_vibrate = settings.getBoolean("notifications_new_message_vibrate", true);
-        PREF__notification_show_content = settings.getBoolean("notification_show_content", false);
+        PREF__notification_show_content = settings.getBoolean("notification_show_content", true);
         PREF__notification = settings.getBoolean("notifications_new_message", true);
         PREF__software_echo_cancel = settings.getBoolean("software_echo_cancel", false);
         settings.edit().putBoolean("h264_encoder_use_intra_refresh", true).apply();
         PREF__X_battery_saving_mode = settings.getBoolean("X_battery_saving_mode", false);
         PREF__background_keep_alive = BackgroundKeepAliveHelper.isActive(this);
         BackgroundKeepAliveHelper.sync(this);
-        PREF__force_udp_only = settings.getBoolean("force_udp_only", false);
         PREF__use_incognito_keyboard = settings.getBoolean("use_incognito_keyboard", true);
         PREF__window_security = settings.getBoolean("window_security", false);
+        applyNetworkPreferences(settings);
 
         // reset trigger for throttled saving
         update_savedata_file_wrapper_throttled_last_trigger_ts = 0;
@@ -3640,17 +3654,6 @@ public class MainActivity extends NodexaAppCompatActivity
         {
         }
 
-
-        boolean tmp1 = settings.getBoolean("udp_enabled", false);
-
-        if (tmp1)
-        {
-            PREF__udp_enabled = 1;
-        }
-        else
-        {
-            PREF__udp_enabled = 0;
-        }
 
         PREF__higher_video_quality = 0;
         GLOBAL_VIDEO_BITRATE = LOWER_GLOBAL_VIDEO_BITRATE;
@@ -3771,12 +3774,12 @@ public class MainActivity extends NodexaAppCompatActivity
 
         try
         {
-            PREF__use_push_service = settings.getBoolean("use_push_service", true);
+            PREF__use_push_service = settings.getBoolean("use_push_service", false);
         }
         catch (Exception e)
         {
             e.printStackTrace();
-            PREF__use_push_service = true;
+            PREF__use_push_service = false;
         }
 
         set_gainprocessing_active(1);

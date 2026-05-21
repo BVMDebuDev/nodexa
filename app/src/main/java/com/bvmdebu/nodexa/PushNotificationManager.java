@@ -50,7 +50,7 @@ public class PushNotificationManager
         }
 
         SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
-        if (settings.getBoolean("use_push_service", true))
+        if (settings.getBoolean("use_push_service", false))
         {
             requestFcmToken(context);
         }
@@ -97,7 +97,7 @@ public class PushNotificationManager
         }
 
         SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
-        if (!settings.getBoolean("use_push_service", true))
+        if (!settings.getBoolean("use_push_service", false))
         {
             clearStoredToken(context);
             return;

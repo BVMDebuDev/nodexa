@@ -25,9 +25,11 @@ import android.app.Activity;
 import android.app.KeyguardManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PictureInPictureParams;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.hardware.Sensor;
@@ -46,9 +48,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
+import android.util.Rational;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.View;
@@ -57,6 +59,8 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -68,7 +72,6 @@ import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 
 import androidx.annotation.RequiresApi;
@@ -227,8 +230,8 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
     private static float slider_alpha = 0.3f;
     static boolean camera_toggle_button_pressed = false;
     static volatile boolean camera_disabled_by_user = false;
+    private boolean pipModeActive = false;
     private static final int CALL_MENU_NOISE_SUPPRESSION = 1;
-    private static final int CALL_MENU_SWITCH_CAMERA = 2;
     private static final int CALL_MENU_AUDIO_QUALITY = 3;
     private static final int CALL_MENU_AUDIO_SAMPLING_RATE = 4;
     private static final int CALL_MENU_CAMERA_RESOLUTION = 5;
@@ -286,6 +289,7 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
         dh = new DetectHeadset(this);
 
         setContentView(R.layout.activity_calling);
+        applyVideoCallScreenAwake();
 
         SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
         PREF__video_play_delay_ms = settings_cs1.getInt(GLOBAL_PLAY_DELAY_SETTING_NAME, GLOBAL_INIT_PLAY_DELAY);
@@ -1477,25 +1481,7 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
             {
                 try
                 {
-                    // Log.i(TAG, "update_top_text_line(2c):top_text_line_str3=" + top_text_line_str3);
-
-                    if ((top_text_line_str3 != "") || (top_text_line_str4 != ""))
-                    {
-                        top_text_line.setText(
-                                top_text_line_str1 + ":" + top_text_line_str2 + ":" + top_text_line_str3 + ":" +
-                                top_text_line_str4);
-                    }
-                    else
-                    {
-                        if (top_text_line_str2 != "")
-                        {
-                            top_text_line.setText(top_text_line_str1 + ":" + top_text_line_str2);
-                        }
-                        else
-                        {
-                            top_text_line.setText(top_text_line_str1);
-                        }
-                    }
+                    top_text_line.setText(top_text_line_str1);
                 }
                 catch (Exception e)
                 {
@@ -1548,7 +1534,126 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
     @Override
     public void onBackPressed()
     {
-        // dont let the user use the back button to close the activity
+        if (enterVideoCallPictureInPicture())
+        {
+            return;
+        }
+
+        moveTaskToBack(true);
+    }
+
+    @Override
+    protected void onUserLeaveHint()
+    {
+        super.onUserLeaveHint();
+        enterVideoCallPictureInPicture();
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig)
+    {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+        pipModeActive = isInPictureInPictureMode;
+        updateCallChromeForPip(isInPictureInPictureMode);
+    }
+
+    private boolean canUseVideoCallPictureInPicture()
+    {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+               !Callstate.audio_call &&
+               Callstate.accepted_call == 1 &&
+               Callstate.state != 0 &&
+               !isInPictureInPictureMode();
+    }
+
+    private boolean enterVideoCallPictureInPicture()
+    {
+        if (!canUseVideoCallPictureInPicture())
+        {
+            return false;
+        }
+
+        try
+        {
+            updatePictureInPictureParams(true);
+            return enterPictureInPictureMode(buildPictureInPictureParams(true));
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "enterVideoCallPictureInPicture:EE:" + e.getMessage());
+            return false;
+        }
+    }
+
+    @TargetApi(Build.VERSION_CODES.O)
+    private PictureInPictureParams buildPictureInPictureParams(boolean autoEnter)
+    {
+        PictureInPictureParams.Builder builder = new PictureInPictureParams.Builder().
+                setAspectRatio(new Rational(9, 16));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        {
+            builder.setAutoEnterEnabled(autoEnter);
+        }
+        return builder.build();
+    }
+
+    private void updatePictureInPictureParams(boolean autoEnter)
+    {
+        if ((Build.VERSION.SDK_INT < Build.VERSION_CODES.O) || Callstate.audio_call)
+        {
+            return;
+        }
+
+        try
+        {
+            setPictureInPictureParams(buildPictureInPictureParams(autoEnter));
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "updatePictureInPictureParams:EE:" + e.getMessage());
+        }
+    }
+
+    private void applyVideoCallScreenAwake()
+    {
+        try
+        {
+            if (!Callstate.audio_call)
+            {
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "applyVideoCallScreenAwake:EE:" + e.getMessage());
+        }
+    }
+
+    private void updateCallChromeForPip(boolean inPip)
+    {
+        setViewVisibility(R.id.top_info_bar, inPip ? View.GONE : View.VISIBLE);
+        setViewVisibility(R.id.bottom_controls, inPip ? View.GONE : View.VISIBLE);
+        setViewVisibility(R.id.self_preview_container, inPip ? View.GONE :
+                          (camera_disabled_by_user || Callstate.audio_call ? View.GONE : View.VISIBLE));
+        if (!inPip)
+        {
+            update_camera_disable_button_ui();
+        }
+    }
+
+    private void setViewVisibility(int viewId, int visibility)
+    {
+        try
+        {
+            View view = findViewById(viewId);
+            if (view != null)
+            {
+                view.setVisibility(visibility);
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     @Override
@@ -1563,6 +1668,10 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
         Log.i(TAG, "onResume:01");
 
         super.onResume();
+        pipModeActive = false;
+        applyVideoCallScreenAwake();
+        updatePictureInPictureParams(false);
+        updateCallChromeForPip(false);
 
         tox_set_onion_active(0);
         Callstate.incoming_one_on_one_call = false;
@@ -1712,103 +1821,135 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
 
     private void showCallExtraMenu(View anchor)
     {
-        androidx.appcompat.widget.PopupMenu popupMenu = new androidx.appcompat.widget.PopupMenu(this, anchor);
-        Menu menu = popupMenu.getMenu();
-        final int menuIconColor = getResources().getColor(R.color.colorPrimary);
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(10), dp(10), dp(10), dp(10));
+        panel.setBackgroundResource(R.drawable.bg_glass_popup);
 
-        MenuItem noiseItem = menu.add(Menu.NONE, CALL_MENU_NOISE_SUPPRESSION, 0,
-                                      MainActivity.PREF__rnnoise_active ?
-                                      R.string.call_noise_suppression_on :
-                                      R.string.call_noise_suppression_off);
-        noiseItem.setCheckable(true);
-        noiseItem.setChecked(MainActivity.PREF__rnnoise_active);
-        noiseItem.setIcon(new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_hearing).color(menuIconColor).sizeDp(24));
+        final PopupWindow popupWindow = new PopupWindow(panel, dp(230), ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+        {
+            popupWindow.setElevation(dp(8));
+        }
 
-        MenuItem audioQualityItem = menu.add(Menu.NONE, CALL_MENU_AUDIO_QUALITY, 1,
-                                             R.string.call_audio_quality);
-        audioQualityItem.setIcon(new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_equalizer).
-                color(menuIconColor).sizeDp(24));
-
-        MenuItem audioRateItem = menu.add(Menu.NONE, CALL_MENU_AUDIO_SAMPLING_RATE, 2,
-                                          R.string.call_audio_sampling_rate);
-        audioRateItem.setIcon(new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_graphic_eq).
-                color(menuIconColor).sizeDp(24));
+        LinearLayout row1 = createCallMenuRow();
+        addCallMenuButton(row1, popupWindow, CALL_MENU_NOISE_SUPPRESSION, GoogleMaterial.Icon.gmd_hearing,
+                          R.string.call_smart_enc, true);
+        addCallMenuButton(row1, popupWindow, CALL_MENU_AUDIO_QUALITY, GoogleMaterial.Icon.gmd_equalizer,
+                          R.string.call_audio_quality, true);
+        panel.addView(row1);
 
         if (!Callstate.audio_call)
         {
-            MenuItem cameraToggleItem = menu.add(Menu.NONE, CALL_MENU_TOGGLE_CAMERA, 3,
-                                                 camera_disabled_by_user ?
-                                                 R.string.call_turn_camera_on :
-                                                 R.string.call_turn_camera_off);
-            cameraToggleItem.setIcon(new IconicsDrawable(this).icon(camera_disabled_by_user ?
-                                                                    GoogleMaterial.Icon.gmd_videocam :
-                                                                    GoogleMaterial.Icon.gmd_videocam_off).
-                    color(menuIconColor).sizeDp(24));
-
-            GoogleMaterial.Icon cameraIcon = active_camera_type == FRONT_CAMERA_USED ?
-                                             GoogleMaterial.Icon.gmd_camera_rear :
-                                             GoogleMaterial.Icon.gmd_camera_front;
-            MenuItem cameraItem = menu.add(Menu.NONE, CALL_MENU_SWITCH_CAMERA, 4, R.string.call_switch_camera);
-            cameraItem.setEnabled(!camera_disabled_by_user);
-            cameraItem.setIcon(new IconicsDrawable(this).icon(cameraIcon).color(menuIconColor).sizeDp(24));
-
-            MenuItem resolutionItem = menu.add(Menu.NONE, CALL_MENU_CAMERA_RESOLUTION, 5,
-                                               R.string.call_camera_resolution);
-            resolutionItem.setIcon(new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_high_quality).
-                    color(menuIconColor).sizeDp(24));
+            LinearLayout row2 = createCallMenuRow();
+            addCallMenuButton(row2, popupWindow, CALL_MENU_CAMERA_RESOLUTION, GoogleMaterial.Icon.gmd_high_quality,
+                              R.string.call_resolution, true);
+            addCallMenuButton(row2, popupWindow, CALL_MENU_TOGGLE_CAMERA,
+                              camera_disabled_by_user ? GoogleMaterial.Icon.gmd_videocam :
+                              GoogleMaterial.Icon.gmd_videocam_off,
+                              camera_disabled_by_user ? R.string.call_turn_on : R.string.call_turn_off, true);
+            panel.addView(row2);
         }
 
-        forceShowPopupMenuIcons(menu);
-        popupMenu.setOnMenuItemClickListener(new androidx.appcompat.widget.PopupMenu.OnMenuItemClickListener()
-        {
-            @Override
-            public boolean onMenuItemClick(MenuItem item)
-            {
-                switch (item.getItemId())
-                {
-                    case CALL_MENU_NOISE_SUPPRESSION:
-                        setNoiseSuppressionEnabled(!MainActivity.PREF__rnnoise_active);
-                        return true;
+        LinearLayout row3 = createCallMenuRow();
+        addCallMenuButton(row3, popupWindow, CALL_MENU_AUDIO_SAMPLING_RATE, GoogleMaterial.Icon.gmd_graphic_eq,
+                          R.string.call_audio_sampling_short, true);
+        panel.addView(row3);
 
-                    case CALL_MENU_SWITCH_CAMERA:
-                        switchCameraFromExtraMenu();
-                        return true;
-
-                    case CALL_MENU_TOGGLE_CAMERA:
-                        set_camera_disabled_by_user(!camera_disabled_by_user);
-                        return true;
-
-                    case CALL_MENU_AUDIO_QUALITY:
-                        showAudioQualityDialog();
-                        return true;
-
-                    case CALL_MENU_AUDIO_SAMPLING_RATE:
-                        showAudioSamplingRateDialog();
-                        return true;
-
-                    case CALL_MENU_CAMERA_RESOLUTION:
-                        showCameraResolutionDialog();
-                        return true;
-
-                    default:
-                        return false;
-                }
-            }
-        });
-        popupMenu.show();
+        View parent = calling_activity_top_viewgroup_vg != null ? calling_activity_top_viewgroup_vg : anchor;
+        popupWindow.showAtLocation(parent, Gravity.BOTTOM | Gravity.END, dp(14), dp(128));
     }
 
-    private void forceShowPopupMenuIcons(Menu menu)
+    private LinearLayout createCallMenuRow()
     {
-        try
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        row.setPadding(0, 0, 0, dp(6));
+        return row;
+    }
+
+    private void addCallMenuButton(LinearLayout row, final PopupWindow popupWindow, final int actionId,
+                                   GoogleMaterial.Icon icon, int labelRes, boolean enabled)
+    {
+        LinearLayout item = new LinearLayout(this);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER);
+        item.setEnabled(enabled);
+        item.setAlpha(enabled ? 1.0f : 0.45f);
+        item.setBackgroundResource(R.drawable.bg_glass_action_button);
+        item.setPadding(dp(6), dp(7), dp(6), dp(6));
+
+        LinearLayout.LayoutParams itemParams = new LinearLayout.LayoutParams(dp(96), dp(74));
+        itemParams.setMargins(dp(4), 0, dp(4), 0);
+        row.addView(item, itemParams);
+
+        ImageView iconView = new ImageView(this);
+        int iconColor = actionId == CALL_MENU_NOISE_SUPPRESSION && MainActivity.PREF__rnnoise_active ?
+                        getResources().getColor(R.color.md_green_600) :
+                        getResources().getColor(R.color.colorPrimary);
+        iconView.setImageDrawable(new IconicsDrawable(this).icon(icon).color(iconColor).sizeDp(22));
+        item.addView(iconView, new LinearLayout.LayoutParams(dp(26), dp(26)));
+
+        TextView label = new TextView(this);
+        label.setText(labelRes);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(2);
+        label.setTextColor(getResources().getColor(R.color.onSurface));
+        label.setTextSize(11);
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                                                              ViewGroup.LayoutParams.WRAP_CONTENT);
+        labelParams.setMargins(0, dp(4), 0, 0);
+        item.addView(label, labelParams);
+
+        if (enabled)
         {
-            Method method = menu.getClass().getDeclaredMethod("setOptionalIconsVisible", Boolean.TYPE);
-            method.setAccessible(true);
-            method.invoke(menu, true);
+            item.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    popupWindow.dismiss();
+                    handleCallExtraMenuAction(actionId);
+                }
+            });
         }
-        catch (Exception ignored)
+    }
+
+    private void handleCallExtraMenuAction(int actionId)
+    {
+        switch (actionId)
         {
+            case CALL_MENU_NOISE_SUPPRESSION:
+                setNoiseSuppressionEnabled(!MainActivity.PREF__rnnoise_active);
+                break;
+
+            case CALL_MENU_TOGGLE_CAMERA:
+                set_camera_disabled_by_user(!camera_disabled_by_user);
+                break;
+
+            case CALL_MENU_AUDIO_QUALITY:
+                showAudioQualityDialog();
+                break;
+
+            case CALL_MENU_AUDIO_SAMPLING_RATE:
+                showAudioSamplingRateDialog();
+                break;
+
+            case CALL_MENU_CAMERA_RESOLUTION:
+                showCameraResolutionDialog();
+                break;
+
+            default:
+                break;
         }
+    }
+
+    private int dp(int value)
+    {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 
     private void showAudioQualityDialog()
@@ -1965,33 +2106,6 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
         }
     }
 
-    private void switchCameraFromExtraMenu()
-    {
-        if (camera_disabled_by_user || Callstate.audio_call || Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-        {
-            return;
-        }
-
-        camera_toggle_button_pressed = true;
-        Thread toggleThread = new Thread()
-        {
-            @Override
-            public void run()
-            {
-                try
-                {
-                    Thread.sleep(30);
-                }
-                catch (Exception ignored)
-                {
-                }
-                toggle_camera();
-                camera_toggle_button_pressed = false;
-            }
-        };
-        toggleThread.start();
-    }
-
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     static void set_camera_disabled_by_user(final boolean disabled)
     {
@@ -2087,7 +2201,14 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
 
             if (camera_toggle_button != null)
             {
-                camera_toggle_button.setVisibility(View.GONE);
+                boolean showCameraSwitch = (Callstate.accepted_call == 1) && (!Callstate.audio_call) &&
+                                           (!camera_disabled_by_user) &&
+                                           (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP);
+                camera_toggle_button.setVisibility(showCameraSwitch ? View.VISIBLE : View.GONE);
+                if (showCameraSwitch)
+                {
+                    update_camera_toggle_button_icon();
+                }
             }
 
             if (call_more_button != null)
@@ -2108,6 +2229,27 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
         catch (Exception e)
         {
             Log.i(TAG, "update_camera_disable_button_ui:EE:" + e.getMessage());
+        }
+    }
+
+    static void update_camera_toggle_button_icon()
+    {
+        try
+        {
+            if (camera_toggle_button == null)
+            {
+                return;
+            }
+            GoogleMaterial.Icon cameraIcon = active_camera_type == FRONT_CAMERA_USED ?
+                                             GoogleMaterial.Icon.gmd_camera_rear :
+                                             GoogleMaterial.Icon.gmd_camera_front;
+            Drawable cameraSwitchIcon = new IconicsDrawable(camera_toggle_button.getContext()).icon(cameraIcon).
+                    color(Color.WHITE).sizeDp(24);
+            camera_toggle_button.setImageDrawable(cameraSwitchIcon);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_camera_toggle_button_icon:EE:" + e.getMessage());
         }
     }
 
@@ -2161,14 +2303,28 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
                         }
                     }
                 }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        };
-        openThread.start();
-    }
+	                catch (Exception e)
+	                {
+	                    e.printStackTrace();
+	                }
+	                try
+	                {
+	                    CallingActivity.this.runOnUiThread(new Runnable()
+	                    {
+	                        @Override
+	                        public void run()
+	                        {
+	                            update_camera_disable_button_ui();
+	                        }
+	                    });
+	                }
+	                catch (Exception ignored)
+	                {
+	                }
+	            }
+	        };
+	        openThread.start();
+	    }
 
     // -------------------------------------------------------
     // TODO
@@ -3151,6 +3307,11 @@ public class CallingActivity extends NodexaAppCompatActivity implements CameraWr
     // b) the other party accepting our call invitation
     static void on_call_started_actions()
     {
+        if (ca != null)
+        {
+            ca.applyVideoCallScreenAwake();
+            ca.updatePictureInPictureParams(false);
+        }
         set_min_and_max_video_bitrate();
         set_video_delay_ms();
         set_audio_play_volume();

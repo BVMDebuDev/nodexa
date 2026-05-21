@@ -35,7 +35,7 @@
     <string name="setup_biometric_unavailable">Biometric unlock is not available on this device.</string>
     <string name="pref_title_biometric_unlock">Biometric Unlock</string>
     <string name="pref_description_biometric_unlock">Use face or fingerprint to unlock Nodexa after confirming your setup password.</string>
-    <string name="biometric_settings_title">Enable Biometric Unlock</string>
+    <string name="biometric_settings_title">Biometric Unlock</string>
     <string name="biometric_settings_message">Confirm with face or fingerprint to enable biometric unlock for this device.</string>
     <string name="biometric_settings_enabled">Biometric unlock enabled</string>
     <string name="biometric_settings_disabled">Biometric unlock disabled</string>
@@ -93,10 +93,16 @@
         <item>1</item>
         <item>2</item>
     </string-array>
-    <string name="pref_title_udp_enabled">Enable UDP</string>
+    <string name="pref_title_udp_enabled">UDP</string>
     <string name="pref_description_udp_enabled">UDP causes more traffic on some mobiles. \nNeeds restart! \nDefault is OFF</string>
-    <string name="pref_title_orbot_enabled">Enable Tor Proxy</string>
+    <string name="pref_title_force_tcp_only">TCP only</string>
+    <string name="pref_description_force_tcp_only">Use TCP-only connectivity for restricted networks. Calls may be less direct. \nNeeds restart!</string>
+    <string name="pref_title_hybrid_auto_mode">Hybrid auto mode</string>
+    <string name="pref_description_hybrid_auto_mode">Prefer UDP for calls while keeping text and file traffic on the safest available Tox route. \nNeeds restart!</string>
+    <string name="pref_title_orbot_enabled">Tor Proxy</string>
     <string name="pref_description_orbot_enabled">Needs Orbot installed. \nNeeds restart!</string>
+    <string name="pref_title_vpn_proxy_enabled">VPN proxy</string>
+    <string name="pref_description_vpn_proxy_enabled">Use the active Android VPN/proxy route for Nodexa network traffic. Turn on your VPN app first. \nNeeds restart!</string>
     <string name="pref_title_local_discovery_enabled">LAN discovery</string>
     <string name="pref_description_local_discovery_enabled">Use nodes on local LAN to boot</string>
     <string name="pref_title_X_zoom_incoming_video">Zoom video call window</string>
@@ -330,7 +336,7 @@
     <string name="file_open_failed_message">Could not open this file.</string>
     <string name="layout___export">Export</string>
     <string name="pref_title_X_tox_set_do_not_sync_av">Do NOT sync AV</string>
-    <string name="pref_title_force_udp_only">Force UDP mode</string>
+    <string name="pref_title_force_udp_only">UDP only</string>
     <string name="pref_title_global_font_size">Font Size</string>
     <string name="pref_title_video_cam_resolution">Camera Resolution</string>
     <string name="conference_audio_activity_player_name">Audio Conference Player</string>
@@ -372,7 +378,7 @@
     <string name="layout___remove_friends_pushurl">Remove friends pushurl</string>
     <string name="layout___remove_own_pushurl">Remove Push URL</string>
     <string name="layout___friends_pushurl">Friends Push URL:</string>
-    <string name="pref_title_use_push_service">Firebase Push Notifications</string>
+    <string name="pref_title_use_push_service">Push Notification</string>
     <string name="layout___own_pushurl">Push URL:</string>
     <string name="pref_title_toxirc_muted_peers_01">ToxIRC Bridge Muted Users</string>
     <string name="pref_title_window_security">Prevent Screenshots</string>
@@ -381,7 +387,7 @@
     <string name="pref_description_toxirc_muted_peers_02">Muted User 2 (leave empty if not used)</string>
     <string name="pref_description_toxirc_muted_peers_03">Muted User 3 (leave empty if not used)</string>
     <string name="pref_description_toxirc_muted_peers_01">Muted User 1 (leave empty if not used)</string>
-    <string name="pref_description_use_push_service">Use built-in Firebase Cloud Messaging for push wakeups. No separate push app is needed.</string>
+    <string name="pref_description_use_push_service">Do you want to use Google Firebase push?</string>
     <string name="pref_description_window_security">Blocks screenshots and screen recording when enabled. Off by default.</string>
     <string name="title_activity_conferenceinfo">Group Info</string>
     <string name="layout___capabilities">Capabilities:</string>
@@ -529,12 +535,17 @@
     <string name="call_extra_menu">Call options</string>
     <string name="call_noise_suppression_on">Noise suppression on</string>
     <string name="call_noise_suppression_off">Noise suppression off</string>
+    <string name="call_smart_enc">Smart ENC</string>
     <string name="call_switch_camera">Switch camera</string>
     <string name="call_turn_camera_on">Turn camera on</string>
     <string name="call_turn_camera_off">Turn camera off</string>
+    <string name="call_turn_on">Turn on</string>
+    <string name="call_turn_off">Turn off</string>
     <string name="call_audio_quality">Audio quality</string>
     <string name="call_audio_sampling_rate">Audio sampling rate</string>
+    <string name="call_audio_sampling_short">Audio sampling</string>
     <string name="call_camera_resolution">Camera resolution</string>
+    <string name="call_resolution">Resolution</string>
     <string name="call_setting_updated">Call setting updated</string>
     <string name="layout___report_issue">Report an issue</string>
 

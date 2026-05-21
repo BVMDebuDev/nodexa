@@ -8,7 +8,7 @@
             android:title="@string/pref_title_custom_bootstrap_nodes" />
 
         <SwitchPreference
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="udp_enabled"
             android:summary="@string/pref_description_udp_enabled"
             android:title="@string/pref_title_udp_enabled" />
@@ -21,9 +21,27 @@
 
         <SwitchPreference
             android:defaultValue="false"
+            android:key="force_tcp_only"
+            android:summary="@string/pref_description_force_tcp_only"
+            android:title="@string/pref_title_force_tcp_only" />
+
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="hybrid_auto_mode"
+            android:summary="@string/pref_description_hybrid_auto_mode"
+            android:title="@string/pref_title_hybrid_auto_mode" />
+
+        <SwitchPreference
+            android:defaultValue="false"
             android:key="orbot_enabled"
             android:summary="@string/pref_description_orbot_enabled"
             android:title="@string/pref_title_orbot_enabled" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="vpn_proxy_enabled"
+            android:summary="@string/pref_description_vpn_proxy_enabled"
+            android:title="@string/pref_title_vpn_proxy_enabled" />
 
         <EditTextPreference
             android:defaultValue=""

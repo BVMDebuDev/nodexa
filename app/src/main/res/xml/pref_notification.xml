@@ -8,7 +8,7 @@
         android:title="@string/pref_title_new_message_notifications"/>
 
     <SwitchPreference
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="notification_show_content"
         android:summary="@string/pref_description_notification_show_content"
         android:title="@string/pref_title_notification_show_content" />

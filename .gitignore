@@ -22,7 +22,6 @@ captures/
 
 # Local configuration
 local.properties
-app/google-services.json
 .DS_Store
 Thumbs.db
 

@@ -22,7 +22,7 @@ public class NodexaFirebaseMessagingService extends FirebaseMessagingService
         super.onNewToken(token);
         Log.i(TAG, "FCM token refreshed");
         SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        if (settings.getBoolean("use_push_service", true))
+        if (settings.getBoolean("use_push_service", false))
         {
             PushNotificationManager.storeFcmToken(getApplicationContext(), token);
         }
@@ -36,7 +36,11 @@ public class NodexaFirebaseMessagingService extends FirebaseMessagingService
     public void onMessageReceived(RemoteMessage remoteMessage)
     {
         super.onMessageReceived(remoteMessage);
-        Log.i(TAG, "FCM wake message received");
-        PushNotificationManager.handleIncomingPush(getApplicationContext());
+        SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        if (settings.getBoolean("use_push_service", false))
+        {
+            Log.i(TAG, "FCM wake message received");
+            PushNotificationManager.handleIncomingPush(getApplicationContext());
+        }
     }
 }
